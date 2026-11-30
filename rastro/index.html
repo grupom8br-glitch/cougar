@@ -91,14 +91,15 @@ dialog p{color:#a9a9a9;font-size:15px}
 .list span{grid-column:1;font-size:14px;color:#9a9a9a}
 .list em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font:500 18px Jost,sans-serif;color:#fff}
 #clubTeaser.hide{display:none}
-.tag50{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 22px}
+.lblimg{width:100%;display:block;border-radius:10px}
+.tag50{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 22px}
 .lbl{aspect-ratio:3/4;border:1px solid #fff;outline:1px solid #fff;outline-offset:-6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 10px;background:#050505}
 .lbl .n{font:500 58px/0.9 Jost,sans-serif;color:#fff}
 .lbl .pc{font:500 14px/1 Jost,sans-serif;color:#fff;margin:4px 0 12px}
 .lbl .pn{font:500 10px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-top:1px solid #444;padding-top:8px;width:100%}
 .lbl .who{font:500 9px/1.4 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a;margin-top:8px}
 .lbl .who i{font:italic 500 15px 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;color:#fff}
-@media(max-width:420px){.tag50{grid-template-columns:120px minmax(0,1fr)}.lbl .n{font-size:46px}}
+@media(max-width:520px){.tag50{grid-template-columns:1fr}}
 .tiers div[data-c]{cursor:pointer}.tiers div.sel{background:#111}
 .note{font-size:14px;color:#8f8f8f}
 .club .btns{justify-content:flex-start}
@@ -197,8 +198,8 @@ dialog p{color:#a9a9a9;font-size:15px}
         <li><b>Olympéa</b><span>Inspiração · Paco Rabanne</span><em>50%</em></li>
       </ul>
       <div class="tag50">
-        <div class="lbl" aria-hidden="true"><span class="n" id="lblN">50</span><span class="pc">%</span><span class="pn">Stronger With You</span><span class="who">Preparado para<br><i>Seu nome</i></span></div>
-        <p>Cada frasco do Club sai com a concentração em destaque (40 ou 50), o nome do perfume e o nome de quem pediu. Ele é seu, e de mais ninguém.</p>
+        <img class="lblimg" id="lblImg" src="media/label_50.png" alt="Etiqueta do Cougar Exclusive Club: Cougar Parfum, Exclusive Club, Edição Personalizada, nome do cliente, Creed Himalaya, 50% de concentração">
+        <p>Cada frasco do Club leva uma etiqueta de Edição Personalizada, com o nome de quem pediu, o perfume e a concentração. Ele é seu, e de mais ninguém.</p>
       </div>
       <p class="note">Antes de produzir, confirmamos pelo WhatsApp quais concentrações estão disponíveis para o seu Nº. 100 ml, sob encomenda.</p>
       <div class="btns"><a class="btn solid" id="clubBtn" href="https://wa.me/5548992166905">Solicitar pelo WhatsApp</a></div>
@@ -283,7 +284,7 @@ try{const saved=localStorage.getItem('cougarClub');if(saved)openClub(saved,false
 const openGate=()=>{msg.textContent='';if(gate.showModal)gate.showModal();else gate.setAttribute('open','')};
 document.getElementById('whisper').addEventListener('click',openGate);
 document.querySelectorAll('[data-gate]').forEach(b=>b.addEventListener('click',openGate));
-const lblN=document.getElementById('lblN');document.querySelectorAll('.tiers [data-c]').forEach(t=>{const pick=()=>{document.querySelectorAll('.tiers [data-c]').forEach(x=>x.classList.toggle('sel',x===t));lblN.textContent=t.dataset.c};t.addEventListener('click',pick);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+const lblImg=document.getElementById('lblImg');document.querySelectorAll('.tiers [data-c]').forEach(t=>{const pick=()=>{document.querySelectorAll('.tiers [data-c]').forEach(x=>x.classList.toggle('sel',x===t));lblImg.src='media/label_'+t.dataset.c+'.png'};t.addEventListener('click',pick);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
 document.getElementById('gateClose').addEventListener('click',()=>gate.close());
 form.addEventListener('submit',e=>{
   e.preventDefault();
