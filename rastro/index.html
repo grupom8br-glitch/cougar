@@ -105,6 +105,15 @@ dialog p{color:#a9a9a9;font-size:15px}
 .club .btns{justify-content:flex-start}
 .sig{font:italic 500 22px 'Cormorant Garamond',Georgia,serif;color:#fff;margin-top:22px}
 @media(max-width:760px){.club{grid-template-columns:1fr}.club img{max-height:70vh;object-position:center 45%}.lots b{font-size:14px;letter-spacing:.02em}.lots div{padding:16px 6px}}
+@media(max-width:760px){
+  #orbit .stick{flex-direction:column;padding-top:60px}
+  #orbit .media{flex:1 1 auto;height:auto;min-height:0;max-width:none}
+  #orbit .copy{position:relative;inset:auto;flex:none;background:#000;padding:14px 22px 22px;opacity:1}
+  #orbit .facts{min-height:128px}
+  #orbit .fact{font-size:15px;line-height:1.45}
+  #orbit .fact b{font-size:18px;margin-bottom:4px}
+  #orbit .hint{margin-top:10px}
+}
 @media(prefers-reduced-motion:reduce){.copy,.fact,#tagB{transition:none}}
 </style>
 </head>
@@ -242,7 +251,7 @@ function draw(force){
   const i=Math.round(cur);if(!force&&i===drawn)return;
   let k=i;while(k>=0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;
   if(k<0){k=i;while(k<N&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k++;if(k>=N)return}
-  const im=imgs[k],W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  const im=imgs[k],W=cv.width,H=cv.height,s=(innerWidth<=760?Math.min:Math.max)(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
   ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);drawn=i;
 }
 for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=()=>{if(Math.abs(i-cur)<2)draw(true)};im.src='media/rot2/'+String(i).padStart(3,'0')+'.jpg';imgs.push(im)}
