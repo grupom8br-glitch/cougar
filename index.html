@@ -451,17 +451,23 @@ footer .legal .gold{color:#c9a24b}
 .rx .paper-sm .lots span{font-size:13px}
 .rx .paper-sm .btns{margin-top:18px}
 .rx .paper-sm .btn{min-height:44px;padding:0 20px;font-size:13px}
+.rx .rxmark{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;padding:26px 16px 60px;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0));pointer-events:none;text-align:center}
+.rx .rxmark .w{font:500 clamp(24px,3.4vw,40px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;padding-left:.28em;color:#d9b86a;background:linear-gradient(180deg,#f3dc9c,#c9993f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.rx .rxmark .l{width:64px;height:1px;background:#c9a24f;margin:12px 0 9px;opacity:.8}
+.rx .rxmark .s{font:500 clamp(10px,1vw,12px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.42em;padding-left:.42em;color:#d9b86a}
+.rx .rxskip2{display:inline-block;margin-top:12px;font:500 12px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding:6px 0}
+@media(min-width:761px){.rx #filme .stick{padding-top:118px}.rx .rxmark{background:none;padding-top:30px}}
 </style>
 </head>
 <body>
 <div class="rx" id="rxIntro">
-<section class="scene" id="filme" style="height:140vh"><a class="rxskip" href="#colecao">Ir para a coleção</a>
-  <div class="stick">
+<section class="scene" id="filme" style="height:140vh">
+  <div class="stick"><div class="rxmark" aria-label="Cougar Parfum"><span class="w">COUGAR PARFUM</span><span class="l"></span><span class="s">EXTRAIT DE PARFUM</span></div>
     <div class="media"><video id="hero" src="rastro/media/hero.mp4" poster="rastro/media/hero.jpg" muted playsinline autoplay loop preload="auto"></video></div>
     <div class="copy">
       <h1 class="slogan">Deixe seu rastro.</h1>
       <p>Extrait de Parfum feito à mão, em lotes pequenos.</p>
-      <div class="hint"><i></i>Role para descobrir</div>
+      <div class="hint"><i></i>Role para descobrir</div><a class="rxskip2" href="#colecao">Ir direto para a coleção →</a>
     </div>
   </div>
 </section>
