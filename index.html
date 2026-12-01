@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cougar Parfum</title>
 <meta name="description" content="Cougar Parfum — perfumes exclusivos de 30 a 40% de concentração de essência: até o dobro de um perfume comum. Coleção numerada, tiragem limitada.">
+<link rel="preload" as="image" href="rastro/media/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* COUGAR PARFUM — vitrine numerada, estética clara/editorial. Preto e dourado em detalhes. */
 :root{
@@ -329,9 +330,161 @@ footer .legal .gold{color:#c9a24b}
   .lbtabs button{font:inherit; font-size:11px; letter-spacing:.08em; text-transform:uppercase; background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); padding:8px 12px; border-radius:999px}
   .lbtabs button.on{background:#fff; color:#111}
 }
+
+/* ===== Filme de abertura + Cougar Exclusive Club (escopo .rx) ===== */
+
+
+.rx{--ink:#111;--grey:#6b6b6b;--line:#d9d9d9;--paper:#fff;--night:#000;--snow:#f4f1ea}
+.rx *{box-sizing:border-box;min-width:0}
+.rx{margin:0;background:var(--night);color:var(--snow);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+.rx .rxhead{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 max(5vw,18px);background:#000;border-bottom:1px solid #1d1d1d}
+.rx .rxhead a{text-decoration:none;color:#fff}
+.rx .mark{font:600 17px/1 Jost,sans-serif;letter-spacing:.24em;padding:14px 0}
+.rx .nav{font:500 13px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 0}
+.rx .scene{position:relative}
+.rx .stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;justify-content:center}
+.rx .media{position:relative;height:100%;width:100%;max-width:calc(100svh*9/16)}
+.rx .media video,.rx .media canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:761px){.rx .media{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}}
+.rx .copy{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:90px 22px 40px;background:linear-gradient(to top,rgba(0,0,0,.9) 55%,rgba(0,0,0,0));transition:opacity .7s}
+.rx .copy.top{bottom:auto;top:60px;padding:30px 22px 80px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+@media(min-width:761px){
+  .rx .copy,.rx .copy.top{left:max(5vw,24px);right:auto;top:50%;bottom:auto;transform:translateY(-50%);width:min(30vw,420px);padding:0;background:none}
+  .rx .copy.r{left:auto;right:max(5vw,24px)}
+}
+.rx .slogan{font:500 clamp(46px,6vw,78px)/1.02 'Cormorant Garamond',Georgia,serif;margin:0 0 14px;color:#fff;text-wrap:balance}
+.rx .caps{font:500 clamp(24px,2.6vw,34px)/1.2 Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;text-wrap:balance}
+.rx p{margin:0 0 14px;max-width:42ch}
+.rx .copy p{color:#cfcfcf}
+.rx .hint{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a8a8a8;margin-top:18px}
+.rx .hint i{width:30px;height:1px;background:#a8a8a8;flex:none}
+.rx .facts{position:relative;min-height:176px}
+.rx .fact{position:absolute;inset:0;opacity:0;transition:opacity .5s;color:#d6d6d6}
+.rx .fact.on{opacity:1}
+.rx .fact b{display:block;font:500 22px/1.2 Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;margin-bottom:8px}
+.rx .dots{display:flex;gap:8px;margin-top:6px}.rx .dots i{width:22px;height:2px;background:#444}.rx .dots i.on{background:#fff}
+.rx #orbitCv{cursor:grab;touch-action:pan-y}.rx #orbitCv:active{cursor:grabbing}
+.rx #tagB{opacity:0;transition:opacity .9s;margin-top:20px}
+.rx .btn{min-height:50px;display:inline-flex;align-items:center;justify-content:center;padding:0 26px;border:1px solid currentColor;background:transparent;color:inherit;font:500 14px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:0}
+.rx .btn.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rx .dark .btn.solid{background:#fff;color:#000;border-color:#fff}
+.rx .btn:focus-visible,.rx a:focus-visible,.rx input:focus-visible,.rx button:focus-visible{outline:2px solid #888;outline-offset:3px}
+.rx .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;justify-content:center}
+.rx .paper{background:var(--paper);color:var(--ink);padding:clamp(56px,8vw,110px) max(6vw,20px);text-align:center}
+.rx .paper .inner{max-width:640px;margin:0 auto}
+.rx .paper p{color:#3d3d3d;margin-inline:auto}
+.rx .kicker{font:500 12px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);margin:0 0 14px}
+.rx .rule{width:48px;height:1px;background:var(--ink);margin:26px auto}
+.rx .lots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:30px 0 4px}
+.rx .lots div{background:#fff;padding:18px 10px}
+.rx .lots b{display:block;font:500 20px Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.rx .lots span{font-size:14px;color:var(--grey)}
+.rx .rxfoot{background:#000;color:#9a9a9a;padding:30px max(5vw,18px) 40px;font-size:14px;display:grid;gap:18px;border-top:1px solid #1d1d1d}
+.rx .rxfoot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.rx .rxfoot a{color:#fff}
+.rx .whisper{background:none;border:0;padding:10px 0;color:#b5b5b5;font:italic 500 17px 'Cormorant Garamond',Georgia,serif;cursor:pointer;text-align:left}
+.rx .whisper:hover{color:#cfcfcf}
+.rx dialog{border:1px solid #2a2a2a;background:#0a0a0a;color:#eee;padding:34px 26px;max-width:380px;width:calc(100% - 36px)}
+.rx dialog::backdrop{background:rgba(0,0,0,.75)}
+.rx dialog h3{font:500 15px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
+.rx dialog p{color:#a9a9a9;font-size:15px}
+.rx .field{display:grid;gap:6px;margin:14px 0}
+.rx .field label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+.rx .field input{height:48px;background:#000;border:1px solid #333;color:#fff;font:500 18px Jost,sans-serif;letter-spacing:.2em;padding:0 14px;border-radius:0}
+.rx #gateMsg{min-height:1.5em;font-size:14px;color:#c9c9c9;margin:8px 0 0}
+.rx .dlg-btns{display:flex;gap:10px;margin-top:18px}
+.rx .dlg-btns .btn{flex:1;padding:0 12px}
+.rx #club{display:none}
+.rx #club.open{display:block}
+.rx .club{background:#000;color:#eee;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:100vh}
+.rx .club img{width:100%;height:100%;max-height:100vh;object-fit:cover;display:block}
+.rx .club .txt{padding:clamp(40px,6vw,90px) max(6vw,22px)}
+.rx .club p{color:#bdbdbd}
+.rx .club .kicker{color:#8f8f8f}
+.rx .tiers{display:grid;gap:1px;background:#2b2b2b;border:1px solid #2b2b2b;margin:26px 0 18px}
+.rx .tiers div{background:#000;padding:18px 18px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:baseline}
+.rx .tiers b{font:500 26px/1 Jost,sans-serif;color:#fff}
+.rx .tiers em{font-style:normal;font:500 18px Jost,sans-serif;color:#fff;white-space:nowrap}
+.rx .tiers span{color:#bdbdbd;font-size:15px;grid-column:1/-1}
+.rx .list{list-style:none;padding:0;margin:8px 0 22px;border-top:1px solid #2b2b2b}
+.rx .list li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px solid #2b2b2b}
+.rx .list b{font:500 16px Jost,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#fff}
+.rx .list span{grid-column:1;font-size:14px;color:#9a9a9a}
+.rx .list em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font:500 18px Jost,sans-serif;color:#fff}
+.rx #clubTeaser.hide{display:none}
+.rx .lblimg{width:100%;display:block;border-radius:10px}
+.rx .tag50{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center;margin:4px 0 22px}
+.rx .lbl{aspect-ratio:3/4;border:1px solid #fff;outline:1px solid #fff;outline-offset:-6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 10px;background:#050505}
+.rx .lbl .n{font:500 58px/0.9 Jost,sans-serif;color:#fff}
+.rx .lbl .pc{font:500 14px/1 Jost,sans-serif;color:#fff;margin:4px 0 12px}
+.rx .lbl .pn{font:500 10px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;border-top:1px solid #444;padding-top:8px;width:100%}
+.rx .lbl .who{font:500 9px/1.4 Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9a9a9a;margin-top:8px}
+.rx .lbl .who i{font:italic 500 15px 'Cormorant Garamond',Georgia,serif;letter-spacing:0;text-transform:none;color:#fff}
+@media(max-width:520px){.rx .tag50{grid-template-columns:1fr}}
+.rx .tiers div[data-c]{cursor:pointer}.rx .tiers div.sel{background:#111}
+.rx .note{font-size:14px;color:#8f8f8f}
+.rx .club .btns{justify-content:flex-start}
+.rx .sig{font:italic 500 22px 'Cormorant Garamond',Georgia,serif;color:#fff;margin-top:22px}
+@media(max-width:760px){.rx .club{grid-template-columns:1fr}.rx .club img{max-height:70vh;object-position:center 45%}.rx .lots b{font-size:14px;letter-spacing:.02em}.rx .lots div{padding:16px 6px}}
+@media(max-width:760px){
+  .rx #orbit .stick{flex-direction:column;padding-top:60px}
+  .rx #orbit .media{flex:1 1 auto;height:auto;min-height:0;max-width:none}
+  .rx #orbit .copy{position:relative;inset:auto;flex:none;background:#000;padding:14px 22px 22px;opacity:1}
+  .rx #orbit .facts{min-height:128px}
+  .rx #orbit .fact{font-size:15px;line-height:1.45}
+  .rx #orbit .fact b{font-size:18px;margin-bottom:4px}
+  .rx #orbit .hint{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){.rx .copy,.rx .fact,.rx #tagB{transition:none}}
+
+.rx{background:#000}
+.rx .rxskip{position:absolute;right:max(5vw,18px);top:18px;z-index:5;color:#fff;font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding:8px 0}
+.rx .copy.top{top:0}
+@media(max-width:760px){.rx #orbit .stick{padding-top:0}}
+
 </style>
 </head>
 <body>
+<div class="rx" id="rxIntro">
+<section class="scene" id="filme" style="height:140vh"><a class="rxskip" href="#colecao">Ir para a coleção</a>
+  <div class="stick">
+    <div class="media"><video id="hero" src="rastro/media/hero.mp4" poster="rastro/media/hero.jpg" muted playsinline autoplay loop preload="auto"></video></div>
+    <div class="copy">
+      <h1 class="slogan">Deixe seu rastro.</h1>
+      <p>Extrait de Parfum feito à mão, em lotes pequenos.</p>
+      <div class="hint"><i></i>Role para descobrir</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="orbit" style="height:360vh">
+  <div class="stick">
+    <div class="media"><canvas id="orbitCv" aria-label="Frasco Cougar Parfum girando. Arraste para girar."></canvas></div>
+    <div class="copy r">
+      <div class="facts" id="facts">
+        <div class="fact on"><b>Inspirações olfativas</b>Dos perfumes de nicho e de grife mais desejados do mundo, feitos com matéria-prima importada.</div>
+        <div class="fact"><b>A partir de 30% de concentração</b>O dobro de uma eau de toilette, que chega a 15%. É o mínimo que usamos em qualquer perfume da casa.</div>
+        <div class="fact"><b>Feito à mão, em lotes</b>Cada perfume macera antes de ser envasado. Cada um tem o seu Nº, e o lote identifica a produção do seu frasco.</div>
+        <div class="fact"><b>Para poucos</b>Para quem exige qualidade de perfume de nicho, sem precisar gastar R$ 3 mil num frasco.</div>
+      </div>
+      <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="hint"><i></i>Arraste o frasco para girar</div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="spray" style="height:170vh">
+  <div class="stick">
+    <div class="media"><video id="sprayV" src="rastro/media/spray.mp4" poster="rastro/media/spray.jpg" muted playsinline loop preload="auto"></video></div>
+    <div class="copy top" id="sprayCopy" style="opacity:0">
+      <p class="caps" style="color:#fff">Alguns perfumes são feitos para serem sentidos. Outros, para serem lembrados.</p>
+      <p class="slogan" id="tagB">Deixe seu rastro.</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
 
 <div class="util">Até 2x mais essência que um perfume comum &nbsp;·&nbsp; <b>Pré-venda aberta</b> &nbsp;·&nbsp; Tiragem limitada</div>
 
@@ -432,6 +585,79 @@ footer .legal .gold{color:#c9a24b}
   </ul>
 </div></section>
 
+<div class="rx" id="rxClub">
+<section class="paper">
+  <div class="inner">
+    <p class="kicker">Tiragem limitada</p>
+    <h2 class="caps">Lotes pequenos. Sem reposição imediata.</h2>
+    <p>Cada Nº é produzido à mão, em poucas unidades. Quando um lote acaba, o próximo só fica pronto depois da maceração.</p>
+    <div class="lots"><div><b>Lote</b><span>pequeno e numerado</span></div><div><b>Maceração</b><span>antes do envase</span></div><div><b>Fila</b><span>aviso quando voltar</span></div></div>
+    <div class="btns">
+      <a class="btn solid" href="https://wa.me/5548992166905?text=Ol%C3%A1!%20Quero%20entrar%20na%20fila%20do%20pr%C3%B3ximo%20lote.%20O%20N%C2%BA%20que%20eu%20quero%20%C3%A9%3A%20">Entrar na fila</a>
+      <a class="btn" href="#colecao">Ver a coleção</a>
+    </div>
+  </div>
+</section>
+
+<section id="clubTeaser" class="dark" aria-label="Cougar Exclusive Club">
+  <div class="club">
+    <img src="rastro/media/club100.jpg" alt="Frasco Cougar Parfum de 100 ml sobre mármore preto">
+    <div class="txt">
+      <p class="kicker">Cougar Exclusive Club</p>
+      <h2 class="caps" style="color:#fff">Um frasco diferente. Para pessoas diferentes.</h2>
+      <p>Algumas pessoas não querem o que todo mundo usa. Querem mais intensidade daquele perfume que já amam.</p>
+      <p>Por isso o Club tem o seu próprio frasco: 100 ml, em concentrações de 40% e 50%, preparado sob encomenda.</p>
+      <p style="color:#fff">Para acessar, é preciso ter feito ao menos uma compra na Cougar Parfum. A sua chave vem no cartão da caixa.</p>
+      <div class="btns"><button class="btn solid" type="button" data-gate>Já tenho a minha chave</button><a class="btn" href="#colecao">Fazer minha primeira compra</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="club" aria-label="Cougar Exclusive Club">
+  <div class="club dark">
+    <img src="rastro/media/club100.jpg" alt="Frasco Cougar Parfum de 100 ml sobre mármore preto">
+    <div class="txt">
+      <p class="kicker">Fora do catálogo</p>
+      <h2 class="caps" style="color:#fff">Cougar Exclusive Club</h2>
+      <p>Algumas pessoas não querem outro perfume. Querem mais daquele que já amam.</p>
+      <p>Para elas, preparamos sob encomenda um frasco de 100 ml do seu Nº em concentração mais alta, com o seu nome no cartão.</p>
+      <p>Nem todo perfume aceita ir além. Só entram na seleção os Nºs que mantêm o equilíbrio e a identidade na nova concentração.</p>
+      <div class="tiers">
+        <div data-c="40" role="button" tabindex="0"><b>40%</b><em>R$ 200</em><span>Mais intensidade daquilo que você já ama.</span></div>
+        <div data-c="50" role="button" tabindex="0" class="sel"><b>50%</b><em>R$ 250</em><span>Um nível para poucos perfumes e poucas pessoas.</span></div>
+      </div>
+      <p class="kicker" style="margin-top:30px">Já preparados a 50%</p>
+      <p>Intensidade máxima da casa, em 100 ml.</p>
+      <ul class="list">
+        <li><b>Stronger With You</b><span>Inspiração · Armani</span><em>50%</em></li>
+        <li><b>Himalaya</b><span>Inspiração · Creed</span><em>50%</em></li>
+        <li><b>Acqua di Giò + Ambroxan</b><span>Inspiração · Giorgio Armani</span><em>50%</em></li>
+        <li><b>L'Interdit</b><span>Inspiração · Givenchy</span><em>50%</em></li>
+        <li><b>Olympéa</b><span>Inspiração · Paco Rabanne</span><em>50%</em></li>
+      </ul>
+      <div class="tag50">
+        <img class="lblimg" id="lblImg" src="rastro/media/label_50.png" alt="Etiqueta do Cougar Exclusive Club: Cougar Parfum, Exclusive Club, Edição Personalizada, nome do cliente, Creed Himalaya, 50% de concentração">
+        <p>Cada frasco do Club leva uma etiqueta de Edição Personalizada, com o nome de quem pediu, o perfume e a concentração. Ele é seu, e de mais ninguém.</p>
+      </div>
+      <p class="note">Antes de produzir, confirmamos pelo WhatsApp quais concentrações estão disponíveis para o seu Nº. 100 ml, sob encomenda.</p>
+      <div class="btns"><a class="btn solid" id="clubBtn" href="https://wa.me/5548992166905">Solicitar pelo WhatsApp</a></div>
+      <p class="sig">Porque algumas pessoas não usam o que todo mundo usa.</p>
+    </div>
+  </div>
+</section>
+
+<div class="rxwhisper" style="padding:18px max(5vw,18px) 30px;background:#000"><button class="whisper" id="whisper" type="button">Algumas fragrâncias não estão no catálogo.</button></div>
+<dialog id="gate">
+  <form id="gateForm">
+    <h3>Cougar Exclusive Club</h3>
+    <p>Para quem já tem um Cougar. Digite o Nº do seu perfume e a sua chave.</p>
+    <div class="field"><label for="gNum">Nº do seu perfume</label><input id="gNum" inputmode="numeric" maxlength="3" autocomplete="off" required></div>
+    <div class="field"><label for="gKey">Chave</label><input id="gKey" inputmode="numeric" maxlength="6" autocomplete="off" required></div>
+    <p id="gateMsg" aria-live="polite"></p>
+    <div class="dlg-btns"><button class="btn" type="button" id="gateClose">Fechar</button><button class="btn solid" type="submit" style="background:#fff;color:#000;border-color:#fff">Entrar</button></div>
+  </form>
+</dialog>
+</div>
 <footer id="contato"><div class="wrap">
   <div><img class="flogo" src="img/423f859e06.png" alt="Cougar Parfum"><div class="tag">Deixe seu rastro.</div></div>
   <div><h4>Navegar</h4><ul><li><a href="#colecao">A Coleção</a></li><li><a href="#casa">Nossa História</a></li><li><a href="#top">Início</a></li></ul></div>
@@ -719,6 +945,80 @@ _toTop(); window.addEventListener('load', _toTop); setTimeout(_toTop, 250);
 initAdmin(); renderGrid(); renderCart();
 
 try{ document.getElementById('maxnum').textContent=pad(Math.max.apply(null,PRODUCTS.map(function(p){return p.num;}))); }catch(e){}
+</script>
+<script>
+(function(){
+
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight;return h>0?clamp(-r.top/h,0,1):0};
+const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+
+const hero=document.getElementById('hero');
+hero.playbackRate=0.8;hero.addEventListener('loadedmetadata',()=>{hero.playbackRate=0.8;tryPlay(hero)});tryPlay(hero);
+const unlock=()=>{if(hero.paused)tryPlay(hero);if(sprayOn&&sv.paused)tryPlay(sv)};
+['touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+addEventListener('scroll',()=>{const r=hero.getBoundingClientRect();if(r.bottom>0&&hero.paused)tryPlay(hero)},{passive:true});
+
+const cv=document.getElementById('orbitCv'),ctx=cv.getContext('2d');
+const N=64,imgs=[];let cur=0,drawn=-1,drag=0,dragging=false,lx=0;
+function draw(force){
+  const i=Math.round(cur);if(!force&&i===drawn)return;
+  let k=i;while(k>=0&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k--;
+  if(k<0){k=i;while(k<N&&!(imgs[k]&&imgs[k].complete&&imgs[k].naturalWidth))k++;if(k>=N)return}
+  const im=imgs[k],W=cv.width,H=cv.height,s=(innerWidth<=760?Math.min:Math.max)(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);drawn=i;
+}
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=()=>{if(Math.abs(i-cur)<2)draw(true)};im.src='rastro/media/rot2/'+String(i).padStart(3,'0')+'.jpg';imgs.push(im)}
+const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);drawn=-1;draw(true)};
+cv.addEventListener('pointerdown',e=>{dragging=true;lx=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(!dragging)return;drag+=(e.clientX-lx)*0.18;lx=e.clientX});
+const up=()=>{dragging=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+
+const orbit=document.getElementById('orbit'),facts=[...document.querySelectorAll('#facts .fact')],dots=[...document.querySelectorAll('#dots i')];
+const spray=document.getElementById('spray'),sv=document.getElementById('sprayV'),sc=document.getElementById('sprayCopy'),sm=sv.parentElement,tagB=document.getElementById('tagB');
+let lastFact=0,sprayOn=false;
+function tick(){
+  const p=prog(orbit);
+  drag=clamp(drag,-p*(N-1),(1-p)*(N-1));
+  cur+=(clamp(p*(N-1)+drag,0,N-1)-cur)*0.25;draw(false);
+  const f=Math.min(facts.length-1,Math.floor(p*facts.length));
+  if(f!==lastFact){facts[lastFact].classList.remove('on');dots[lastFact].classList.remove('on');facts[f].classList.add('on');dots[f].classList.add('on');lastFact=f}
+  const r=spray.getBoundingClientRect();
+  sm.style.opacity=clamp((innerHeight-r.top)/(innerHeight*0.9),0,1).toFixed(3);
+  const vis=r.top<innerHeight*0.5&&r.bottom>innerHeight*0.5;
+  if(vis&&!sprayOn){sprayOn=true;sv.currentTime=0;tryPlay(sv)}
+  if(!vis&&sprayOn){sprayOn=false;sv.pause()}
+  const st=sv.currentTime;sc.style.opacity=sprayOn&&st>9.5?1:0;tagB.style.opacity=sprayOn&&st>12.3?1:0;
+  requestAnimationFrame(tick);
+}
+addEventListener('resize',fit);fit();requestAnimationFrame(tick);
+
+// Cougar Exclusive Club: entrada discreta (o ritual; a confirmação real é feita no WhatsApp)
+const gate=document.getElementById('gate'),form=document.getElementById('gateForm'),msg=document.getElementById('gateMsg');
+const gNum=document.getElementById('gNum'),gKey=document.getElementById('gKey'),club=document.getElementById('club'),clubBtn=document.getElementById('clubBtn');
+const h=s=>[...s].reduce((a,c)=>(a*131+c.charCodeAt(0)+7)%1000003,17);
+const openClub=(n,scroll)=>{
+  club.classList.add('open');document.getElementById('clubTeaser').classList.add('hide');
+  const t='Olá! Sou do Cougar Exclusive Club. Meu perfume é o Nº '+n+' e quero solicitar a versão de 100 ml. Nome para o frasco: ';
+  clubBtn.href='https://wa.me/5548992166905?text='+encodeURIComponent(t);
+  if(scroll)club.scrollIntoView({behavior:'smooth'});
+};
+try{const saved=localStorage.getItem('cougarClub');if(saved)openClub(saved,false)}catch(_){}
+const openGate=()=>{msg.textContent='';if(gate.showModal)gate.showModal();else gate.setAttribute('open','')};
+document.getElementById('whisper').addEventListener('click',openGate);
+document.querySelectorAll('[data-gate]').forEach(b=>b.addEventListener('click',openGate));
+const lblImg=document.getElementById('lblImg');document.querySelectorAll('.tiers [data-c]').forEach(t=>{const pick=()=>{document.querySelectorAll('.tiers [data-c]').forEach(x=>x.classList.toggle('sel',x===t));lblImg.src='rastro/media/label_'+t.dataset.c+'.png'};t.addEventListener('click',pick);t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})});
+document.getElementById('gateClose').addEventListener('click',()=>gate.close());
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=parseInt(gNum.value,10),k=gKey.value.trim();
+  if(!(n>=1&&n<=99)||h('cougar|'+k)!==710292){msg.textContent='Esse acesso não confere. A chave está no cartão da sua primeira compra.';return}
+  const num=String(n).padStart(2,'0');
+  try{localStorage.setItem('cougarClub',num)}catch(_){}
+  gate.close();openClub(num,true);
+});
+
+})();
 </script>
 </body>
 </html>
