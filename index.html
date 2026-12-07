@@ -457,6 +457,18 @@ footer .legal .gold{color:#c9a24b}
 .rx .rxmark .s{font:500 clamp(10px,1vw,12px)/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.42em;padding-left:.42em;color:#d9b86a}
 .rx .rxskip2{display:inline-block;margin-top:12px;font:500 12px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#cfcfcf;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding:6px 0}
 @media(min-width:761px){.rx #filme .stick{padding-top:118px}.rx .rxmark{background:none;padding-top:30px}}
+.loved{display:inline-block;margin:2px 0 6px;font:500 10px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a5332b}
+.search{position:relative;max-width:560px;margin:0 auto 26px}
+.search input{width:100%;height:52px;border:1px solid var(--line);background:#fff;color:var(--ink);font:400 16px Jost,sans-serif;padding:0 48px 0 18px;border-radius:0;-webkit-appearance:none}
+.search input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:22px;color:var(--soft);cursor:pointer;display:none}
+.search.has button{display:block}
+.qnote{grid-column:1/-1;text-align:center;padding:6px 10px 18px;color:var(--ink)}
+.qnote h3{font:500 22px/1.25 'Cormorant Garamond',Georgia,serif;margin:0 0 6px}
+.qnote p{margin:0 auto 10px;max-width:46ch;color:var(--soft);font-size:15px}
+.qnote .qbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.qnote .qbtns a,.qnote .qbtns button{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -579,8 +591,13 @@ footer .legal .gold{color:#c9a24b}
     <div class="guia-grid" id="guiaGrid"></div>
     <div class="guia-quiz"><button class="btn" id="quizBtn">Fazer o teste · 30 segundos</button></div>
   </div>
+  <div class="search" role="search">
+    <input id="q" type="search" autocomplete="off" placeholder="Procure o perfume que você ama (ex.: Sauvage, Good Girl)" aria-label="Pesquisar perfume">
+    <button id="qClear" type="button" aria-label="Limpar pesquisa">×</button>
+  </div>
   <div class="filters" id="filters">
     <button data-f="todos" aria-pressed="true">Todos</button>
+    <button data-f="desejados" aria-pressed="false">Mais desejados</button>
     <button data-f="Masculino" aria-pressed="false">Masculino</button>
     <button data-f="Feminino" aria-pressed="false">Feminino</button>
     <button data-f="Unissex" aria-pressed="false">Unissex</button>
@@ -831,7 +848,7 @@ function cardHtml(p){
     '<div class="picw"><button class="pic" data-zoom="'+p.id+'" aria-label="Ampliar Nº '+pad(p.num)+'"><img src="'+p.img+'" alt="Cougar Parfum Nº '+pad(p.num)+' — pirâmide olfativa">'+(p.img2?'<img class="alt" loading="lazy" src="'+p.img2+'" alt="Cougar Parfum Nº '+pad(p.num)+' — comparativo de preço">':'')+'<span class="zoom">Ampliar</span></button>'+(p.img2?'<div class="pdots"><button class="on" data-pv="0" aria-label="Pirâmide olfativa"></button><button data-pv="1" aria-label="Comparativo de preço"></button></div>':'')+'</div>'+
     '<div class="body">'+
       '<div class="top"><span class="num">Nº '+pad(p.num)+'</span>'+stockTag(p)+'</div>'+
-      '<div class="fam">'+p.fam+'</div>'+
+      '<div class="fam">'+p.fam+'</div>'+([2,4,1,51,5,6,3,58,9,12,15,16].indexOf(p.num)>=0?'<div class="loved">As mulheres amam</div>':'')+
       (p.insp?'<div class="insp">inspiração: <b>'+p.insp+'</b></div>':'')+
       '<div class="price">'+orig+'<span class="now">'+BRL(p.price)+' <small>A partir de 30% de concentração de essência</small></span></div>'+
       '<button class="add'+(pre?' pre':'')+'"'+(p.sold?' disabled':'')+' data-add="'+p.id+'">'+(p.sold?'Esgotado':(pre?'Reservar':'Adicionar'))+'</button>'+
@@ -852,6 +869,12 @@ function renderGuia(){ var el=document.getElementById('guiaGrid'); if(!el) retur
   el.innerHTML=Object.keys(GRUPOS).map(function(k){ var g=GRUPOS[k]; var n=PRODUCTS.filter(function(p){return p.grp===k && !p.sold;}).length;
     return '<button class="gcard" data-grp="'+k+'"><span class="gic">'+g.ic+'</span><span class="gt">'+g.t+'</span><span class="gc">'+g.cheiro+'</span><span class="gq">'+g.quando+'</span><span class="gn">'+n+' perfumes</span></button>'; }).join(''); }
 function renderGrid(){
+  if(filter==='desejados'){
+    var MD=[2,4,1,51,5,6,3,58,9,12,15,16], FD=[29,32,33,34,35,36,31,37,57,70,44,41];
+    var pick=function(arr){ return arr.map(function(n){ return PRODUCTS.find(function(p){return p.num===n && !p.sold;}); }).filter(Boolean); };
+    var m=pick(MD), f=pick(FD); shownList=m.concat(f);
+    $('#grid').innerHTML='<h3 class="grouphd">Masculinos que as mulheres mais elogiam</h3>'+m.map(cardHtml).join('')+'<h3 class="grouphd">Femininos mais amados</h3>'+f.map(cardHtml).join(''); return; }
+  if(filter==='busca'){ renderSearch(); return; }
   if(filter==='esgotado'){ var le=PRODUCTS.filter(function(p){ return ADMIN && p.sold; }); shownList=le; $('#grid').innerHTML=le.map(cardHtml).join(''); return; }
   if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && p.grp===gk; }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
     $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+lg.map(cardHtml).join(''); return; }
@@ -873,6 +896,54 @@ function renderGrid(){
 }
 function count(){ return Object.values(cart).reduce(function(a,b){return a+b;},0); }
 function total(){ return Object.keys(cart).reduce(function(s,id){ var p=byId(id); return s+(p?p.price*cart[id]:0); },0); }
+
+var QDICT={
+ 'black opium':['doces','Feminino'],'angel':['doces','Feminino'],'alien':['doces','Feminino'],'lady million':['doces','Feminino'],'fame':['florais','Feminino'],'idole':['florais','Feminino'],'born in roma donna':['doces','Feminino'],'donna born in roma':['doces','Feminino'],'very good girl':['doces','Feminino'],'chance':['florais','Feminino'],'jadore':['florais','Feminino'],'flowerbomb':['florais','Feminino'],'her':['doces','Feminino'],'light blue':['frescos',''],'ck one':['frescos','Unissex'],'baccarat':['intensos','Unissex'],'baccarat rouge':['intensos','Unissex'],'br540':['intensos','Unissex'],'kayali':['doces','Feminino'],'vanilla 28':['doces','Feminino'],'omnia':['florais','Feminino'],'gucci bloom':['florais','Feminino'],'bloom':['florais','Feminino'],'flora':['florais','Feminino'],'si':['doces','Feminino'],'my way':['florais','Feminino'],'cloud':['doces','Feminino'],'ariana':['doces','Feminino'],'sol de janeiro':['doces','Feminino'],'cheirosa':['doces','Feminino'],'yara':['doces','Feminino'],'khamrah':['doces','Unissex'],'9pm':['doces','Masculino'],'hawas':['frescos','Masculino'],'supremacy':['amadeirados','Masculino'],'club de nuit':['amadeirados',''],'layton':['intensos','Masculino'],'pegasus':['doces','Masculino'],'herod':['intensos','Masculino'],'kirke':['doces','Unissex'],'naxos':['doces','Unissex'],'bad boy':['aromaticos','Masculino'],'the most wanted':['doces','Masculino'],'wanted':['aromaticos','Masculino'],'phantom':['aromaticos','Masculino'],'spicebomb':['intensos','Masculino'],'noir extreme':['doces','Masculino'],'ombre leather':['intensos','Unissex'],'le male':['doces','Masculino'],'elixir':['intensos','Masculino'],'ferrari':['aromaticos','Masculino'],'ch men':['aromaticos','Masculino'],'212 men':['aromaticos','Masculino'],'polo':['aromaticos','Masculino'],'cool water':['frescos','Masculino'],'acqua di parma':['frescos','Unissex'],'eternity':['frescos',''],'luna rossa':['aromaticos','Masculino'],'uomo':['aromaticos','Masculino'],'born in roma':['aromaticos','Masculino'],'dylan blue':['frescos','Masculino'],'pour homme':['aromaticos','Masculino'],'malbec':['amadeirados','Masculino'],'egeo':['doces',''],'kaiak':['frescos',''],'essencial':['amadeirados',''],'lily':['florais','Feminino'],'quasar':['frescos','Masculino'],'zaad':['amadeirados','Masculino'],'floratta':['florais','Feminino'],'coffee':['doces',''],'arbo':['amadeirados','Masculino'],'uomini':['amadeirados','Masculino'],'oud':['intensos','Unissex'],'tom ford':['intensos','Unissex'],'creed':['amadeirados','Masculino'],'marly':['doces',''],'xerjoff':['doces','Unissex'],'nishane':['amadeirados','Unissex'],'lattafa':['doces',''],'armaf':['amadeirados','']
+};
+var QNOTES=[[/baunilha|doce|caramel|gourmand|cereja|mel\b|chocolate|cafe|tonka/,'doces'],[/madeira|amadeirad|couro|cedro|vetiver|sandalo/,'amadeirados'],[/citric|limao|fresc|aquatic|marinh|mar\b|bergamota|verao/,'frescos'],[/lavanda|erva|aromatic|barbearia|menta/,'aromaticos'],[/flor|rosa|jasmim|floral|lirio|peonia/,'florais'],[/oud|especiar|ambar|intens|tabaco|noite|incenso/,'intensos'],[/feminin|mulher/,'Feminino'],[/masculin|homem/,'Masculino']];
+function qnorm(t){ return (t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9% ]+/g,' ').replace(/\s+/g,' ').trim(); }
+function qhay(p){ return qnorm('n'+p.num+' '+pad(p.num)+' '+p.insp+' '+p.fam+' '+p.line+' '+(p.grp&&GRUPOS[p.grp]?GRUPOS[p.grp].t+' '+GRUPOS[p.grp].cheiro:'')); }
+function qesc(t){ return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function qsimilar(grp,line,exclude){
+  var L=PRODUCTS.filter(function(p){ return !p.sold && !p.macer && p.grp===grp && p.num!==exclude; });
+  L.sort(function(a,b){ var la=(line&&(a.line===line||a.line==='Unissex'))?0:1, lb=(line&&(b.line===line||b.line==='Unissex'))?0:1; return la-lb || ((b.stock>0)-(a.stock>0)) || a.num-b.num; });
+  return L.slice(0,6);
+}
+function renderSearch(){
+  var raw=$('#q').value.trim(), q=qnorm(raw), toks=q.replace(/^n ?(\d)/,'n$1').split(' ').filter(Boolean);
+  var all=PRODUCTS.map(function(p){ return {p:p,h:qhay(p)}; });
+  var hit=all.filter(function(o){ return toks.every(function(t){ return o.h.indexOf(t)>=0; }); }).map(function(o){return o.p;});
+  var live=hit.filter(function(p){return !p.sold;}), gone=hit.filter(function(p){return p.sold;});
+  var note='', list=[];
+  if(live.length){
+    live.sort(function(a,b){ return (a.macer?1:0)-(b.macer?1:0) || a.num-b.num; });
+    note='<div class="qnote"><p>'+live.length+(live.length>1?' perfumes encontrados':' perfume encontrado')+' para «'+qesc(raw)+'»</p></div>'; list=live;
+  } else {
+    var grp='', line='', exclude=0, label='';
+    if(gone.length){ grp=gone[0].grp; line=gone[0].line; exclude=gone[0].num; label='O Nº '+pad(gone[0].num)+' ('+qesc(gone[0].insp.split(' · ').pop())+') esgotou neste lote.'; }
+    if(!grp){ var keys=Object.keys(QDICT).sort(function(a,b){return b.length-a.length;}); for(var i=0;i<keys.length;i++){ var k=keys[i]; if((' '+q+' ').indexOf(' '+k+' ')>=0 || (k.length>=4 && q.length>=4 && k.indexOf(q)===0)){ grp=QDICT[k][0]; line=QDICT[k][1]; break; } } }
+    QNOTES.forEach(function(r){ if(r[0].test(q)){ if(r[1]==='Feminino'||r[1]==='Masculino'){ if(!line) line=r[1]; } else if(!grp) grp=r[1]; } });
+    if(grp && GRUPOS[grp]){
+      list=qsimilar(grp,line,exclude); var G=GRUPOS[grp];
+      note='<div class="qnote"><h3>'+(label||'Ainda não temos «'+qesc(raw)+'» no catálogo.')+'</h3><p>'+(label?'Estes':'Pelo estilo, estes')+' são da mesma família, <b>'+G.t+'</b> ('+G.cheiro.toLowerCase()+'), e devem agradar quem gosta dele:</p></div>';
+    } else {
+      note='<div class="qnote"><h3>Não encontramos «'+qesc(raw)+'».</h3><p>Me conte do que você gosta que eu te indico um parecido, ou descubra o seu estilo em 30 segundos.</p><div class="qbtns"><button type="button" id="qQuiz">Fazer o teste</button><a href="https://wa.me/5548992166905?text='+encodeURIComponent('Olá! Procurei «'+raw+'» no site da Cougar Parfum e não encontrei. Tem algum parecido?')+'">Perguntar no WhatsApp</a></div></div>';
+    }
+  }
+  shownList=list; $('#grid').innerHTML=note+list.map(cardHtml).join('');
+}
+(function(){
+  var q=$('#q'), box=q.parentElement, t=null;
+  var go=function(){ var v=q.value.trim(); box.classList.toggle('has',v.length>0);
+    if(v.length>=2){ filter='busca'; [].forEach.call(document.querySelectorAll('#filters button'),function(b){b.setAttribute('aria-pressed','false');}); [].forEach.call(document.querySelectorAll('.gcard'),function(b){b.classList.remove('on');}); renderGrid(); }
+    else if(filter==='busca'){ filter='todos'; var tb=document.querySelector('#filters button[data-f="todos"]'); if(tb) tb.setAttribute('aria-pressed','true'); renderGrid(); } };
+  q.addEventListener('input',function(){ clearTimeout(t); t=setTimeout(go,180); });
+  q.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); go(); q.blur(); $('#grid').scrollIntoView({behavior:'smooth',block:'start'}); } });
+  $('#qClear').addEventListener('click',function(){ q.value=''; go(); q.focus(); });
+  document.addEventListener('click',function(e){ if(e.target && e.target.id==='qQuiz'){ var b=document.getElementById('quizBtn'); if(b) b.click(); } });
+  document.getElementById('filters').addEventListener('click',function(e){ if(e.target.closest('button')){ q.value=''; box.classList.remove('has'); } },true);
+})();
+
 function renderCart(){
   $('#bagCt').textContent = count();
   var ids=Object.keys(cart);
