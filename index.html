@@ -469,6 +469,27 @@ footer .legal .gold{color:#c9a24b}
 .qnote p{margin:0 auto 10px;max-width:46ch;color:var(--soft);font-size:15px}
 .qnote .qbtns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 .qnote .qbtns a,.qnote .qbtns button{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid var(--ink);background:none;color:var(--ink);font:500 12px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+
+/* Kits */
+.kits{max-width:1100px; margin:0 auto 34px; border:1px solid var(--ink); padding:26px clamp(16px,3vw,32px); text-align:center}
+.kits h3{font-size:clamp(22px,2.6vw,30px); font-weight:500; margin:8px 0 18px; letter-spacing:-.015em}
+.kgrid{display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:760px; margin:0 auto}
+.kcard{position:relative; border:1px solid var(--line); padding:20px 16px 16px}
+.kcard.best{border-color:var(--ink); background:#0f0d0a; color:#f4ede0}
+.kcard .tag{position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:#d9c08a; color:#0f0d0a; font-size:10px; letter-spacing:.14em; text-transform:uppercase; padding:3px 10px; font-weight:600}
+.kn{font-size:20px; font-weight:600} .kn span{display:block; font-size:13px; font-weight:400; color:var(--soft)} .best .kn span{color:#cfc6b4}
+.kv{margin-top:10px; display:flex; align-items:baseline; justify-content:center; gap:10px}
+.kv s{color:var(--red); font-size:14px} .best .kv s{color:#e0675d}
+.kv strong{font-size:38px; font-weight:600; letter-spacing:-.02em} .best .kv strong{color:#e8cf93}
+.kv em{font-style:normal; font-size:12px; text-transform:uppercase; letter-spacing:.12em}
+.kd{font-size:12px; color:var(--soft); margin-top:4px} .best .kd{color:#cfc6b4}
+.knote{font-size:12.5px; color:var(--soft); max-width:62ch; margin:16px auto 0; line-height:1.55}
+.kitbox{font-size:12.5px; line-height:1.5; background:#f7f5f1; border-left:2px solid var(--gold-deep); padding:10px 12px; margin:0 0 12px; text-align:left}
+.kitbox.on{background:#0f0d0a; color:#f4ede0; border-color:#d9c08a}
+.kitbox b{display:block} .kitbox.on b{color:#e8cf93}
+.kitbox .kp{display:flex; justify-content:space-between; align-items:baseline; margin-top:6px} .kitbox .kp strong{font-size:22px; color:#e8cf93}
+.kitbox .kc{font-size:11px; color:#b9b09d}
+@media (max-width:640px){ .kgrid{grid-template-columns:1fr; gap:18px} }
 </style>
 </head>
 <body>
@@ -585,6 +606,15 @@ footer .legal .gold{color:#c9a24b}
     <div class="eyebrow">A Coleção</div>
     <h2>Cada fragrância, um número</h2>
     <p>Do Nº 01 ao Nº <span id="maxnum">69</span> — clique em qualquer frasco para ver a pirâmide olfativa completa. O preço de um original equivalente aparece riscado; o seu, ao lado.</p>
+  </div>
+  <div class="kits" id="kits">
+    <div class="eyebrow">Kits Cougar · exclusivo no PIX</div>
+    <h3>Leve mais, ganhe um perfume</h3>
+    <div class="kgrid">
+      <div class="kcard"><div class="kn">3 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 559,70</s><strong>R$ 429</strong><em>no PIX</em></div><div class="kd">4 perfumes · R$ 107 cada</div></div>
+      <div class="kcard best"><div class="tag">Mais vantajoso</div><div class="kn">5 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 859,50</s><strong>R$ 699</strong><em>no PIX</em></div><div class="kd">6 perfumes · R$ 116 cada</div></div>
+    </div>
+    <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. Valores promocionais válidos só no PIX. No cartão, vale a soma dos perfumes de nicho (R$ 449,70 no kit de 3 e R$ 749,50 no kit de 5), com o brinde, mais as taxas do parcelamento. Frete à parte.</p>
   </div>
   <div class="guia" id="guia">
     <div class="guia-hd"><div class="eyebrow">Encontre seu perfume</div><h3>Escolha pelo estilo de cheiro</h3><p>Não sabe por onde começar? Toque num estilo e veja só os perfumes dele, ou faça o teste rápido.</p></div>
@@ -705,6 +735,7 @@ footer .legal .gold{color:#c9a24b}
   <div class="dh"><h3>Sua sacola</h3><button class="x" id="closeCart" aria-label="Fechar">×</button></div>
   <div class="ditems" id="ditems"></div>
   <div class="dfoot">
+    <div id="kitbox"></div>
     <div class="sub"><span class="s-l">Subtotal</span><span class="s-v" id="sub">R$ 0</span></div>
     <p class="note">Pagamento e entrega são finalizados pelo WhatsApp. Grande Florianópolis: entrega a combinar. Demais regiões: frete cotado antes do link de pagamento.</p>
     <button class="btn" id="checkout">Finalizar reserva</button>
@@ -715,6 +746,7 @@ footer .legal .gold{color:#c9a24b}
   <h3>Finalizar reserva</h3>
   <p style="font-size:13px;color:var(--soft);margin:0 0 18px">Confira os itens e toque em <b>Enviar pedido pelo WhatsApp</b>. Seu pedido vai pré-preenchido.</p>
   <div id="sumlist"></div>
+  <div id="kitmod"></div>
   <div class="tot"><span>Subtotal <small style="font-family:var(--sans);font-size:11px;color:var(--faint)">sem frete</small></span><span id="modtot">R$ 0</span></div>
   <ol class="how">
     <li><b>Envie o pedido</b> pelo WhatsApp com o botão abaixo.</li>
@@ -895,6 +927,20 @@ function renderGrid(){
   $('#grid').innerHTML=(BAN?'<div class="linebanner"><img src="'+BAN[0]+'" alt="'+BAN[1]+'" loading="lazy"></div>':'')+list.map(cardHtml).join('');
 }
 function count(){ return Object.values(cart).reduce(function(a,b){return a+b;},0); }
+
+var KITS=[{n:5,pix:699,label:'Kit 5 Nicho + 1 Designer'},{n:3,pix:429,label:'Kit 3 Nicho + 1 Designer'}];
+function kitCalc(){ var nicho=0, units=[]; Object.keys(cart).forEach(function(id){ var p=byId(id); if(!p) return; for(var i=0;i<cart[id];i++) units.push(p); });
+  units.forEach(function(p){ if(p.price>110) nicho++; });
+  var k=null; for(var i=0;i<KITS.length;i++){ if(nicho>=KITS[i].n){ k=KITS[i]; break; } }
+  var full=total(); if(!k) return {kit:null,nicho:nicho,full:full,pix:full};
+  var nUsed=0, giftUsed=false, rest=0, gift=null;
+  units.sort(function(a,b){return b.price-a.price;}).forEach(function(p){ if(p.price>110 && nUsed<k.n){ nUsed++; return; } if(p.price<=110 && !giftUsed){ giftUsed=true; gift=p; return; } rest+=p.price; });
+  return {kit:k,nicho:nicho,full:full-(gift?gift.price:0),pix:k.pix+rest,gift:gift}; }
+function kitHtml(){ var c=kitCalc();
+  if(c.kit){ return '<div class="kitbox on"><b>'+c.kit.label+' aplicado</b>'+(c.gift?'Brinde: Nº '+pad(c.gift.num)+' (Designer).':'Escolha seu <u>brinde da Linha Designer</u> na coleção e adicione à sacola.')+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(c.full)+' + taxas do parcelamento</div></div>'; }
+  if(c.nicho>0){ var f=c.nicho<3?3-c.nicho:5-c.nicho, alvo=c.nicho<3?'3 Nicho + 1 Designer de brinde por R$ 429 no PIX':'5 Nicho + 1 Designer de brinde por R$ 699 no PIX';
+    return '<div class="kitbox">Faltam <b>'+f+' de nicho</b> pro kit: '+alvo+'.</div>'; }
+  return '<div class="kitbox">Kits no PIX: 3 Nicho + 1 Designer de brinde por <b>R$ 429</b> · 5 Nicho + 1 Designer por <b>R$ 699</b>.</div>'; }
 function total(){ return Object.keys(cart).reduce(function(s,id){ var p=byId(id); return s+(p?p.price*cart[id]:0); },0); }
 
 var QDICT={
@@ -954,7 +1000,7 @@ function renderCart(){
       '<div class="qty"><button data-dec="'+id+'">−</button><span>'+q+'</span><button data-inc="'+id+'">+</button></div>'+
       '<button class="rm" data-rm="'+id+'">Remover</button></div>'+
       '<div class="pr">'+BRL(p.price*q)+'</div></div>'; }).join(''); }
-  $('#sub').textContent = BRL(total()); persist();
+  $('#sub').textContent = BRL(total()); var kb=document.getElementById('kitbox'); if(kb) kb.innerHTML=kitHtml(); persist();
 }
 function openCart(){ $('#drawer').classList.add('show'); $('#scrim').classList.add('show'); }
 function closeCart(){ $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
@@ -1019,10 +1065,10 @@ $('#checkout').addEventListener('click', function(){
   if(!count()){ toast('Sua sacola está vazia'); return; }
   var ids=Object.keys(cart);
   $('#sumlist').innerHTML = ids.map(function(id){ var p=byId(id); return '<div class="sumrow"><span>'+cart[id]+'× Nº '+pad(p.num)+'</span><span>'+BRL(p.price*cart[id])+'</span></div>'; }).join('');
-  $('#modtot').textContent = BRL(total()); $('#modal').classList.add('show'); closeCart();
+  $('#modtot').textContent = BRL(total()); document.getElementById('kitmod').innerHTML=kitHtml(); $('#modal').classList.add('show'); closeCart();
 });
 $('#modal').addEventListener('click', function(e){ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
-function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+'\n\nSubtotal (sem frete): '+BRL(total())+'\n\nMeu CEP para entrega: '; }
+function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+'\nNo PIX: '+BRL(c.pix)+'\nNo cartão: '+BRL(c.full)+' + taxas do parcelamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+'\n\nMeu CEP para entrega: '; }
 function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Pedido copiado — cole no WhatsApp'); }catch(e){ toast('Anote os itens e mande no WhatsApp <b>(48) 99216-6905</b>'); } }
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
