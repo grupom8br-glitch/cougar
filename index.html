@@ -615,7 +615,7 @@ footer .legal .gold{color:#c9a24b}
       <div class="kcard"><div class="kn">3 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 559,70</s><strong>R$ 429</strong><em>no PIX</em></div><div class="kd">4 perfumes · R$ 107 cada</div></div>
       <div class="kcard best"><div class="tag">Mais vantajoso</div><div class="kn">5 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 859,50</s><strong>R$ 699</strong><em>no PIX</em></div><div class="kd">6 perfumes · R$ 116 cada</div></div>
     </div>
-    <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. No Kit Misto você paga o valor de cada perfume e ganha o brinde (PIX ou cartão, com as taxas do parcelamento no cartão). Kits Nicho: valores promocionais só no PIX. No cartão, vale a soma dos perfumes de nicho (R$ 449,70 no kit de 3 e R$ 749,50 no kit de 5), com o brinde, mais as taxas do parcelamento. Frete à parte.</p>
+    <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. No Kit Misto você paga o valor de cada perfume e ganha o brinde, no PIX ou no cartão. Kits Nicho: valores promocionais só no PIX. No cartão, você vê as parcelas no link de pagamento. Frete à parte.</p>
   </div>
   <div class="guia" id="guia">
     <div class="guia-hd"><div class="eyebrow">Encontre seu perfume</div><h3>Escolha pelo estilo de cheiro</h3><p>Não sabe por onde começar? Toque num estilo e veja só os perfumes dele, ou faça o teste rápido.</p></div>
@@ -945,8 +945,8 @@ function kitCalc(){ var units=[]; Object.keys(cart).forEach(function(id){ var p=
 var MIX={n:5,mix:1,label:'Kit Misto: 5 perfumes + 1 Designer de brinde'};
 function kitHtml(){ var c=kitCalc();
   if(c.kit){ var gtxt=c.gift?'Brinde: Nº '+pad(c.gift.num)+' (Designer).':'Escolha seu <u>brinde da Linha Designer</u> na coleção e adicione à sacola.';
-    if(c.kit.mix) return '<div class="kitbox on"><b>'+c.kit.label+'</b>'+gtxt+'<div class="kp"><span>Total</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">Cartão: mesmo valor + taxas do parcelamento</div></div>';
-    return '<div class="kitbox on"><b>'+c.kit.label+' aplicado</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(c.full)+' + taxas do parcelamento</div></div>'; }
+    if(c.kit.mix) return '<div class="kitbox on"><b>'+c.kit.label+'</b>'+gtxt+'<div class="kp"><span>Total</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão, você vê as parcelas no link de pagamento</div></div>';
+    return '<div class="kitbox on"><b>'+c.kit.label+' aplicado</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão, você vê as parcelas no link de pagamento</div></div>'; }
   if(c.n>0){ var f=5-c.n, extra=(c.nicho>0&&c.nicho<3)?' Ou leve '+(3-c.nicho)+' de nicho a mais pro kit de 3 Nicho + 1 brinde por R$ 429 no PIX.':'';
     return '<div class="kitbox">Faltam <b>'+f+' perfume'+(f>1?'s':'')+'</b> (qualquer linha) pra ganhar 1 Designer de brinde.'+extra+'</div>'; }
   return '<div class="kitbox">Leve 5 perfumes de qualquer linha e ganhe 1 Designer. Kits Nicho no PIX: 3 + 1 brinde por <b>R$ 429</b> · 5 + 1 brinde por <b>R$ 699</b>.</div>'; }
@@ -1077,7 +1077,7 @@ $('#checkout').addEventListener('click', function(){
   $('#modtot').textContent = BRL(total()); document.getElementById('kitmod').innerHTML=kitHtml(); $('#modal').classList.add('show'); closeCart();
 });
 $('#modal').addEventListener('click', function(e){ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
-function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix)+' (cartão: + taxas)':'\nNo PIX: '+BRL(c.pix)+'\nNo cartão: '+BRL(c.full)+' + taxas do parcelamento'):'\n\nSubtotal (sem frete): '+BRL(total()); })()+'\n\nMeu CEP para entrega: '; }
+function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix):'\nNo PIX: '+BRL(c.pix))+'\nNo cartão: parcelas no link de pagamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+'\n\nMeu CEP para entrega: '; }
 function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Pedido copiado — cole no WhatsApp'); }catch(e){ toast('Anote os itens e mande no WhatsApp <b>(48) 99216-6905</b>'); } }
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
