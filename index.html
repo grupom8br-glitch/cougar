@@ -879,7 +879,7 @@ function stockTag(p){
   return '<span class="stk">Pronta entrega</span>';
 }
 
-var IGS={}; [].concat(Array.from({length:73},function(_,i){return i+1;}),[75,76,77,78,79,80,81]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
+var IGS={}; [].concat(Array.from({length:74},function(_,i){return i+1;}),[75,76,77,78,79,80,81]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
 PRODUCTS.forEach(function(p){ if(IGS[p.num]) p.img2=IGS[p.num]; });
 function cardHtml(p){
   var orig = p.orig ? '<span class="anchor"><span class="alabel">preço médio do original</span><span class="orig">'+BRL(p.orig)+'</span></span>' : '';
