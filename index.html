@@ -60,6 +60,17 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 .dnav{position:absolute; top:calc(50% - 40px); z-index:3; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:26px; line-height:1; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.12); display:none}
 .dprev{left:16px} .dnext{right:16px}
 @media (min-width:900px){ .dnav{display:block} }
+.cepbox{margin:14px 0 4px}
+.kitbox:not(.on) b{display:inline}
+.cepbox label{display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-bottom:6px}
+.cepr{display:flex; gap:8px}
+.cepr input{flex:1; min-width:0; width:100%; height:46px; border:1px solid var(--line); padding:0 12px; font:500 17px var(--sans); border-radius:0; background:#fff; color:var(--ink)}
+.cepr button{flex:none; height:46px; padding:0 18px; border:1px solid var(--ink); background:var(--ink); color:#fff; font:500 13px var(--sans); letter-spacing:.08em; text-transform:uppercase; cursor:pointer}
+#freteOut{font-size:15px; margin-top:10px; line-height:1.45}
+#freteOut .fr{display:flex; justify-content:space-between; gap:10px}
+#freteOut .fr b{white-space:nowrap}
+#freteOut small{display:block; color:var(--soft); font-size:12.5px; margin-top:4px}
+#freteOut .ftot{display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:17px}
 .dv{position:fixed; inset:0; z-index:420; background:rgba(10,8,6,.95); display:none; align-items:center; justify-content:center; padding:20px}
 .dv.show{display:flex}
 .dv .dvin{width:min(420px,92vw); max-height:88vh; aspect-ratio:9/16; display:flex; align-items:center; justify-content:center}
@@ -830,9 +841,10 @@ var DEPO=[
   <div id="sumlist"></div>
   <div id="kitmod"></div>
   <div class="tot"><span>Subtotal <small style="font-family:var(--sans);font-size:11px;color:var(--faint)">sem frete</small></span><span id="modtot">R$ 0</span></div>
+  <div class="cepbox"><label for="cepIn">Calcule o frete</label><div class="cepr"><input id="cepIn" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button type="button" id="cepBtn">Calcular</button></div><div id="freteOut"></div></div>
   <ol class="how">
     <li><b>Envie o pedido</b> pelo WhatsApp com o botão abaixo.</li>
-    <li><b>Entrega:</b> na Grande Florianópolis, combinamos com você. Fora da região, fazemos a cotação do frete pelo seu CEP.</li>
+    <li><b>Entrega:</b> na Grande Florianópolis, por motoboy (grátis a partir de 3 perfumes). Para o resto do Brasil, enviamos pelos Correios e confirmamos o frete antes do pagamento.</li>
     <li><b>Pagamento:</b> enviamos um link do Mercado Pago com o valor total. PIX ou cartão.</li>
   </ol>
   <a class="wpp" id="waCheckout" href="https://wa.me/5548992166905" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
@@ -1162,10 +1174,35 @@ $('#checkout').addEventListener('click', function(){
   if(!count()){ toast('Sua sacola está vazia'); return; }
   var ids=Object.keys(cart);
   $('#sumlist').innerHTML = ids.map(function(id){ var p=byId(id); return '<div class="sumrow"><span>'+cart[id]+'× Nº '+pad(p.num)+'</span><span>'+BRL(p.price*cart[id])+'</span></div>'; }).join('');
-  $('#modtot').textContent = BRL(total()); document.getElementById('kitmod').innerHTML=kitHtml(); $('#modal').classList.add('show'); closeCart();
+  $('#modtot').textContent = BRL(total()); document.getElementById('kitmod').innerHTML=kitHtml(); var ci=document.getElementById('cepIn'); if(ci.value.replace(/\D/g,'').length===8) calcFrete(); else { freteAtual=null; document.getElementById('freteOut').innerHTML=''; } $('#modal').classList.add('show'); closeCart();
 });
 $('#modal').addEventListener('click', function(e){ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
-function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix):'\nNo PIX: '+BRL(c.pix))+'\nNo cartão: parcelas no link de pagamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+'\n\nMeu CEP para entrega: '; }
+/* ===== Frete ===== */
+var FRETE_REGIAO=20, FRETE_GRATIS_QTD=3, PESO_UN=0.3;
+/* faixas por região (valor até 1 kg + cada kg a mais) — estimativa Correios saindo de SC; ajuste aqui */
+var FRETE_ZONAS={sc:[22,6,'Santa Catarina'], sul:[30,8,'PR / RS'], sp:[35,10,'São Paulo'], se:[42,12,'RJ / MG / ES'], co:[55,15,'Centro-Oeste e TO'], ne:[65,18,'Nordeste'], n:[80,22,'Norte']};
+function cepZona(c){ var p=+c.slice(0,3), p2=+c.slice(0,2);
+  if(p>=880 && p<=881) return 'regiao';
+  if(p2>=88&&p2<=89) return 'sc'; if((p2>=80&&p2<=87)||p2>=90) return 'sul'; if(p2<=19) return 'sp';
+  if(p2>=20&&p2<=39) return 'se'; if(p2>=40&&p2<=65) return 'ne'; if(p2>=66&&p2<=69) return 'n'; if(p2>=70&&p2<=79) return 'co'; return null; }
+var freteAtual=null;
+function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace(/\D/g,''), out=document.getElementById('freteOut'), n=count();
+  if(c.length!==8){ freteAtual=null; out.innerHTML='<small>Digite os 8 números do CEP.</small>'; return; }
+  var z=cepZona(c), base=(kitCalc().kit?kitCalc().pix:total()), h='';
+  if(z==='regiao'){ var v=n>=FRETE_GRATIS_QTD?0:FRETE_REGIAO; freteAtual={cep:c,v:v,txt:'Motoboy (Grande Florianópolis)'};
+    h='<div class="fr"><span>Entrega por motoboy<br><small>Grande Florianópolis</small></span><b>'+(v?BRL(v):'Grátis')+'</b></div>'+(v?'<small>Leve 3 perfumes ou mais e a entrega na região sai grátis.</small>':''); }
+  else if(z){ var Z=FRETE_ZONAS[z], kg=Math.max(1,Math.ceil(n*PESO_UN)), v=Z[0]+(kg-1)*Z[1]; freteAtual={cep:c,v:v,txt:'Correios ('+Z[2]+'), estimativa'};
+    h='<div class="fr"><span>Correios · '+Z[2]+'<br><small>Estimativa para '+n+' perfume'+(n>1?'s':'')+'</small></span><b>~ '+BRL(v)+'</b></div><small>Confirmamos o valor exato pelo WhatsApp antes de enviar o link de pagamento.</small>'; }
+  else { freteAtual=null; out.innerHTML='<small>CEP não reconhecido. Confira os números.</small>'; return; }
+  h+='<div class="ftot"><span>Total com frete'+(kitCalc().kit&&!kitCalc().kit.mix?' <small style="display:inline;font-size:11px">no PIX</small>':'')+'</span><b>'+(z==='regiao'?'':'~ ')+BRL(base+freteAtual.v)+'</b></div>';
+  out.innerHTML=h; try{ localStorage.setItem('cougarCep',c); }catch(e){} }
+(function(){ var i=document.getElementById('cepIn'); if(!i) return;
+  try{ var sv=localStorage.getItem('cougarCep'); if(sv) i.value=sv.slice(0,5)+'-'+sv.slice(5); }catch(e){}
+  i.addEventListener('input',function(){ var d=i.value.replace(/\D/g,'').slice(0,8); i.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===8) calcFrete(); });
+  i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); calcFrete(); } });
+  document.getElementById('cepBtn').addEventListener('click',calcFrete); })();
+
+function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix):'\nNo PIX: '+BRL(c.pix))+'\nNo cartão: parcelas no link de pagamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+(freteAtual?'\n\nMeu CEP: '+freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5)+'\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt:'\n\nMeu CEP para entrega: '); }
 function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Pedido copiado — cole no WhatsApp'); }catch(e){ toast('Anote os itens e mande no WhatsApp <b>(48) 99216-6905</b>'); } }
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
