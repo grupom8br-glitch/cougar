@@ -36,7 +36,7 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 .depo .dhd p{color:var(--soft); font-size:16px; margin:0}
 .drow{display:flex; gap:16px; justify-content:center; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 14px; -webkit-overflow-scrolling:touch}
 .dcard{flex:0 0 auto; width:min(250px,68vw); scroll-snap-align:center; background:none; border:0; padding:0; cursor:pointer; text-align:left; font:inherit; color:inherit}
-.dcard .dm{position:relative; aspect-ratio:9/16; background:#111; overflow:hidden}
+.dcard .dm{display:block; position:relative; aspect-ratio:9/16; background:#111; overflow:hidden}
 .dcard.pr .dm{background:#f4f1ea; display:flex; align-items:center; justify-content:center}
 .dcard img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
 .dcard.pr img{object-fit:contain; padding:12px}
@@ -47,6 +47,19 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 .dcard .dt b{display:block; font-weight:600}
 .dcard .dt small{color:var(--soft); font-size:13px}
 @media (max-width:640px){ .drow{justify-content:flex-start} }
+.dcard.ig .dm:before{content:''; position:absolute; inset:0; background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.45)); z-index:1}
+.dcard .play,.dcard .igt{z-index:2}
+.dcard .igt{position:absolute; left:12px; bottom:12px; color:#fff; font-size:11px; letter-spacing:.16em; text-transform:uppercase; border:1px solid rgba(255,255,255,.6); padding:5px 9px}
+.dcard .dgen{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:14px; text-align:center; padding:26% 20px 20px; background:radial-gradient(circle at 50% 35%,#2a241a,#0c0b09 70%); color:#efe9dc}
+.dcard .dgen i{font-style:normal; font-size:11px; letter-spacing:.32em; text-transform:uppercase; color:#e4c982}
+.dcard .dgen em{font-style:normal; font-size:22px; line-height:1.25}
+.drow{justify-content:flex-start}
+@media (min-width:1100px){ .drow{padding-left:max(20px,calc((100vw - 1080px)/2))} }
+.dv .dvin.ig{aspect-ratio:auto; height:min(88vh,760px); width:min(400px,92vw); background:#fff}
+.dwrap{position:relative}
+.dnav{position:absolute; top:calc(50% - 40px); z-index:3; width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:#fff; font-size:26px; line-height:1; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.12); display:none}
+.dprev{left:16px} .dnext{right:16px}
+@media (min-width:900px){ .dnav{display:block} }
 .dv{position:fixed; inset:0; z-index:420; background:rgba(10,8,6,.95); display:none; align-items:center; justify-content:center; padding:20px}
 .dv.show{display:flex}
 .dv .dvin{width:min(420px,92vw); max-height:88vh; aspect-ratio:9/16; display:flex; align-items:center; justify-content:center}
@@ -666,29 +679,39 @@ footer .legal .gold{color:#c9a24b}
 </div></section>
 
 <section class="depo" id="depoimentos" aria-label="Depoimentos de clientes">
-  <div class="dhd"><div class="eyebrow">Depoimentos</div><h2>Quem usa, conta.</h2><p>Mensagens reais de clientes que já levaram o seu&nbsp;Nº.</p></div>
-  <div class="drow" id="drow"></div>
+  <div class="dhd"><div class="eyebrow">Depoimentos</div><h2>Quem usa, conta.</h2><p>Mensagens e vídeos reais de clientes que já levaram o seu&nbsp;Nº. Toque para assistir.</p></div>
+  <div class="dwrap"><button class="dnav dprev" type="button" data-dn="-1" aria-label="Anteriores">‹</button><div class="drow" id="drow"></div><button class="dnav dnext" type="button" data-dn="1" aria-label="Próximos">›</button></div>
 </section>
 <div class="dv" id="dv" role="dialog" aria-modal="true" aria-label="Depoimento"><button class="lbx" id="dvx" aria-label="Fechar">×</button><div class="dvin" id="dvin"></div></div>
 <script>
 /* Para acrescentar: {tipo:'video', src:'media/arquivo.mp4', capa:'img/capa.jpg'} ou {tipo:'youtube', id:'ID_DO_VIDEO'} ou {tipo:'instagram', url:'https://www.instagram.com/reel/CODIGO/'} ou {tipo:'print', img:'img/print.jpg'} — sempre com nome, cidade (se autorizado) e num */
 var DEPO=[
   {tipo:'video', src:'media/depoimento-felipe-n53.mp4', capa:'img/depo-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Superou minhas expectativas”'},
-  {tipo:'print', img:'img/print-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Ótimo custo-benefício”'}
+  {tipo:'print', img:'img/print-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Ótimo custo-benefício”'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/Dg2dfQgh88V/', nome:'Maicon Ribeiro', frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/Dg2SXz9hlvV/', nome:'Armando Andrade', frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgnpAiDw3vG/', nome:'Juqui', num:38, frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/Dglf36Ah8yF/', nome:'Alcione', num:2, frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgbAw6YhCmM/', nome:'@repellegrinelli', num:26, frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgLZ56Chbs6/', nome:'Bruno e Michelangelo', nums:[1,16], frase:'Depoimento em vídeo'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/Df_91LThQim/', nome:'Luiz, Jacson, Luana e Yuri', frase:'Depoimentos em vídeo'}
 ];
 (function(){ var row=document.getElementById('drow'), dv=document.getElementById('dv'), box=document.getElementById('dvin'); if(!row) return;
   function pad2(n){ return (n<10?'0':'')+n; }
-  function capa(d){ if(d.capa) return d.capa; if(d.tipo==='youtube') return 'https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg'; if(d.tipo==='print') return d.img; return ''; }
+  function capa(d){ if(d.capa) return d.capa; if(d.tipo==='print') return d.img; var n=d.num||(d.nums&&d.nums[0]); if(n) return 'img/v2_'+pad2(n)+'.jpg'; if(d.tipo==='youtube') return 'https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg'; if(d.tipo==='print') return d.img; return ''; }
   row.innerHTML=DEPO.map(function(d,i){ var pr=d.tipo==='print';
-    return '<button class="dcard'+(pr?' pr':'')+'" type="button" data-dp="'+i+'" aria-label="Abrir depoimento de '+d.nome+'"><span class="dm"><img src="'+capa(d)+'" alt="" loading="lazy">'+(pr?'':'<span class="play"></span>')+'</span><span class="dt"><b>'+d.frase+'</b><small>'+d.nome+(d.cidade?' · '+d.cidade:'')+(d.num?' · Nº '+pad2(d.num):'')+'</small></span></button>'; }).join('');
+    var c=capa(d), nn=d.nums?d.nums.map(function(n){return 'Nº '+pad2(n);}).join(' e '):(d.num?'Nº '+pad2(d.num):'');
+    var media=c?'<img src="'+c+'" alt="" loading="lazy">':'<span class="dgen"><i>Cougar Parfum</i><em>'+d.nome+'</em></span>';
+    return '<button class="dcard'+(pr?' pr':'')+(d.tipo==='instagram'?' ig':'')+'" type="button" data-dp="'+i+'" aria-label="Abrir depoimento de '+d.nome+'"><span class="dm">'+media+(pr?'':'<span class="play"></span>')+(d.tipo==='instagram'?'<span class="igt">Reels</span>':'')+'</span><span class="dt"><b>'+d.frase+'</b><small>'+d.nome+(d.cidade?' · '+d.cidade:'')+(nn?' · '+nn:'')+'</small></span></button>'; }).join('');
   function open(i){ var d=DEPO[i], h='';
-    box.className='dvin'+(d.tipo==='print'?' wide':'');
+    box.className='dvin'+(d.tipo==='print'?' wide':'')+(d.tipo==='instagram'?' ig':'');
     if(d.tipo==='video') h='<video src="'+d.src+'" controls autoplay playsinline></video>';
     else if(d.tipo==='youtube') h='<iframe src="https://www.youtube-nocookie.com/embed/'+d.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
     else if(d.tipo==='instagram') h='<iframe src="'+d.url.replace(/\/?$/,'/')+'embed" allowfullscreen></iframe>';
     else h='<img src="'+d.img+'" alt="Depoimento de '+d.nome+'">';
     box.innerHTML=h; dv.classList.add('show'); document.body.style.overflow='hidden'; }
   function close(){ box.innerHTML=''; dv.classList.remove('show'); document.body.style.overflow=''; }
+  document.querySelectorAll('[data-dn]').forEach(function(b){ b.addEventListener('click',function(){ row.scrollBy({left:(+b.getAttribute('data-dn'))*540,behavior:'smooth'}); }); });
   row.addEventListener('click',function(e){ var c=e.target.closest('[data-dp]'); if(c) open(+c.getAttribute('data-dp')); });
   document.getElementById('dvx').addEventListener('click',close); dv.addEventListener('click',function(e){ if(e.target===dv) close(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape' && dv.classList.contains('show')) close(); });
