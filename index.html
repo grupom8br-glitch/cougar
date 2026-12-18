@@ -131,7 +131,7 @@ header{position:sticky; top:env(safe-area-inset-top,0px); z-index:50; background
 .add.pre{border-color:var(--gold-deep); color:var(--gold-deep)} .add.pre:hover{background:var(--gold-deep); color:#fff}
 
 /* lightbox */
-.lb{position:fixed; inset:0; background:rgba(16,14,10,.93); display:none; align-items:center; justify-content:center; z-index:100; padding:20px}
+.lb{position:fixed; inset:0; background:rgba(16,14,10,.93); display:none; align-items:center; justify-content:center; z-index:400; padding:20px}
 .lb.show{display:flex}
 .lb img{width:min(600px,92vw,calc(86vh * 0.8)); height:auto; aspect-ratio:4/5; object-fit:contain; box-shadow:0 30px 90px rgba(0,0,0,.5)}
 .lbcount{position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#fff; font-size:13px; letter-spacing:.18em; background:rgba(0,0,0,.45); padding:6px 14px; border-radius:20px; z-index:2; white-space:nowrap}
@@ -302,6 +302,7 @@ footer .legal .gold{color:#c9a24b}
 .admx{white-space:nowrap; font-size:11px; letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--ink); padding:10px 14px; color:var(--ink)}
 .admt{width:100%; border-collapse:collapse; font-size:14px}
 .admt th{text-align:left; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); font-weight:600; padding:12px 8px; border-bottom:1px solid var(--line)}
+.admt tbody tr{cursor:pointer} .admt tbody tr:hover{background:#f6f3ee}
 .admt td{padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:middle}
 .admt td b{white-space:nowrap}
 .admt td small{display:block; color:var(--soft); font-size:12px; margin-top:2px}
@@ -864,9 +865,9 @@ function initAdmin(){ if(ADMIN && !document.getElementById('fEsg')){ var b=docum
 window.addEventListener('hashchange', function(){ location.reload(); });
 function renderAdminPanel(){ if(!ADMIN) return;
   var L=PRODUCTS.filter(function(p){return p.sold;}).sort(function(a,b){return a.num-b.num;});
-  var rows=L.map(function(p){ return '<tr><td><img src="'+p.img+'" alt=""></td><td><b>Nº '+pad(p.num)+'</b></td><td>'+p.insp+'<small>'+p.fam+'</small></td><td>'+p.line+'</td><td>'+BRL(p.price)+'</td></tr>'; }).join('');
+  var rows=L.map(function(p){ return '<tr data-zoom="'+p.id+'"><td><img src="'+p.img+'" alt=""></td><td><b>Nº '+pad(p.num)+'</b></td><td>'+p.insp+'<small>'+p.fam+'</small></td><td>'+p.line+'</td><td>'+BRL(p.price)+'</td></tr>'; }).join('');
   var d=document.createElement('div'); d.className='admp'; d.id='admp';
-  d.innerHTML='<div class="admbox"><div class="admhd"><div><div class="eyebrow">Só você vê esta página</div><h2>Retirados da vitrine</h2><p>'+L.length+' perfumes esgotados ou descontinuados. Use pra decidir o que vale comprar de novo.</p></div><a href="./" class="admx">Ver o site</a></div>'+(L.length?'<table class="admt"><thead><tr><th></th><th>Nº</th><th>Inspiração</th><th>Linha</th><th>Preço</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p>Nenhum perfume retirado.</p>')+'</div>';
+  d.innerHTML='<div class="admbox"><div class="admhd"><div><div class="eyebrow">Só você vê esta página</div><h2>Retirados da vitrine</h2><p>'+L.length+' perfumes esgotados ou descontinuados. Use pra decidir o que vale comprar de novo. Toque no perfume pra abrir a pirâmide e a arte, igual no site.</p></div><a href="./" class="admx">Ver o site</a></div>'+(L.length?'<table class="admt"><thead><tr><th></th><th>Nº</th><th>Inspiração</th><th>Linha</th><th>Preço</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p>Nenhum perfume retirado.</p>')+'</div>';
   document.body.appendChild(d); document.body.style.overflow='hidden'; }
 
 function stockTag(p){
@@ -1022,7 +1023,7 @@ function openCart(){ $('#drawer').classList.add('show'); $('#scrim').classList.a
 function closeCart(){ $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
 function toast(m){ var t=$('#toast'); t.innerHTML=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2200); }
 function showLbAt(i){ if(!shownList.length) return; lbIndex=(i+shownList.length)%shownList.length; var p=shownList[lbIndex]; $('#lbimg').src=p.img; $('#lbimg').alt='Cougar Parfum Nº '+pad(p.num); var i2=document.getElementById('lbimg2'), lb=document.getElementById('lb'); if(p.img2){ i2.src=p.img2; i2.alt='Cougar Parfum Nº '+pad(p.num)+' — comparativo de preço'; lb.classList.add('two'); } else { i2.removeAttribute('src'); lb.classList.remove('two'); } lb.classList.remove('v1'); [].forEach.call(document.querySelectorAll('#lbtabs button'),function(b,k){ b.classList.toggle('on',k===0); }); $('#lbcount').textContent=(lbIndex+1)+' / '+shownList.length+'  ·  deslize ›'; }
-function openLb(id){ lbIndex=shownList.findIndex(function(p){return p.id===id;}); if(lbIndex<0) lbIndex=0; showLbAt(lbIndex); $('#lb').classList.add('show'); }
+function openLb(id){ if(document.getElementById('admp')) shownList=PRODUCTS.filter(function(p){return p.sold;}).sort(function(a,b){return a.num-b.num;}); lbIndex=shownList.findIndex(function(p){return p.id===id;}); if(lbIndex<0) lbIndex=0; showLbAt(lbIndex); $('#lb').classList.add('show'); }
 function navLb(d){ showLbAt(lbIndex+d); }
 (function(){ var x0=null; var lb=document.getElementById('lb'); lb.addEventListener('touchstart',function(e){ x0=e.touches[0].clientX; },{passive:true}); lb.addEventListener('touchend',function(e){ if(x0===null) return; var dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>45) navLb(dx<0?1:-1); x0=null; }); })();
 function closeLb(){ $('#lb').classList.remove('show'); $('#lbimg').src=''; document.getElementById('lbimg2').removeAttribute('src'); }
