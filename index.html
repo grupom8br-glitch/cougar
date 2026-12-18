@@ -71,6 +71,7 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 #freteOut .fr b{white-space:nowrap}
 #freteOut small{display:block; color:var(--soft); font-size:12.5px; margin-top:4px}
 #freteOut .ftot{display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:17px}
+.msave{background:#eef6ef; color:#24502c; font-size:14px; padding:10px 12px; margin:8px 0 4px; line-height:1.5} .msave s{color:#a5332b}
 .paybox,.shipbox{margin:14px 0 4px}
 .paybox>label,.shipbox>label{display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-bottom:6px}
 .payopts{display:grid; grid-template-columns:1fr 1fr; gap:8px}
@@ -548,6 +549,8 @@ footer .legal .gold{color:#c9a24b}
 .kv s{color:var(--red); font-size:14px} .best .kv s{color:#e0675d}
 .kv strong{font-size:38px; font-weight:600; letter-spacing:-.02em} .best .kv strong{color:#e8cf93}
 .kv em{font-style:normal; font-size:12px; text-transform:uppercase; letter-spacing:.12em}
+.ksave{margin-top:10px; font-size:14px; color:#2f6b3a} .ksave b{font-weight:700} .best .ksave{color:#9fd8a8}
+.kcc{margin-top:6px; font-size:12.5px; color:var(--soft)} .kcc s{color:var(--red)} .best .kcc{color:#cfc6b4} .best .kcc s{color:#e0675d}
 .kd{font-size:12px; color:var(--soft); margin-top:4px} .best .kd{color:#cfc6b4}
 .knote{font-size:12.5px; color:var(--soft); max-width:62ch; margin:16px auto 0; line-height:1.55}
 .kitbox{font-size:12.5px; line-height:1.5; background:#f7f5f1; border-left:2px solid var(--gold-deep); padding:10px 12px; margin:0 0 12px; text-align:left}
@@ -673,14 +676,14 @@ footer .legal .gold{color:#c9a24b}
     <p>Do Nº 01 ao Nº <span id="maxnum">69</span> — clique em qualquer frasco para ver a pirâmide olfativa completa. O preço de um original equivalente aparece riscado; o seu, ao lado.</p>
   </div>
   <div class="kits" id="kits">
-    <div class="eyebrow">Kits Cougar · exclusivo no PIX</div>
+    <div class="eyebrow">Kits Cougar · PIX ou cartão em até 3x sem juros</div>
     <h3>Leve mais, ganhe um perfume</h3>
     <div class="kgrid">
-      <div class="kcard"><div class="kn">Kit Misto <span>5 de qualquer linha + 1 Designer de brinde</span></div><div class="kv"><strong>+1 grátis</strong></div><div class="kd">Misture nicho e designer como quiser</div></div>
-      <div class="kcard"><div class="kn">3 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 559,70</s><strong>R$ 429</strong><em>no PIX</em></div><div class="kd">4 perfumes · R$ 107 cada</div></div>
-      <div class="kcard best"><div class="tag">Mais vantajoso</div><div class="kn">5 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 859,50</s><strong>R$ 699</strong><em>no PIX</em></div><div class="kd">6 perfumes · R$ 116 cada</div></div>
+      <div class="kcard"><div class="kn">Kit Misto <span>5 de qualquer linha + 1 Designer de brinde</span></div><div class="kv"><strong>+1 grátis</strong></div><div class="kd">Misture nicho e designer como quiser</div><div class="ksave">Economia de <b>R$ 110</b> no PIX · <b>R$ 118</b> no cartão</div></div>
+      <div class="kcard"><div class="kn">3 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 559,70</s><strong>R$ 429</strong><em>no PIX</em></div><div class="kd">4 perfumes · R$ 107 cada</div><div class="ksave">Você economiza <b>R$ 130,70</b></div><div class="kcc">No cartão: <s>R$ 613</s> <b>R$ 495</b> em até 3x sem juros</div></div>
+      <div class="kcard best"><div class="tag">Mais vantajoso</div><div class="kn">5 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 859,50</s><strong>R$ 699</strong><em>no PIX</em></div><div class="kd">6 perfumes · R$ 116 cada</div><div class="ksave">Você economiza <b>R$ 160,50</b></div><div class="kcc">No cartão: <s>R$ 943</s> <b>R$ 825</b> em até 3x sem juros</div></div>
     </div>
-    <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. No Kit Misto você paga o valor de cada perfume e ganha o brinde. Kits Nicho: valores promocionais no PIX; no cartão, R$ 495 (3 + 1) e R$ 825 (5 + 1), em até 3x sem juros. Frete à parte.</p>
+    <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. Preço riscado = quanto custariam os mesmos perfumes comprados separados. No Kit Misto você paga o valor de cada perfume e leva o brinde. Frete à parte.</p>
   </div>
   <div class="guia" id="guia">
     <div class="guia-hd"><div class="eyebrow">Encontre seu perfume</div><h3>Escolha pelo estilo de cheiro</h3><p>Não sabe por onde começar? Toque num estilo e veja só os perfumes dele, ou faça o teste rápido.</p></div>
@@ -855,6 +858,7 @@ var DEPO=[
   <div id="sumlist"></div>
   <div id="kitmod"></div>
   <div class="tot"><span>Subtotal <small id="modlbl" style="font-family:var(--sans);font-size:11px;color:var(--faint)">no PIX, sem frete</small></span><span id="modtot">R$ 0</span></div>
+  <div id="modsave"></div>
   <div class="cepbox"><label for="cepIn">Calcule o frete</label><div class="cepr"><input id="cepIn" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button type="button" id="cepBtn">Calcular</button></div><div id="freteOut"></div></div>
   <div class="paybox"><label>Forma de pagamento</label><div class="payopts"><label class="po"><input type="radio" name="payM" value="pix" checked><span><b>PIX à vista</b><small>Menor preço</small></span></label><label class="po"><input type="radio" name="payM" value="cartao"><span><b>Cartão de crédito</b><small>Até 3x sem juros</small></span></label></div></div>
   <div class="shipbox" id="shipbox" hidden>
@@ -1069,10 +1073,11 @@ function kitCalc(){ var units=[]; Object.keys(cart).forEach(function(id){ var p=
     if(!best.kit || m.pix<best.pix) best=m; }
   return best; }
 var MIX={n:5,mix:1,label:'Kit Misto: 5 perfumes + 1 Designer de brinde'};
-function kitHtml(){ var c=kitCalc();
+function kitSave(){ var c=kitCalc(); if(!c.kit) return null; var fullPix=total(), fullCard=0; Object.keys(cart).forEach(function(id){ var p=byId(id); if(p) fullCard+=cardPrice(p)*cart[id]; }); return {pix:fullPix-c.pix, card:fullCard-cardTotal()}; }
+function kitHtml(){ var c=kitCalc(), sv=kitSave(), svt=sv?'<div class="kc" style="color:#9fd8a8">Você economiza '+BRL(sv.pix)+' no PIX · '+BRL(sv.card)+' no cartão</div>':'';
   if(c.kit){ var gtxt=c.gift?'Brinde: Nº '+pad(c.gift.num)+' (Designer).':'Escolha seu <u>brinde da Linha Designer</u> na coleção e adicione à sacola.';
-    if(c.kit.mix) return '<div class="kitbox on"><b>'+c.kit.label+'</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(cardTotal())+' em até 3x sem juros</div></div>';
-    return '<div class="kitbox on"><b>'+c.kit.label+' aplicado</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(cardTotal())+' em até 3x sem juros</div></div>'; }
+    if(c.kit.mix) return '<div class="kitbox on"><b>'+c.kit.label+'</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(cardTotal())+' em até 3x sem juros</div>'+svt+'</div>';
+    return '<div class="kitbox on"><b>'+c.kit.label+' aplicado</b>'+gtxt+'<div class="kp"><span>No PIX</span><strong>'+BRL(c.pix)+'</strong></div><div class="kc">No cartão: '+BRL(cardTotal())+' em até 3x sem juros</div>'+svt+'</div>'; }
   if(c.n>0){ var f=5-c.n, extra=(c.nicho>0&&c.nicho<3)?' Ou leve '+(3-c.nicho)+' de nicho a mais pro kit de 3 Nicho + 1 brinde por R$ 429 no PIX.':'';
     return '<div class="kitbox">Faltam <b>'+f+' perfume'+(f>1?'s':'')+'</b> (qualquer linha) pra ganhar 1 Designer de brinde.'+extra+'</div>'; }
   return '<div class="kitbox">Leve 5 perfumes de qualquer linha e ganhe 1 Designer. Kits Nicho no PIX: 3 + 1 brinde por <b>R$ 429</b> · 5 + 1 brinde por <b>R$ 699</b>.</div>'; }
@@ -1216,7 +1221,7 @@ function cepZona(c){ var p=+c.slice(0,3), p2=+c.slice(0,2);
   if(p2>=88&&p2<=89) return 'sc'; if((p2>=80&&p2<=87)||p2>=90) return 'sul'; if(p2<=19) return 'sp';
   if(p2>=20&&p2<=39) return 'se'; if(p2>=40&&p2<=65) return 'ne'; if(p2>=66&&p2<=69) return 'n'; if(p2>=70&&p2<=79) return 'co'; return null; }
 var freteAtual=null;
-function updModTot(){ var el=document.getElementById('modtot'); if(el) el.textContent=BRL(payTotal()); var lb=document.getElementById('modlbl'); if(lb) lb.textContent=payMode()==='pix'?'no PIX, sem frete':'no cartão até 3x, sem frete'; }
+function updModTot(){ var el=document.getElementById('modtot'); if(el) el.textContent=BRL(payTotal()); var ms=document.getElementById('modsave'), sv=kitSave(); if(ms){ if(sv){ var card=payMode()==='cartao', sep=(card?cardTotal()+sv.card:kitCalc().pix+sv.pix); ms.innerHTML='<div class="msave">Comprando separado: <s>'+BRL(sep)+'</s> → no kit: <b>'+BRL(payTotal())+'</b><br>Você economiza <b>'+BRL(card?sv.card:sv.pix)+'</b>'+(card?' no cartão':' no PIX')+'</div>'; } else ms.innerHTML=''; } var lb=document.getElementById('modlbl'); if(lb) lb.textContent=payMode()==='pix'?'no PIX, sem frete':'no cartão até 3x, sem frete'; }
 function payMode(){ var r=document.querySelector('input[name=payM]:checked'); return r?r.value:'pix'; }
 function shipVals(){ var g=function(id){ return (document.getElementById(id).value||'').trim(); }; return {nome:g('shNome'),cpf:g('shCpf'),email:g('shEmail'),rua:g('shRua'),num:g('shNum'),comp:g('shComp'),bairro:g('shBairro'),cid:g('shCid')}; }
 function checkShip(){ if(!freteAtual) return true; var v=shipVals(), need=['shNome','shRua','shNum','shBairro','shCid']; if(freteAtual.v!==undefined && !/Motoboy/.test(freteAtual.txt)) need.push('shCpf','shEmail');
