@@ -71,6 +71,17 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 #freteOut .fr b{white-space:nowrap}
 #freteOut small{display:block; color:var(--soft); font-size:12.5px; margin-top:4px}
 #freteOut .ftot{display:flex; justify-content:space-between; border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:17px}
+.paybox,.shipbox{margin:14px 0 4px}
+.paybox>label,.shipbox>label{display:block; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); margin-bottom:6px}
+.payopts{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.po{display:flex; gap:8px; align-items:flex-start; border:1px solid var(--line); padding:10px; cursor:pointer}
+.po input{margin-top:3px; accent-color:#111}
+.po b{display:block; font-size:14px; font-weight:600} .po small{display:block; font-size:12px; color:var(--soft)}
+.po:has(input:checked){border-color:#111; background:#faf8f4}
+.shipbox input{display:block; width:100%; min-width:0; height:44px; border:1px solid var(--line); padding:0 12px; font:500 16px var(--sans); margin-bottom:8px; border-radius:0; background:#fff; color:var(--ink)}
+.shipbox input.err{border-color:#a5332b}
+.shr{display:flex; gap:8px} .shr input{flex:1} .shr input.sm{flex:0 0 84px}
+.shnote{display:block; font-size:12px; color:var(--soft)}
 .dv{position:fixed; inset:0; z-index:420; background:rgba(10,8,6,.95); display:none; align-items:center; justify-content:center; padding:20px}
 .dv.show{display:flex}
 .dv .dvin{width:min(420px,92vw); max-height:88vh; aspect-ratio:9/16; display:flex; align-items:center; justify-content:center}
@@ -842,8 +853,19 @@ var DEPO=[
   <div id="kitmod"></div>
   <div class="tot"><span>Subtotal <small style="font-family:var(--sans);font-size:11px;color:var(--faint)">sem frete</small></span><span id="modtot">R$ 0</span></div>
   <div class="cepbox"><label for="cepIn">Calcule o frete</label><div class="cepr"><input id="cepIn" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button type="button" id="cepBtn">Calcular</button></div><div id="freteOut"></div></div>
+  <div class="paybox"><label>Forma de pagamento</label><div class="payopts"><label class="po"><input type="radio" name="payM" value="pix" checked><span><b>PIX à vista</b><small>Valor promocional</small></span></label><label class="po"><input type="radio" name="payM" value="cartao"><span><b>Cartão de crédito</b><small>Parcelas no link de pagamento</small></span></label></div></div>
+  <div class="shipbox" id="shipbox" hidden>
+    <label>Dados para entrega</label>
+    <input id="shNome" autocomplete="name" placeholder="Nome completo">
+    <input id="shCpf" inputmode="numeric" maxlength="14" placeholder="CPF (para a etiqueta dos Correios)">
+    <input id="shEmail" type="email" inputmode="email" autocomplete="email" placeholder="E-mail (para o rastreio)">
+    <div class="shr"><input id="shRua" autocomplete="address-line1" placeholder="Rua"><input id="shNum" class="sm" placeholder="Nº"></div>
+    <input id="shComp" autocomplete="address-line2" placeholder="Complemento (opcional)">
+    <div class="shr"><input id="shBairro" placeholder="Bairro"><input id="shCid" placeholder="Cidade / UF"></div>
+    <small class="shnote">Seus dados vão só na mensagem do pedido, direto pra gente no WhatsApp.</small>
+  </div>
   <ol class="how">
-    <li><b>Envie o pedido</b> pelo WhatsApp com o botão abaixo.</li>
+    <li><b>Envie o pedido</b> pelo WhatsApp com o botão abaixo. Ele já vai com seus dados de entrega.</li>
     <li><b>Entrega:</b> na Grande Florianópolis, por motoboy (grátis a partir de 3 perfumes). Para o resto do Brasil, enviamos pelos Correios e confirmamos o frete antes do pagamento.</li>
     <li><b>Pagamento:</b> enviamos um link do Mercado Pago com o valor total. PIX ou cartão.</li>
   </ol>
@@ -1186,6 +1208,11 @@ function cepZona(c){ var p=+c.slice(0,3), p2=+c.slice(0,2);
   if(p2>=88&&p2<=89) return 'sc'; if((p2>=80&&p2<=87)||p2>=90) return 'sul'; if(p2<=19) return 'sp';
   if(p2>=20&&p2<=39) return 'se'; if(p2>=40&&p2<=65) return 'ne'; if(p2>=66&&p2<=69) return 'n'; if(p2>=70&&p2<=79) return 'co'; return null; }
 var freteAtual=null;
+function payMode(){ var r=document.querySelector('input[name=payM]:checked'); return r?r.value:'pix'; }
+function shipVals(){ var g=function(id){ return (document.getElementById(id).value||'').trim(); }; return {nome:g('shNome'),cpf:g('shCpf'),email:g('shEmail'),rua:g('shRua'),num:g('shNum'),comp:g('shComp'),bairro:g('shBairro'),cid:g('shCid')}; }
+function checkShip(){ if(!freteAtual) return true; var v=shipVals(), need=['shNome','shRua','shNum','shBairro','shCid']; if(freteAtual.v!==undefined && !/Motoboy/.test(freteAtual.txt)) need.push('shCpf','shEmail');
+  var ok=true; need.forEach(function(id){ var el=document.getElementById(id), bad=!el.value.trim()||(id==='shCpf'&&el.value.replace(/\D/g,'').length!==11)||(id==='shEmail'&&!/^\S+@\S+\.\S+$/.test(el.value.trim())); el.classList.toggle('err',bad); if(bad) ok=false; });
+  if(!ok) toast('Preencha os dados de entrega'); return ok; }
 function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace(/\D/g,''), out=document.getElementById('freteOut'), n=count();
   if(c.length!==8){ freteAtual=null; out.innerHTML='<small>Digite os 8 números do CEP.</small>'; return; }
   var z=cepZona(c), base=(kitCalc().kit?kitCalc().pix:total()), h='';
@@ -1195,18 +1222,25 @@ function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace
     h='<div class="fr"><span>Correios · '+Z[2]+'<br><small>Estimativa para '+n+' perfume'+(n>1?'s':'')+'</small></span><b>~ '+BRL(v)+'</b></div><small>Confirmamos o valor exato pelo WhatsApp antes de enviar o link de pagamento.</small>'; }
   else { freteAtual=null; out.innerHTML='<small>CEP não reconhecido. Confira os números.</small>'; return; }
   h+='<div class="ftot"><span>Total com frete'+(kitCalc().kit&&!kitCalc().kit.mix?' <small style="display:inline;font-size:11px">no PIX</small>':'')+'</span><b>'+(z==='regiao'?'':'~ ')+BRL(base+freteAtual.v)+'</b></div>';
-  out.innerHTML=h; try{ localStorage.setItem('cougarCep',c); }catch(e){} }
+  out.innerHTML=h; try{ localStorage.setItem('cougarCep',c); }catch(e){}
+  var sb=document.getElementById('shipbox'); sb.hidden=false; document.getElementById('shCpf').style.display=(z==='regiao')?'none':'block'; document.getElementById('shEmail').style.display=(z==='regiao')?'none':'block';
+  if(sb.getAttribute('data-cep')!==c){ sb.setAttribute('data-cep',c);
+    try{ fetch('https://viacep.com.br/ws/'+c+'/json/').then(function(r){return r.json();}).then(function(d){ if(!d||d.erro) return;
+      var f=function(id,v){ var el=document.getElementById(id); if(v && !el.value) el.value=v; };
+      document.getElementById('shRua').value=d.logradouro||document.getElementById('shRua').value; document.getElementById('shBairro').value=d.bairro||document.getElementById('shBairro').value; document.getElementById('shCid').value=(d.localidade?d.localidade+' / '+d.uf:document.getElementById('shCid').value);
+      if(d.logradouro) document.getElementById('shNum').focus(); }).catch(function(){}); }catch(e){} } }
 (function(){ var i=document.getElementById('cepIn'); if(!i) return;
   try{ var sv=localStorage.getItem('cougarCep'); if(sv) i.value=sv.slice(0,5)+'-'+sv.slice(5); }catch(e){}
   i.addEventListener('input',function(){ var d=i.value.replace(/\D/g,'').slice(0,8); i.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===8) calcFrete(); });
   i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); calcFrete(); } });
-  document.getElementById('cepBtn').addEventListener('click',calcFrete); })();
+  document.getElementById('cepBtn').addEventListener('click',calcFrete);
+  var cp=document.getElementById('shCpf'); cp.addEventListener('input',function(){ var d=cp.value.replace(/\D/g,'').slice(0,11); cp.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); }); })();
 
-function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix):'\nNo PIX: '+BRL(c.pix))+'\nNo cartão: parcelas no link de pagamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+(freteAtual?'\n\nMeu CEP: '+freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5)+'\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt:'\n\nMeu CEP para entrega: '); }
+function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)')+(c.kit.mix?'\nTotal: '+BRL(c.pix):'\nNo PIX: '+BRL(c.pix))+'\nNo cartão: parcelas no link de pagamento':'\n\nSubtotal (sem frete): '+BRL(total()); })()+'\n\nPagamento: '+(payMode()==='pix'?'PIX à vista':'Cartão de crédito')+(freteAtual?(function(){ var v=shipVals(), cep=freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5); return '\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt+'\n\nDados para entrega:\n'+v.nome+(!/Motoboy/.test(freteAtual.txt)?'\nCPF: '+v.cpf+'\nE-mail: '+v.email:'')+'\n'+v.rua+', '+v.num+(v.comp?' — '+v.comp:'')+'\n'+v.bairro+' — '+v.cid+'\nCEP '+cep; })():'\n\nMeu CEP para entrega: '); }
 function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Pedido copiado — cole no WhatsApp'); }catch(e){ toast('Anote os itens e mande no WhatsApp <b>(48) 99216-6905</b>'); } }
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
-$('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
+$('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); if(!freteAtual){ toast('Digite seu CEP para calcular o frete'); document.getElementById('cepIn').focus(); return; } if(!checkShip()) return; var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
 if('scrollRestoration' in history){ try{ history.scrollRestoration='manual'; }catch(e){} }
 var _userScrolled=false;
 ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ _userScrolled=true; }, {passive:true}); });
