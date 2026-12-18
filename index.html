@@ -26,6 +26,33 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 .wrap{max-width:var(--wrap); margin:0 auto; padding-inline:clamp(16px,4vw,40px)}
 .eyebrow{font-size:10.5px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-deep); font-weight:500}
 
+.launch{background:#111; color:#efe9dc; text-align:center; font:400 12px/1.45 'Inter Tight','Helvetica Neue',Arial,sans-serif; letter-spacing:.06em; padding:9px 14px}
+.launch b{color:#e4c982; font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:11.5px}
+.launch .lm{display:none}
+@media (max-width:640px){ .launch{font-size:12.5px; padding:7px 12px} .launch b{display:block; font-size:11px} .launch .ld,.launch .lt{display:none} .launch .lm{display:block} }
+.depo{background:#fff; padding:clamp(56px,7vw,96px) 0; border-top:1px solid var(--line)}
+.depo .dhd{text-align:center; max-width:620px; margin:0 auto 34px; padding:0 20px}
+.depo .dhd h2{font-size:clamp(28px,3.4vw,40px); font-weight:400; margin:10px 0 10px; letter-spacing:-.01em}
+.depo .dhd p{color:var(--soft); font-size:16px; margin:0}
+.drow{display:flex; gap:16px; justify-content:center; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 14px; -webkit-overflow-scrolling:touch}
+.dcard{flex:0 0 auto; width:min(250px,68vw); scroll-snap-align:center; background:none; border:0; padding:0; cursor:pointer; text-align:left; font:inherit; color:inherit}
+.dcard .dm{position:relative; aspect-ratio:9/16; background:#111; overflow:hidden}
+.dcard.pr .dm{background:#f4f1ea; display:flex; align-items:center; justify-content:center}
+.dcard img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
+.dcard.pr img{object-fit:contain; padding:12px}
+.dcard:hover img{transform:scale(1.02)}
+.dcard .play{position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dcard .play:after{content:''; border-left:18px solid #111; border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:5px}
+.dcard .dt{display:block; padding:12px 2px 0; font-size:15px}
+.dcard .dt b{display:block; font-weight:600}
+.dcard .dt small{color:var(--soft); font-size:13px}
+@media (max-width:640px){ .drow{justify-content:flex-start} }
+.dv{position:fixed; inset:0; z-index:420; background:rgba(10,8,6,.95); display:none; align-items:center; justify-content:center; padding:20px}
+.dv.show{display:flex}
+.dv .dvin{width:min(420px,92vw); max-height:88vh; aspect-ratio:9/16; display:flex; align-items:center; justify-content:center}
+.dv .dvin.wide{aspect-ratio:auto; width:min(560px,94vw)}
+.dv video,.dv iframe{width:100%; height:100%; border:0; background:#000; display:block}
+.dv img{max-width:100%; max-height:88vh; display:block}
 .util{background:var(--ink); color:#efe9dc; text-align:center; font-size:10px; letter-spacing:.24em; text-transform:uppercase; padding:9px 16px}
 .util b{color:#e4c982; font-weight:500}
 
@@ -219,7 +246,7 @@ footer .legal .gold{color:#c9a24b}
 @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
 
 /* === Tipografia limpa (referência Tom Ford) — só do banner pra baixo; cabeçalho intacto === */
-.hero,.collection,.casa,footer,.lb,.drawer,.modal,#toast{--serif:'Inter Tight','Helvetica Neue',Arial,sans-serif; --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; font-family:var(--sans); font-weight:400}
+.hero,.collection,.casa,.depo,.dv,footer,.lb,.drawer,.modal,#toast{--serif:'Inter Tight','Helvetica Neue',Arial,sans-serif; --sans:'Inter Tight','Helvetica Neue',Arial,sans-serif; font-family:var(--sans); font-weight:400}
 .hero h1,.hero h2,.collection h1,.collection h2,.collection h3,.casa h1,.casa h2,.casa h3,footer h2,footer h3,.drawer h2,.drawer h3,.modal h2,.modal h3{font-weight:500; letter-spacing:-.015em}
 .hero em,.collection em,.casa em,footer em,.modal em{font-style:normal}
 .hero .eyebrow,.collection .eyebrow,.casa .eyebrow,footer .eyebrow,.modal .eyebrow{letter-spacing:.12em; font-weight:600}
@@ -547,9 +574,8 @@ footer .legal .gold{color:#c9a24b}
 </div>
 
 
-<div class="util">Até 2x mais essência que um perfume comum &nbsp;·&nbsp; <b>Pré-venda aberta</b> &nbsp;·&nbsp; Tiragem limitada</div>
-
 <header>
+  <div class="launch" role="note"><b>Preço de lançamento da casa</b><span class="ld"> · Extrait de parfum feito à mão, a partir de R$ 110</span><span class="lt"> · A tabela sobe em breve</span><span class="lm">A partir de R$ 110 · a tabela sobe em breve</span></div>
   <nav class="nav">
     <div class="links"><a href="#colecao">A Coleção</a><a href="#casa">Nossa História</a><a href="#contato">Contato</a></div>
     <a href="#top" class="brand" aria-label="Cougar Parfum"><div class="name">Cougar Parfum</div><div class="sub">Extrait de Parfum</div></a>
@@ -638,6 +664,36 @@ footer .legal .gold{color:#c9a24b}
   </div>
   <div class="grid-prod" id="grid"></div>
 </div></section>
+
+<section class="depo" id="depoimentos" aria-label="Depoimentos de clientes">
+  <div class="dhd"><div class="eyebrow">Depoimentos</div><h2>Quem usa, conta.</h2><p>Mensagens reais de clientes que já levaram o seu&nbsp;Nº.</p></div>
+  <div class="drow" id="drow"></div>
+</section>
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-label="Depoimento"><button class="lbx" id="dvx" aria-label="Fechar">×</button><div class="dvin" id="dvin"></div></div>
+<script>
+/* Para acrescentar: {tipo:'video', src:'media/arquivo.mp4', capa:'img/capa.jpg'} ou {tipo:'youtube', id:'ID_DO_VIDEO'} ou {tipo:'instagram', url:'https://www.instagram.com/reel/CODIGO/'} ou {tipo:'print', img:'img/print.jpg'} — sempre com nome, cidade (se autorizado) e num */
+var DEPO=[
+  {tipo:'video', src:'media/depoimento-felipe-n53.mp4', capa:'img/depo-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Superou minhas expectativas”'},
+  {tipo:'print', img:'img/print-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Ótimo custo-benefício”'}
+];
+(function(){ var row=document.getElementById('drow'), dv=document.getElementById('dv'), box=document.getElementById('dvin'); if(!row) return;
+  function pad2(n){ return (n<10?'0':'')+n; }
+  function capa(d){ if(d.capa) return d.capa; if(d.tipo==='youtube') return 'https://i.ytimg.com/vi/'+d.id+'/hqdefault.jpg'; if(d.tipo==='print') return d.img; return ''; }
+  row.innerHTML=DEPO.map(function(d,i){ var pr=d.tipo==='print';
+    return '<button class="dcard'+(pr?' pr':'')+'" type="button" data-dp="'+i+'" aria-label="Abrir depoimento de '+d.nome+'"><span class="dm"><img src="'+capa(d)+'" alt="" loading="lazy">'+(pr?'':'<span class="play"></span>')+'</span><span class="dt"><b>'+d.frase+'</b><small>'+d.nome+(d.cidade?' · '+d.cidade:'')+(d.num?' · Nº '+pad2(d.num):'')+'</small></span></button>'; }).join('');
+  function open(i){ var d=DEPO[i], h='';
+    box.className='dvin'+(d.tipo==='print'?' wide':'');
+    if(d.tipo==='video') h='<video src="'+d.src+'" controls autoplay playsinline></video>';
+    else if(d.tipo==='youtube') h='<iframe src="https://www.youtube-nocookie.com/embed/'+d.id+'?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+    else if(d.tipo==='instagram') h='<iframe src="'+d.url.replace(/\/?$/,'/')+'embed" allowfullscreen></iframe>';
+    else h='<img src="'+d.img+'" alt="Depoimento de '+d.nome+'">';
+    box.innerHTML=h; dv.classList.add('show'); document.body.style.overflow='hidden'; }
+  function close(){ box.innerHTML=''; dv.classList.remove('show'); document.body.style.overflow=''; }
+  row.addEventListener('click',function(e){ var c=e.target.closest('[data-dp]'); if(c) open(+c.getAttribute('data-dp')); });
+  document.getElementById('dvx').addEventListener('click',close); dv.addEventListener('click',function(e){ if(e.target===dv) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && dv.classList.contains('show')) close(); });
+})();
+</script>
 
 <section class="casa" id="casa"><div class="wrap">
   <div>
