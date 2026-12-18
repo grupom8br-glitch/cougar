@@ -34,15 +34,15 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 .depo .dhd{text-align:center; max-width:620px; margin:0 auto 34px; padding:0 20px}
 .depo .dhd h2{font-size:clamp(28px,3.4vw,40px); font-weight:400; margin:10px 0 10px; letter-spacing:-.01em}
 .depo .dhd p{color:var(--soft); font-size:16px; margin:0}
-.drow{display:flex; gap:16px; justify-content:center; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 14px; -webkit-overflow-scrolling:touch}
+.drow{display:flex; align-items:flex-start; gap:16px; justify-content:center; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 20px 14px; -webkit-overflow-scrolling:touch}
 .dcard{flex:0 0 auto; width:min(250px,68vw); scroll-snap-align:center; background:none; border:0; padding:0; cursor:pointer; text-align:left; font:inherit; color:inherit}
 .dcard .dm{display:block; position:relative; aspect-ratio:9/16; background:#111; overflow:hidden}
 .dcard.pr .dm{background:#f4f1ea; display:flex; align-items:center; justify-content:center}
 .dcard img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
 .dcard.pr img{object-fit:contain; padding:12px}
 .dcard:hover img{transform:scale(1.02)}
-.dcard .play{position:absolute; left:50%; top:50%; width:64px; height:64px; margin:-32px 0 0 -32px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.35)}
-.dcard .play:after{content:''; border-left:18px solid #111; border-top:11px solid transparent; border-bottom:11px solid transparent; margin-left:5px}
+.dcard .play{position:absolute; right:12px; bottom:12px; width:50px; height:50px; border-radius:50%; background:rgba(255,255,255,.92); display:flex; align-items:center; justify-content:center; box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.dcard .play:after{content:''; border-left:15px solid #111; border-top:9px solid transparent; border-bottom:9px solid transparent; margin-left:4px}
 .dcard .dt{display:block; padding:12px 2px 0; font-size:15px}
 .dcard .dt b{display:block; font-weight:600}
 .dcard .dt small{color:var(--soft); font-size:13px}
@@ -686,14 +686,15 @@ footer .legal .gold{color:#c9a24b}
 <script>
 /* Para acrescentar: {tipo:'video', src:'media/arquivo.mp4', capa:'img/capa.jpg'} ou {tipo:'youtube', id:'ID_DO_VIDEO'} ou {tipo:'instagram', url:'https://www.instagram.com/reel/CODIGO/'} ou {tipo:'print', img:'img/print.jpg'} — sempre com nome, cidade (se autorizado) e num */
 var DEPO=[
+  {tipo:'instagram', url:'https://www.instagram.com/reel/Dg2SXz9hlvV/', capa:'img/depo-armando.jpg', nome:'Armando Andrade', nums:[58,5], frase:'“Não consigo parar de cheirar as minhas mãos. É desumano fazer isso.”'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgnpAiDw3vG/', capa:'img/depo-juqui.jpg', nome:'Juqui', num:38, frase:'“Fiz um sucesso com o perfume. Me chamavam de cheirosa.”'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgLZ56Chbs6/', capa:'img/depo-michel.jpg', nome:'Michelangelo', num:16, frase:'“Melhor fixador da vida.”'},
+  {tipo:'instagram', url:'https://www.instagram.com/reel/DgLZ56Chbs6/', capa:'img/depo-bruno.jpg', nome:'Bruno', num:1, frase:'“O teu dura mais que o original.”'},
   {tipo:'video', src:'media/depoimento-felipe-n53.mp4', capa:'img/depo-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“O perfume superou minhas expectativas”'},
   {tipo:'print', img:'img/print-felipe.jpg', nome:'Felipe', cidade:'', num:53, frase:'“Fixação muito boa. Aprovadíssimo”'},
   {tipo:'instagram', url:'https://www.instagram.com/reel/Dg2dfQgh88V/', nome:'Maicon Ribeiro', nums:[11,7], frase:'Depoimento em vídeo'},
-  {tipo:'instagram', url:'https://www.instagram.com/reel/Dg2SXz9hlvV/', nome:'Armando Andrade', nums:[58,5], frase:'“Não consigo parar de cheirar as minhas mãos. É desumano fazer isso.”'},
-  {tipo:'instagram', url:'https://www.instagram.com/reel/DgnpAiDw3vG/', nome:'Juqui', num:38, frase:'Depoimento em vídeo'},
   {tipo:'instagram', url:'https://www.instagram.com/reel/Dglf36Ah8yF/', nome:'Alcione', num:2, frase:'Depoimento em vídeo'},
   {tipo:'instagram', url:'https://www.instagram.com/reel/DgbAw6YhCmM/', nome:'@repellegrinelli', num:26, frase:'Depoimento em vídeo'},
-  {tipo:'instagram', url:'https://www.instagram.com/reel/DgLZ56Chbs6/', nome:'Bruno e Michelangelo', nums:[1,16], frase:'Depoimento em vídeo'},
   {tipo:'instagram', url:'https://www.instagram.com/reel/Df_91LThQim/', nome:'Luiz, Jacson, Luana e Yuri', frase:'Depoimentos em vídeo'}
 ];
 (function(){ var row=document.getElementById('drow'), dv=document.getElementById('dv'), box=document.getElementById('dvin'); if(!row) return;
