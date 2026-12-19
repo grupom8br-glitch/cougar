@@ -30,10 +30,10 @@ h1,h2,h3{margin:0; font-weight:500; text-wrap:balance}
 [id]{scroll-margin-top:calc(var(--lbh) + 76px)}
 @media (max-width:640px){:root{--lbh:52px}}
 body{padding-top:var(--lbh)}
-.launch{position:fixed; top:0; left:0; right:0; z-index:60; height:var(--lbh); display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; background:#111; color:#efe9dc; text-align:center; font:400 12px/1.45 'Inter Tight','Helvetica Neue',Arial,sans-serif; letter-spacing:.06em; padding:9px 14px}
+.launch{position:fixed; top:0; left:0; right:0; z-index:60; height:var(--lbh); display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; box-sizing:border-box; background:#111; color:#efe9dc; text-align:center; font:400 12px/1.45 'Inter Tight','Helvetica Neue',Arial,sans-serif; letter-spacing:.06em; padding:9px 14px}
 .launch b{color:#e4c982; font-weight:600; letter-spacing:.08em; text-transform:uppercase; font-size:11.5px}
 .launch .lm{display:none}
-@media (max-width:640px){ .launch{font-size:12.5px; padding:7px 12px} .launch b{display:block; font-size:11px} .launch .ld,.launch .lt{display:none} .launch .lm{display:block} }
+@media (max-width:640px){ .launch{flex-direction:column; font-size:12.5px; padding:7px 12px} .launch b{display:block; font-size:11px} .launch .ld,.launch .lt{display:none} .launch .lm{display:block} }
 .provas{background:#f6f3ee; padding:22px 0 18px; border-bottom:1px solid var(--line)}
 .pvh{text-align:center; margin-bottom:12px}
 .pvrow{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; max-width:720px; margin:0 auto; padding:0 12px}
@@ -449,6 +449,18 @@ footer .legal .gold{color:#c9a24b}
 .rx .caps{font:500 clamp(24px,2.6vw,34px)/1.2 Jost,sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0 0 14px;text-wrap:balance}
 .rx p{margin:0 0 14px;max-width:42ch}
 .rx .copy p{color:#cfcfcf}
+.rx #filme .stick{flex-direction:column; align-items:center; background:#000; padding:0!important}
+.rx #filme .fselo{flex:none; margin:12px auto 8px; background:#111; border:1px solid #6e5a2e; color:#e8cf93; font:600 13px Jost,sans-serif; letter-spacing:.14em; text-transform:uppercase; padding:8px 14px; z-index:4}
+.rx #filme .media{flex:1 1 auto; min-height:0; width:100%; max-width:calc((100svh - var(--lbh) - 300px) * 9 / 16); -webkit-mask-image:none; mask-image:none}
+.rx #filme .media video{object-fit:contain; background:#000}
+.rx #filme .fsound{position:absolute; left:50%; top:14px; transform:translateX(-50%); z-index:5; background:rgba(255,255,255,.95); color:#111; border:0; border-radius:999px; padding:10px 18px; font:600 14px Jost,sans-serif; box-shadow:0 6px 24px rgba(0,0,0,.4); cursor:pointer; white-space:nowrap}
+.rx #filme .copy{position:static; transform:none; width:100%; max-width:520px; padding:12px 20px 16px; background:none; flex:none; text-align:center}
+.rx #filme .copy .slogan{font-size:30px; margin:0 0 4px}
+.rx #filme .copy .fsub{font-size:13px; margin:0 auto 6px; max-width:none}
+.rx #filme .copy .fprice{margin:0 auto 10px; max-width:none; font-size:16px} .rx #filme .copy .fprice b{font-size:26px}
+.rx #filme .copy .fcta{margin:0 auto; height:54px}
+.rx #filme .copy .fsec{margin-top:8px}
+@media(min-width:761px){ .rx #filme .stick{display:grid; grid-template-columns:auto 420px; grid-template-rows:auto auto; grid-template-areas:'selo selo' 'media copy'; justify-content:center; align-content:start; align-items:center; column-gap:56px} .rx #filme .fselo{grid-area:selo; justify-self:center; margin:14px 0 10px} .rx #filme .media{grid-area:media; height:calc(100svh - var(--lbh) - 90px); width:calc((100svh - var(--lbh) - 90px) * 9 / 16); max-width:none; align-self:start} .rx #filme .copy{grid-area:copy; width:420px; text-align:left; padding:0} .rx #filme .copy .slogan{font-size:46px} .rx #filme .copy .fcta{margin:0} }
 .rx .fsub{color:#e9e4da!important; font-size:15px; letter-spacing:.02em; margin-bottom:10px}
 .rx .fprice{color:#fff!important; font-size:18px; line-height:1.35; margin-bottom:18px}
 .rx .fprice b{font-size:30px; font-weight:600; color:#e8cf93}
@@ -605,8 +617,10 @@ footer .legal .gold{color:#c9a24b}
 <div class="launch" role="note"><b>Preço de lançamento da casa</b><span class="ld"> · Extrait de parfum feito à mão, a partir de R$ 110</span><span class="lt"> · A tabela sobe em breve</span><span class="lm">A partir de R$ 110 · a tabela sobe em breve</span></div>
 <div class="rx" id="rxIntro">
 <section class="scene" id="filme" style="height:calc(100svh - var(--lbh))">
-  <div class="stick"><div class="rxmark" aria-label="Cougar Parfum"><span class="w">COUGAR PARFUM</span><span class="l"></span><span class="s">EXTRAIT DE PARFUM</span></div>
-    <div class="media"><video id="hero" src="rastro/media/hero.mp4" poster="rastro/media/hero.jpg" muted playsinline autoplay loop preload="auto"></video></div>
+  <div class="stick">
+    <div class="fselo">Olha o que esse cliente falou 👇</div>
+    <div class="media"><video id="hero" muted playsinline autoplay loop preload="auto"></video><button class="fsound" id="fsound" type="button">🔊 Toque para ouvir</button></div>
+    <script>(function(){ var D=[['media/depo-yuri.mp4','media/depo-yuri.jpg'],['media/depo-maicon.mp4','media/depo-maicon.jpg']], k=Math.random()<.5?0:1, v=document.getElementById('hero'); v.poster=D[k][1]; v.src=D[k][0]; })();</script>
     <div class="copy">
       <h1 class="slogan">Deixe seu rastro.</h1>
       <p class="fsub">Extrait de parfum feito à mão · 50 ml · a partir de 30% de essência</p>
@@ -1338,7 +1352,9 @@ const prog=el=>{const r=el.getBoundingClientRect(),h=el.offsetHeight-innerHeight
 const tryPlay=v=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
 
 const hero=document.getElementById('hero');
-hero.playbackRate=0.8;hero.addEventListener('loadedmetadata',()=>{hero.playbackRate=0.8;tryPlay(hero)});tryPlay(hero);
+hero.addEventListener('loadedmetadata',()=>{tryPlay(hero)});tryPlay(hero);
+const fs=document.getElementById('fsound');fs.addEventListener('click',e=>{e.stopPropagation();if(hero.muted){hero.muted=false;hero.currentTime=0;tryPlay(hero);fs.textContent='🔇 Tirar o som';}else{hero.muted=true;fs.textContent='🔊 Toque para ouvir';}});
+addEventListener('scroll',()=>{const r=hero.getBoundingClientRect();if(r.bottom<0&&!hero.muted){hero.muted=true;fs.textContent='🔊 Toque para ouvir';}},{passive:true});
 const unlock=()=>{if(hero.paused)tryPlay(hero);if(sprayOn&&sv.paused)tryPlay(sv)};
 ['touchstart','pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
 addEventListener('scroll',()=>{const r=hero.getBoundingClientRect();if(r.bottom>0&&hero.paused)tryPlay(hero)},{passive:true});
