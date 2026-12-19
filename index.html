@@ -36,7 +36,7 @@ body{padding-top:var(--lbh)}
 @media (max-width:640px){ .launch{font-size:12.5px; padding:7px 12px} .launch b{display:block; font-size:11px} .launch .ld,.launch .lt{display:none} .launch .lm{display:block} }
 .provas{background:#f6f3ee; padding:22px 0 18px; border-bottom:1px solid var(--line)}
 .pvh{text-align:center; margin-bottom:12px}
-.pvrow{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:980px; margin:0 auto; padding:0 12px}
+.pvrow{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; max-width:720px; margin:0 auto; padding:0 12px}
 .pv{background:#fff; border:1px solid var(--line); padding:0; cursor:pointer; text-align:left; font:inherit; color:inherit}
 .pv img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 40%}
 .pv span{display:block; padding:8px 8px 10px}
@@ -637,8 +637,7 @@ footer .legal .gold{color:#c9a24b}
   <div class="pvh"><span class="eyebrow">Mensagens reais de clientes</span></div>
   <div class="pvrow">
     <button class="pv" type="button" data-pvimg="img/depo-armando.jpg"><img src="img/depo-armando.jpg" alt="Print da conversa com o cliente Armando" loading="lazy"><span><b>“Não consigo parar de cheirar as minhas mãos.”</b><small>Armando · Nº 58</small></span></button>
-    <button class="pv" type="button" data-pvimg="img/depo-juqui.jpg"><img src="img/depo-juqui.jpg" alt="Print da conversa com a cliente Juqui" loading="lazy"><span><b>“Me chamavam de cheirosa.”</b><small>Juqui · Nº 38</small></span></button>
-    <button class="pv" type="button" data-pvimg="img/depo-michel.jpg"><img src="img/depo-michel.jpg" alt="Print da conversa com o cliente Michelangelo" loading="lazy"><span><b>“Melhor fixador da vida.”</b><small>Michelangelo · Nº 16</small></span></button>
+    <button class="pv" type="button" data-pvimg="img/depo-bruno.jpg"><img src="img/depo-bruno.jpg" alt="Print do áudio do cliente Bruno" loading="lazy"><span><b>“O teu dura mais que o original.”</b><small>Bruno · Nº 01</small></span></button>
   </div>
   <a class="pvall" href="#depoimentos">Ver todos os depoimentos →</a>
 </section>
@@ -1213,7 +1212,7 @@ function openCart(){ $('#drawer').classList.add('show'); $('#scrim').classList.a
 function closeCart(){ $('#drawer').classList.remove('show'); $('#scrim').classList.remove('show'); }
 function toast(m){ var t=$('#toast'); t.innerHTML=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(function(){t.classList.remove('show');},2200); }
 function showLbAt(i){ if(!shownList.length) return; lbIndex=(i+shownList.length)%shownList.length; var p=shownList[lbIndex]; $('#lbimg').src=p.img; $('#lbimg').alt='Cougar Parfum Nº '+pad(p.num); var i2=document.getElementById('lbimg2'), lb=document.getElementById('lb'); if(p.img2){ i2.src=p.img2; i2.alt='Cougar Parfum Nº '+pad(p.num)+' — comparativo de preço'; lb.classList.add('two'); } else { i2.removeAttribute('src'); lb.classList.remove('two'); } lb.classList.remove('v1'); [].forEach.call(document.querySelectorAll('#lbtabs button'),function(b,k){ b.classList.toggle('on',k===0); }); $('#lbcount').textContent=(lbIndex+1)+' / '+shownList.length+'  ·  deslize ›'; lbBuy(p); }
-var LBQ=[['Não consigo parar de cheirar as minhas mãos.','Armando'],['Melhor fixador da vida.','Michelangelo'],['Me chamavam de cheirosa.','Juqui'],['O teu dura mais que o original.','Bruno']];
+var LBQ=[['Não consigo parar de cheirar as minhas mãos.','Armando'],['O teu dura mais que o original.','Bruno'],['O perfume superou minhas expectativas.','Felipe']];
 function lbBuy(p){ var q=LBQ[lbIndex%LBQ.length], parc=cardPrice(p)/3, pre=p.stock<=0;
   document.getElementById('lbbuy').innerHTML='<div class="lbt"><b>Nº '+pad(p.num)+'</b>'+(p.insp?' · '+p.insp:'')+'</div>'+(p.orig?'<div class="lbo">Original: <s>'+BRL(p.orig)+'</s></div>':'')+'<div class="lbp"><strong>'+BRL(p.price)+'</strong> no PIX</div><div class="lbc">ou '+BRL(cardPrice(p))+' em 3x de '+BRL(Math.round(parc*100)/100)+' sem juros</div>'+(p.sold?'<button class="lbadd" disabled>Esgotado</button>':'<button class="lbadd" data-add="'+p.id+'">'+(pre?'Reservar o meu':'Adicionar à sacola')+'</button>')+'<div class="lbq">“'+q[0]+'” <span>— '+q[1]+', cliente Cougar</span></div>'; }
 function openLb(id){ if(document.getElementById('admp')) shownList=PRODUCTS.filter(function(p){return p.sold;}).sort(function(a,b){return a.num-b.num;}); lbIndex=shownList.findIndex(function(p){return p.id===id;}); if(lbIndex<0) lbIndex=0; showLbAt(lbIndex); $('#lb').classList.add('show'); }
