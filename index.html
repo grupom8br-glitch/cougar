@@ -1042,6 +1042,8 @@ const PRODUCTS=[
   {num:79,id:'n79',fam:'Aromático Amadeirado',insp:'Chanel · Bleu de Chanel Parfum',orig:2132.72,price:149.9,stock:2,line:'Masculino',img:'img/v2_79.jpg',sold:1},
   {num:80,id:'n80',fam:'Gourmand Frutado',insp:'Britney Spears · Fantasy',orig:398.9,price:110,stock:2,line:'Feminino',img:'img/v2_80.jpg',sold:1},
   {num:81,id:'n81',fam:'Aromático Fougère',insp:'Rabanne · Phantom',orig:769,price:110,stock:2,line:'Masculino',img:'img/v2_81.jpg',sold:1},
+  {num:82,id:'n82',fam:'Âmbar Resinoso',insp:'Tom Ford · Myrrhe Mystère',orig:2770,price:149.9,stock:0,line:'Unissex',img:'img/v2_82.jpg',macer:1,ready:'10/01'},
+  {num:83,id:'n83',fam:'Oriental Especiado',insp:'Lattafa · Khamrah',orig:284.9,price:110,stock:0,line:'Unissex',img:'img/v2_83.jpg',macer:1,ready:'10/01'},
   {num:74,id:'n74',fam:'Âmbar Amadeirado',insp:'Giorgio Armani · Armani Code Profumo',orig:0,price:110,stock:3,line:'Masculino',img:'img/v2_74.jpg'}
 ];
 
@@ -1076,7 +1078,7 @@ function stockTag(p){
   return '<span class="stk">Pronta entrega</span>';
 }
 
-var IGS={}; [].concat(Array.from({length:74},function(_,i){return i+1;}),[75,76,77,78,79,80,81]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
+var IGS={}; [].concat(Array.from({length:74},function(_,i){return i+1;}),[75,76,77,78,79,80,81,82,83]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
 PRODUCTS.forEach(function(p){ if(IGS[p.num]) p.img2=IGS[p.num]; });
 function cardHtml(p){
   var orig = p.orig ? '<span class="anchor"><span class="alabel">preço médio do original</span><span class="orig">'+BRL(p.orig)+'</span></span>' : '';
