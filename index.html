@@ -984,7 +984,7 @@ const PRODUCTS=[
 {num:20,id:'n20',fam:'Aquático Aromático',insp:'Davidoff · Cool Water',orig:369,price:110,stock:2,line:'Masculino',img:POSTERS['20']},
 {num:21,id:'n21',fam:'Oriental Doce',insp:'Joop! · Homme',orig:349,price:110,stock:2,line:'Masculino',img:POSTERS['21']},
 {num:22,id:'n22',fam:'Amadeirado Especiado',insp:'Paco Rabanne · 1 Million Royal',orig:896,price:110,stock:2,line:'Masculino',img:POSTERS['22']},
-{num:23,id:'n23',fam:'Amadeirado Fresco',insp:'Burberry · Hero',orig:907,price:110,stock:0,line:'Masculino',img:POSTERS['23'],sold:1},
+{num:23,id:'n23',fam:'Amadeirado Fresco',insp:'Burberry · Hero',orig:907,price:110,stock:0,line:'Masculino',img:POSTERS['23'],macer:1,ready:'10/01'},
 {num:24,id:'n24',fam:'Aromático Doce',insp:'Paco Rabanne · Invictus Victory Elixir',orig:911.9,price:110,stock:2,line:'Masculino',img:POSTERS['24']},
 {num:25,id:'n25',fam:'Amadeirado Aromático',insp:'Jacques Bogart · Silver Scent Black',orig:499,price:110,stock:2,line:'Masculino',img:POSTERS['25']},
 {num:26,id:'n26',fam:'Oriental Amadeirado',insp:'Giorgio Armani · Armani Code',orig:899,price:110,stock:2,line:'Masculino',img:POSTERS['26']},
@@ -1044,6 +1044,7 @@ const PRODUCTS=[
   {num:81,id:'n81',fam:'Aromático Fougère',insp:'Rabanne · Phantom',orig:769,price:110,stock:2,line:'Masculino',img:'img/v2_81.jpg',sold:1},
   {num:82,id:'n82',fam:'Âmbar Resinoso',insp:'Tom Ford · Myrrhe Mystère',orig:2770,price:149.9,stock:0,line:'Unissex',img:'img/v2_82.jpg',macer:1,ready:'10/01'},
   {num:83,id:'n83',fam:'Oriental Especiado',insp:'Lattafa · Khamrah',orig:284.9,price:110,stock:0,line:'Unissex',img:'img/v2_83.jpg',macer:1,ready:'10/01'},
+  {num:84,id:'n84',fam:'Fougère Ambarado',insp:'Amouage · Reflection Man',orig:2900,price:149.9,stock:0,line:'Masculino',img:'img/v2_84.jpg',macer:1,ready:'10/01'},
   {num:74,id:'n74',fam:'Âmbar Amadeirado',insp:'Giorgio Armani · Armani Code Profumo',orig:0,price:110,stock:3,line:'Masculino',img:'img/v2_74.jpg'}
 ];
 
@@ -1078,7 +1079,7 @@ function stockTag(p){
   return '<span class="stk">Pronta entrega</span>';
 }
 
-var IGS={}; [].concat(Array.from({length:74},function(_,i){return i+1;}),[75,76,77,78,79,80,81,82,83]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
+var IGS={}; [].concat(Array.from({length:74},function(_,i){return i+1;}),[75,76,77,78,79,80,81,82,83,84]).forEach(function(n){ IGS[n]='img/ig_'+(n<10?'0':'')+n+'.jpg'; });
 PRODUCTS.forEach(function(p){ if(IGS[p.num]) p.img2=IGS[p.num]; });
 function cardHtml(p){
   var orig = p.orig ? '<span class="anchor"><span class="alabel">preço médio do original</span><span class="orig">'+BRL(p.orig)+'</span></span>' : '';
