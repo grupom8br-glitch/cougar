@@ -1,0 +1,3 @@
+{
+  "functions": { "api/pagar.js": { "includeFiles": "index.html" } }
+}

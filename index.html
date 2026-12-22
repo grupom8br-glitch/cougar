@@ -951,6 +951,7 @@ var DEPO=[
     <li><b>Entrega:</b> na Grande Florianópolis, por motoboy (grátis a partir de 3 perfumes). Para o resto do Brasil, enviamos pelos Correios e confirmamos o frete antes do pagamento.</li>
     <li><b>Pagamento:</b> enviamos um link do Mercado Pago com o valor total. PIX ou cartão.</li>
   </ol>
+  <button class="wpp" id="payNow" type="button" hidden style="width:100%;border:0;background:#16130f;color:#fff;margin-bottom:10px">Pagar agora</button>
   <a class="wpp" id="waCheckout" href="https://wa.me/5548992166905" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
   <button class="wpp alt" id="copyOrder">Copiar pedido</button>
   <p class="mnote">Vai abrir o WhatsApp com seu pedido já escrito — é só tocar em enviar. 💬</p>
@@ -1348,6 +1349,20 @@ function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.val
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
 $('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); if(!freteAtual){ toast('Digite seu CEP para calcular o frete'); document.getElementById('cepIn').focus(); return; } if(!checkShip()) return; var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
+/* ===== Pagar agora (Mercado Pago). Vazio = botão escondido. Preencher com o endereço da Vercel, ex.: https://xxxx.vercel.app/api/pagar ===== */
+var PAGAR_URL='';
+function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && /Motoboy/.test(freteAtual.txt) && count()); if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
+if(PAGAR_URL){ setInterval(payNowUI,400);
+  $('#payNow').addEventListener('click',function(){ var b=this; if(!checkShip()) return; var v=shipVals(), txt=orderText(); b.disabled=true; b.textContent='Abrindo o pagamento...';
+    fetch(PAGAR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens:cart,modo:payMode(),cep:freteAtual.cep,entrega:{nome:v.nome,rua:v.rua,num:v.num,comp:v.comp,bairro:v.bairro,cid:v.cid}})})
+    .then(function(r){ return r.json(); }).then(function(d){ if(!d.url) throw new Error(d.erro||''); try{ localStorage.setItem('cougarPedido',JSON.stringify({ref:d.ref,txt:txt})); }catch(e){} location.href=d.url; })
+    .catch(function(e){ b.disabled=false; toast((e&&e.message&&!/fetch|JSON|network/i.test(e.message))?e.message:'Não consegui abrir o pagamento. Envie o pedido pelo WhatsApp.'); }); }); }
+(function(){ var st=(location.search.match(/[?&]pagamento=(ok|pendente|falhou)/)||[])[1]; if(!st) return; var o=null; try{ o=JSON.parse(localStorage.getItem('cougarPedido')||'null'); }catch(e){}
+  var T={ok:['Pagamento recebido!','Agora toque abaixo para combinar a entrega com a gente no WhatsApp.'],pendente:['Pagamento em análise','Assim que o Mercado Pago confirmar, a gente prepara o seu pedido. Se quiser, já avise a gente.'],falhou:['O pagamento não foi concluído','Você pode tentar de novo pela sacola ou fechar o pedido com a gente no WhatsApp.']}[st];
+  var m='Olá! '+(st==='ok'?'Paguei pelo site':st==='pendente'?'Meu pagamento pelo site está em análise':'Tentei pagar pelo site e não consegui')+(o?' (pedido '+o.ref+').\n\n'+o.txt:'.');
+  var d=document.createElement('div'); d.className='modal show'; d.innerHTML='<div class="card2"><h3></h3><p style="font-size:16px;color:var(--soft);margin:0 0 18px"></p><a class="wpp" target="_blank" rel="noopener">Falar no WhatsApp</a><button class="wpp alt" type="button">Voltar para o site</button></div>';
+  d.querySelector('h3').textContent=T[0]; d.querySelector('p').textContent=T[1]; d.querySelector('a').href='https://wa.me/5548992166905?text='+encodeURIComponent(m); d.querySelector('button').addEventListener('click',function(){ d.remove(); }); document.body.appendChild(d);
+  try{ history.replaceState(null,'',location.pathname); }catch(e){} })();
 if('scrollRestoration' in history){ try{ history.scrollRestoration='manual'; }catch(e){} }
 var _userScrolled=false;
 ['wheel','touchmove','keydown','mousedown'].forEach(function(ev){ window.addEventListener(ev, function(){ _userScrolled=true; }, {passive:true}); });
