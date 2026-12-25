@@ -12,8 +12,9 @@ const FRETE = 20, FRETE_GRATIS_QTD = 3;
 
 const r2 = v => Math.round(v * 100) / 100;
 const pad = n => String(n).padStart(2, '0');
-const isNicho = p => p.price > 110;
-const cardPrice = p => (isNicho(p) ? CARD.nicho : CARD.designer);
+const isPremium = p => p.price > 110;            // nicho ou Designer Premium (preço)
+const isNicho = p => isPremium(p) && !p.prem;    // só nicho conta nos kits Nicho
+const cardPrice = p => (isPremium(p) ? CARD.nicho : CARD.designer);
 
 function catalogo(html) {
   const out = {};
@@ -21,7 +22,7 @@ function catalogo(html) {
     const m = l.match(/^\s*\{num:(\d+),\s*id:'(n\d+)'/);
     if (!m) continue;
     const num = k => { const x = l.match(new RegExp('[,{]' + k + ':([\\d.]+)')); return x ? +x[1] : 0; };
-    out[m[2]] = { num: +m[1], id: m[2], price: num('price'), stock: num('stock'), sold: num('sold'), macer: num('macer') };
+    out[m[2]] = { num: +m[1], id: m[2], price: num('price'), prem: num('prem'), stock: num('stock'), sold: num('sold'), macer: num('macer') };
   }
   return out;
 }
@@ -38,14 +39,14 @@ function calcular(cart, cat, modo) {
     let used = 0, gift = null, rest = 0;
     units.slice().sort((a, b) => b.price - a.price).forEach(p => {
       if (isNicho(p) && used < k.n) { used++; return; }
-      if (!isNicho(p) && !gift) { gift = p; return; }
+      if (!isPremium(p) && !gift) { gift = p; return; }
       rest += p.price;
     });
     best = { kit: k, pix: k.pix + rest, gift };
     break;
   }
   if (units.length >= 5) {
-    const des = units.filter(p => !isNicho(p));
+    const des = units.filter(p => !isPremium(p));
     const g = units.length >= 6 && des.length ? des[0] : null;
     const m = { kit: MIX, pix: full - (g ? g.price : 0), gift: g };
     if (!best.kit || m.pix < best.pix) best = m;
