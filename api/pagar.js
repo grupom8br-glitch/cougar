@@ -3,6 +3,7 @@
 // Chave: variável de ambiente MP_ACCESS_TOKEN na Vercel. Nunca colocar a chave neste arquivo.
 const fs = require('fs');
 const path = require('path');
+const { cotar } = require('./_melhorenvio');
 
 const SITE = 'https://cougarparfum.grupom8br.com.br';
 const CARD = { designer: 118, nicho: 165 };
@@ -59,7 +60,9 @@ function calcular(cart, cat, modo) {
 function erro(msg) { const e = new Error(msg); e.cliente = true; return e; }
 const txt = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
-function montar(body, cat) {
+function regiao(cep) { return /^88[01]\d{5}$/.test(cep); }
+
+function montar(body, cat, freteME) {
   const modo = body.modo === 'cartao' ? 'cartao' : 'pix';
   const cart = {};
   const itens = body.itens && typeof body.itens === 'object' && !Array.isArray(body.itens) ? body.itens : {};
@@ -72,30 +75,33 @@ function montar(body, cat) {
   }
   if (!Object.keys(cart).length) throw erro('Sua sacola está vazia.');
   const cep = txt(body.cep, 9).replace(/\D/g, '');
-  if (!/^88[01]\d{5}$/.test(cep)) throw erro('Por enquanto o pagamento direto é só para a Grande Florianópolis. Para outra região, envie o pedido pelo WhatsApp.');
+  if (!/^\d{8}$/.test(cep)) throw erro('CEP inválido.');
+  const local = regiao(cep);
+  if (!local && !freteME) throw erro('Escolha uma opção de frete e tente de novo.');
   const e = body.entrega || {};
-  const end = { nome: txt(e.nome, 80), rua: txt(e.rua, 120), num: txt(e.num, 15), comp: txt(e.comp, 60), bairro: txt(e.bairro, 60), cid: txt(e.cid, 60) };
+  const end = { nome: txt(e.nome, 80), rua: txt(e.rua, 120), num: txt(e.num, 15), comp: txt(e.comp, 60), bairro: txt(e.bairro, 60), cid: txt(e.cid, 60), uf: txt(e.uf, 2), cpf: txt(e.cpf, 14).replace(/\D/g, ''), email: txt(e.email, 120) };
   if (!end.nome || !end.rua || !end.num || !end.bairro || !end.cid) throw erro('Preencha os dados de entrega.');
+  if (!local && (end.cpf.length !== 11 || !/^\S+@\S+\.\S+$/.test(end.email))) throw erro('Para envio pelos Correios, preencha CPF e e-mail.');
 
   const c = calcular(cart, cat, modo);
-  const frete = c.n >= FRETE_GRATIS_QTD ? 0 : FRETE;
+  const frete = local ? (c.n >= FRETE_GRATIS_QTD ? 0 : FRETE) : freteME.valor;
   const lista = Object.keys(cart).map(id => cart[id] + 'x Nº ' + pad(cat[id].num)).join(', ');
   const ref = 'COUGAR-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const items = [{
     id: ref, title: txt('Cougar Parfum: ' + lista, 250), quantity: 1, currency_id: 'BRL', unit_price: c.total,
     description: txt((c.kit ? c.kit.label + '. ' : '') + 'Entrega: ' + end.nome + ', ' + end.rua + ', ' + end.num + (end.comp ? ' ' + end.comp : '') + ', ' + end.bairro + ', ' + end.cid + ', CEP ' + cep, 250)
   }];
-  if (frete) items.push({ id: 'frete', title: 'Entrega por motoboy (Grande Florianópolis)', quantity: 1, currency_id: 'BRL', unit_price: frete });
+  if (frete) items.push({ id: 'frete', title: local ? 'Entrega por motoboy (Grande Florianópolis)' : txt('Frete ' + freteME.nome + (freteME.prazo ? ' (até ' + freteME.prazo + ' dias úteis)' : ''), 250), quantity: 1, currency_id: 'BRL', unit_price: frete });
   const fora = modo === 'pix' ? ['credit_card', 'debit_card', 'prepaid_card', 'ticket', 'atm'] : ['bank_transfer', 'ticket', 'atm'];
   return {
     ref, total: r2(c.total + frete),
     pref: {
       items, external_reference: ref, statement_descriptor: 'COUGARPARFUM',
-      payer: { name: end.nome },
+      payer: end.email ? { name: end.nome, email: end.email } : { name: end.nome },
       payment_methods: { excluded_payment_types: fora.map(id => ({ id })), installments: modo === 'cartao' ? 3 : 1 },
       back_urls: { success: SITE + '/?pagamento=ok', pending: SITE + '/?pagamento=pendente', failure: SITE + '/?pagamento=falhou' },
       auto_return: 'approved',
-      metadata: { pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, ...end }
+      metadata: { pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, frete: local ? 'motoboy' : freteME.nome, frete_id: local ? '' : freteME.id, ...end }
     }
   };
 }
@@ -113,7 +119,18 @@ module.exports = async (req, res) => {
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
     const cat = catalogo(fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8'));
-    const { ref, total, pref } = montar(body, cat);
+    const cep = String(body.cep || '').replace(/\D/g, '');
+    let freteME = null;
+    if (/^\d{8}$/.test(cep) && !regiao(cep)) {
+      const itens = body.itens && typeof body.itens === 'object' ? body.itens : {};
+      const n = Object.keys(itens).reduce((s, k) => s + (Number.isInteger(itens[k]) ? itens[k] : 0), 0);
+      if (n < 1 || n > 30) throw erro('Sua sacola está vazia.');
+      let lista;
+      try { lista = await cotar(cep, n); } catch (e) { throw erro('Não consegui calcular o frete agora. Envie o pedido pelo WhatsApp.'); }
+      freteME = lista.find(o => o.id === String((body.frete || {}).id)) || null;
+      if (!freteME) throw erro('O valor do frete mudou. Calcule o frete de novo e tente outra vez.');
+    }
+    const { ref, total, pref } = montar(body, cat, freteME);
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Idempotency-Key': ref },
