@@ -1256,7 +1256,7 @@ function renderCart(){
       '<div><div class="nm">Nº '+pad(p.num)+'</div><div class="mt">'+(p.stock<=0?'Pré-venda':p.fam)+'</div>'+
       '<div class="qty"><button data-dec="'+id+'">−</button><span>'+q+'</span><button data-inc="'+id+'">+</button></div>'+
       '<button class="rm" data-rm="'+id+'">Remover</button></div>'+
-      '<div class="pr">'+BRL(p.price*q)+'</div></div>'; }).join(''); }
+      '<div class="pr">'+BRL(p.price*q)+'<small style="display:block;font-size:10px;font-weight:400;color:var(--soft)">no PIX</small></div></div>'; }).join(''); }
   var _n=count(), _pix=kitCalc().pix, _card=cardTotal(); $('#sub').textContent = BRL(_pix);
   document.getElementById('subc').innerHTML=_n?'<span>Total no cartão</span><span class="cv"><b>'+BRL(_card)+'</b><small>3x de '+BRL(Math.round(_card/3*100)/100)+' sem juros</small></span>':'';
   document.getElementById('dinfo').innerHTML=_n?'<div>🚚 <span><b>Frete:</b> Grande Florianópolis por motoboy R$ 20'+(_n>=3?' — <b>grátis no seu pedido</b>':', grátis a partir de 3 perfumes')+'. Demais regiões: Correios, calculado pelo CEP no próximo passo.</span></div><div>🔒 <span>Pagamento por link seguro do Mercado Pago (PIX ou cartão).</span></div>':''; var kb=document.getElementById('kitbox'); if(kb) kb.innerHTML=kitHtml(); persist();
@@ -1326,7 +1326,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeLb(
 $('#checkout').addEventListener('click', function(){
   if(!count()){ toast('Sua sacola está vazia'); return; }
   var ids=Object.keys(cart);
-  $('#sumlist').innerHTML = ids.map(function(id){ var p=byId(id); return '<div class="sumrow"><span>'+cart[id]+'× Nº '+pad(p.num)+'</span><span>'+BRL(p.price*cart[id])+'</span></div>'; }).join('');
+  renderSum();
   updModTot(); document.getElementById('kitmod').innerHTML=kitHtml(); var ci=document.getElementById('cepIn'); if(ci.value.replace(/\D/g,'').length===8) calcFrete(); else { freteAtual=null; document.getElementById('freteOut').innerHTML=''; } $('#modal').classList.add('show'); closeCart();
 });
 $('#modal').addEventListener('click', function(e){ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
@@ -1342,6 +1342,8 @@ var freteAtual=null, _freteKey='', _freteOps=null, _freteSel='';
 var FRETE_URL='https://cougar-five.vercel.app/api/frete';
 document.addEventListener('change',function(e){ if(e.target&&e.target.name==='frOp'){ _freteSel=e.target.value; calcFrete(); } });
 function updModTot(){ var el=document.getElementById('modtot'); if(el) el.textContent=BRL(payTotal()); var ms=document.getElementById('modsave'), sv=kitSave(); if(ms){ if(sv){ var card=payMode()==='cartao', sep=(card?cardTotal()+sv.card:kitCalc().pix+sv.pix); ms.innerHTML='<div class="msave">Comprando separado: <s>'+BRL(sep)+'</s> → no kit: <b>'+BRL(payTotal())+'</b><br>Você economiza <b>'+BRL(card?sv.card:sv.pix)+'</b>'+(card?' no cartão':' no PIX')+'</div>'; } else ms.innerHTML=''; } var lb=document.getElementById('modlbl'); if(lb) lb.textContent=payMode()==='pix'?'no PIX, sem frete':'no cartão até 3x, sem frete'; }
+function renderSum(){ var card=payMode()==='cartao', el=document.getElementById('sumlist'); if(!el) return;
+  el.innerHTML=Object.keys(cart).map(function(id){ var p=byId(id); if(!p) return ''; return '<div class="sumrow"><span>'+cart[id]+'× Nº '+pad(p.num)+'</span><span>'+BRL((card?cardPrice(p):p.price)*cart[id])+'</span></div>'; }).join('')+'<div class="sumrow" style="font-size:12px;color:var(--soft)"><span>Preços '+(card?'no cartão, em até 3x sem juros':'no PIX à vista')+'</span><span></span></div>'; }
 function payMode(){ var r=document.querySelector('input[name=payM]:checked'); return r?r.value:'pix'; }
 function shipVals(){ var g=function(id){ return (document.getElementById(id).value||'').trim(); }; return {nome:g('shNome'),cpf:g('shCpf'),email:g('shEmail'),rua:g('shRua'),num:g('shNum'),comp:g('shComp'),bairro:g('shBairro'),cid:g('shCid')}; }
 function checkShip(){ if(!freteAtual) return true; var v=shipVals(), need=['shNome','shRua','shNum','shBairro','shCid']; if(freteAtual.v!==undefined && !/Motoboy/.test(freteAtual.txt)) need.push('shCpf','shEmail');
@@ -1374,7 +1376,7 @@ function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace
   i.addEventListener('input',function(){ var d=i.value.replace(/\D/g,'').slice(0,8); i.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===8) calcFrete(); });
   i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); calcFrete(); } });
   document.getElementById('cepBtn').addEventListener('click',calcFrete);
-  [].forEach.call(document.querySelectorAll('input[name=payM]'),function(r){ r.addEventListener('change',function(){ updModTot(); if(freteAtual) calcFrete(); }); });
+  [].forEach.call(document.querySelectorAll('input[name=payM]'),function(r){ r.addEventListener('change',function(){ renderSum(); updModTot(); if(freteAtual) calcFrete(); }); });
   var cp=document.getElementById('shCpf'); cp.addEventListener('input',function(){ var d=cp.value.replace(/\D/g,'').slice(0,11); cp.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); }); })();
 
 function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)'):''; })()+'\n\nPagamento: '+(payMode()==='pix'?'PIX à vista':'Cartão de crédito, até 3x sem juros')+'\nTotal dos perfumes: '+BRL(payTotal())+(freteAtual?(function(){ var v=shipVals(), cep=freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5); return '\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt+'\nTotal com frete: '+BRL(payTotal()+freteAtual.v)+'\n\nDados para entrega:\n'+v.nome+(!/Motoboy/.test(freteAtual.txt)?'\nCPF: '+v.cpf+'\nE-mail: '+v.email:'')+'\n'+v.rua+', '+v.num+(v.comp?' — '+v.comp:'')+'\n'+v.bairro+' — '+v.cid+'\nCEP '+cep+(document.getElementById('optIn').checked?'\n\n✅ Quero receber novidades e ofertas':''); })():'\n\nMeu CEP para entrega: '); }
