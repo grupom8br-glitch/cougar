@@ -1375,7 +1375,7 @@ $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){
 
 $('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); if(!freteAtual){ toast('Digite seu CEP para calcular o frete'); document.getElementById('cepIn').focus(); return; } if(!checkShip()) return; var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
 /* ===== Pagar agora (Mercado Pago). Vazio = botão escondido. Preencher com o endereço da Vercel, ex.: https://xxxx.vercel.app/api/pagar ===== */
-var PAGAR_URL='';
+var PAGAR_URL='https://cougar-five.vercel.app/api/pagar';
 function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && /Motoboy/.test(freteAtual.txt) && count()); if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
 if(PAGAR_URL){ setInterval(payNowUI,400);
   $('#payNow').addEventListener('click',function(){ var b=this; if(!checkShip()) return; var v=shipVals(), txt=orderText(); b.disabled=true; b.textContent='Abrindo o pagamento...';
