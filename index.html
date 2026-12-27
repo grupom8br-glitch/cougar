@@ -343,6 +343,24 @@ footer .legal .gold{color:#c9a24b}
 .gcard .gq{font-size:12px; color:var(--soft)}
 .gcard .gn{font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-deep); margin-top:6px}
 .guia-quiz{text-align:center; margin-top:18px}
+.guia{margin:0 auto 26px; max-width:1100px; background:#0f0d0a; color:#efe9dc; padding:26px 22px 22px; border:1px solid #2a241b}
+.guia .eyebrow{color:#e8cf93}
+.guia-hd p{color:#cfc6b4!important}
+.guia-hd p b{color:#fff}
+.guia .gcard{background:#1a1612; border-color:#3a3226; color:#efe9dc}
+.guia .gcard .gc{color:#efe9dc}
+.guia .gcard .gq{color:#a99f8c}
+.guia .gcard .gn{color:#e8cf93}
+.guia .gcard:hover,.guia .gcard.on{border-color:#e8cf93; box-shadow:0 0 0 1px #e8cf93}
+.guia .guia-quiz .btn{background:#e8cf93; color:#0f0d0a; border-color:#e8cf93}
+@media (max-width:640px){
+  .guia{padding:20px 0 18px; margin-left:-16px; margin-right:-16px; border-left:0; border-right:0}
+  .guia-hd{padding:0 18px}
+  .guia .guia-grid{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:10px; padding:0 18px 6px; -webkit-overflow-scrolling:touch}
+  .guia .gcard{flex:0 0 46%; scroll-snap-align:start}
+  .guia-hd p{font-size:13.5px}
+}
+
 .guia-quiz .btn{background:var(--ink); color:#fff; border:1px solid var(--ink); padding:13px 26px; letter-spacing:.08em; text-transform:uppercase; font-size:11.5px}
 .gintro{grid-column:1/-1; display:flex; gap:16px; align-items:flex-start; background:#f7f5f1; border:1px solid var(--line); padding:20px 22px; margin-bottom:6px}
 .gintro .gic{font-size:30px; line-height:1}
@@ -662,6 +680,11 @@ footer .legal .gold{color:#c9a24b}
     <h2>Cada fragrância, um número</h2>
     <p>Do Nº 01 ao Nº <span id="maxnum">69</span> — clique em qualquer frasco para ver a pirâmide olfativa completa. O preço de um original equivalente aparece riscado; o seu, ao lado.</p>
   </div>
+  <div class="guia" id="guia">
+    <div class="guia-hd"><div class="eyebrow">Não sabe qual escolher?</div><h3>Escolha por família olfativa</h3><p>Família olfativa é o <b>tipo de cheiro</b> do perfume. Você gosta de cheiro de limão e banho tomado? De madeira? De baunilha? Toque no que mais combina com você e veja só os perfumes daquele tipo.</p></div>
+    <div class="guia-grid" id="guiaGrid"></div>
+    <div class="guia-quiz"><button class="btn" id="quizBtn">Fazer o teste · 30 segundos</button></div>
+  </div>
   <a class="kitline" href="#kits"><b>Leve 5, ganhe 1</b> · kits com até R$ 160 de economia · 3x sem juros <span>ver kits ↓</span></a>
   <div class="search" role="search">
     <input id="q" type="search" autocomplete="off" placeholder="Procure o perfume que você ama (ex.: Sauvage, Good Girl)" aria-label="Pesquisar perfume">
@@ -686,11 +709,6 @@ footer .legal .gold{color:#c9a24b}
       <div class="kcard best"><div class="tag">Mais vantajoso</div><div class="kn">5 Nicho <span>+ 1 Designer de brinde</span></div><div class="kv"><s>R$ 859,50</s><strong>R$ 699</strong><em>no PIX</em></div><div class="kd">6 perfumes · R$ 116 cada</div><div class="ksave">Você economiza <b>R$ 160,50</b></div><div class="kcc">No cartão: <s>R$ 943</s> <b>R$ 825</b> em até 3x sem juros</div></div>
     </div>
     <p class="knote">Monte seu kit adicionando os perfumes à sacola: o desconto aparece sozinho. Preço riscado = quanto custariam os mesmos perfumes comprados separados. No Kit Misto você paga o valor de cada perfume e leva o brinde. Frete à parte.</p>
-  </div>
-  <div class="guia" id="guia">
-    <div class="guia-hd"><div class="eyebrow">Encontre seu perfume</div><h3>Escolha pelo estilo de cheiro</h3><p>Não sabe por onde começar? Toque num estilo e veja só os perfumes dele, ou faça o teste rápido.</p></div>
-    <div class="guia-grid" id="guiaGrid"></div>
-    <div class="guia-quiz"><button class="btn" id="quizBtn">Fazer o teste · 30 segundos</button></div>
   </div>
 </div></section>
 
