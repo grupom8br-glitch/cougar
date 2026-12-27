@@ -10,6 +10,7 @@ const CARD = { designer: 118, nicho: 165 };
 const KITS = [{ n: 5, pix: 699, label: 'Kit 5 Nicho + 1 Designer' }, { n: 3, pix: 429, label: 'Kit 3 Nicho + 1 Designer' }];
 const MIX = { n: 5, mix: 1, label: 'Kit Misto: 5 perfumes + 1 Designer de brinde' };
 const FRETE = 20, FRETE_GRATIS_QTD = 3;
+const AVISO_URL = 'https://cougar-five.vercel.app/api/aviso';
 
 const r2 = v => Math.round(v * 100) / 100;
 const pad = n => String(n).padStart(2, '0');
@@ -23,7 +24,8 @@ function catalogo(html) {
     const m = l.match(/^\s*\{num:(\d+),\s*id:'(n\d+)'/);
     if (!m) continue;
     const num = k => { const x = l.match(new RegExp('[,{]' + k + ':([\\d.]+)')); return x ? +x[1] : 0; };
-    out[m[2]] = { num: +m[1], id: m[2], price: num('price'), prem: num('prem'), stock: num('stock'), sold: num('sold'), macer: num('macer') };
+    const ins = l.match(/insp:'([^']*)'/) || l.match(/insp:"([^"]*)"/);
+    out[m[2]] = { num: +m[1], id: m[2], insp: ins ? ins[1] : '', price: num('price'), prem: num('prem'), stock: num('stock'), sold: num('sold'), macer: num('macer') };
   }
   return out;
 }
@@ -97,11 +99,12 @@ function montar(body, cat, freteME) {
     ref, total: r2(c.total + frete),
     pref: {
       items, external_reference: ref, statement_descriptor: 'COUGARPARFUM',
+      notification_url: AVISO_URL,
       payer: end.email ? { name: end.nome, email: end.email } : { name: end.nome },
       payment_methods: { excluded_payment_types: fora.map(id => ({ id })), installments: modo === 'cartao' ? 3 : 1 },
       back_urls: { success: SITE + '/?pagamento=ok', pending: SITE + '/?pagamento=pendente', failure: SITE + '/?pagamento=falhou' },
       auto_return: 'approved',
-      metadata: { pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, frete: local ? 'motoboy' : freteME.nome, frete_id: local ? '' : freteME.id, ...end }
+      metadata: { itens: JSON.stringify(cart), nomes: txt(Object.keys(cart).map(id => 'Nº ' + pad(cat[id].num) + ' ' + cat[id].insp).join('; '), 400), total_frete: frete, pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, frete: local ? 'motoboy' : freteME.nome, frete_id: local ? '' : freteME.id, ...end }
     }
   };
 }
@@ -145,3 +148,4 @@ module.exports = async (req, res) => {
   }
 };
 module.exports._teste = { catalogo, calcular, montar };
+module.exports.catalogo = catalogo;
