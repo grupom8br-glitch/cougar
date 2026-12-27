@@ -17,7 +17,7 @@ async function cotar(cep, n) {
   const d = await r.json().catch(() => null);
   if (!r.ok || !Array.isArray(d)) { console.error('melhorenvio', r.status, JSON.stringify(d).slice(0, 200)); throw new Error('cotação'); }
   return d.filter(s => !s.error && s.price)
-    .map(s => ({ id: String(s.id), nome: ((s.company && s.company.name) ? s.company.name + ' ' : '') + s.name,
+    .map(s => ({ id: String(s.id), nome: (s.company && s.company.name && s.name.indexOf(s.company.name) !== 0 ? s.company.name + ' ' : '') + s.name,
       valor: Math.round(parseFloat(s.custom_price || s.price) * 100) / 100, prazo: +(s.custom_delivery_time || s.delivery_time) || null }))
     .sort((a, b) => a.valor - b.valor);
 }
