@@ -629,6 +629,7 @@ footer .legal .gold{color:#c9a24b}
 .kitbox .kp{display:flex; justify-content:space-between; align-items:baseline; margin-top:6px} .kitbox .kp strong{font-size:22px; color:#e8cf93}
 .kitbox .kc{font-size:11px; color:#b9b09d}
 @media (max-width:640px){ .kgrid{grid-template-columns:1fr; gap:18px} }
+.retbtn{display:block;width:100%;margin-top:10px;background:none;border:1px dashed var(--line,#c9b88a);padding:10px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.retbtn.on{border-style:solid;background:rgba(201,168,92,.12);font-weight:600}
 </style>
 </head>
 <body>
@@ -951,10 +952,10 @@ var DEPO=[
   <div id="kitmod"></div>
   <div class="tot"><span>Subtotal <small id="modlbl" style="font-family:var(--sans);font-size:11px;color:var(--faint)">no PIX, sem frete</small></span><span id="modtot">R$ 0</span></div>
   <div id="modsave"></div>
-  <div class="cepbox"><label for="cepIn">Calcule o frete</label><div class="cepr"><input id="cepIn" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button type="button" id="cepBtn">Calcular</button></div><div id="freteOut"></div></div>
+  <div class="cepbox"><label for="cepIn">Calcule o frete</label><div class="cepr"><input id="cepIn" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="Seu CEP"><button type="button" id="cepBtn">Calcular</button></div><div id="freteOut"></div><button type="button" id="retBtn" class="retbtn">Vou retirar / entrega combinada (sem frete)</button></div>
   <div class="paybox"><label>Forma de pagamento</label><div class="payopts"><label class="po"><input type="radio" name="payM" value="pix" checked><span><b>PIX à vista</b><small>Menor preço</small></span></label><label class="po"><input type="radio" name="payM" value="cartao"><span><b>Cartão de crédito</b><small>Até 3x sem juros</small></span></label></div></div>
   <div class="shipbox" id="shipbox" hidden>
-    <label>Dados para entrega</label>
+    <label id="shLbl">Dados para entrega</label>
     <input id="shNome" autocomplete="name" placeholder="Nome completo">
     <input id="shCpf" inputmode="numeric" maxlength="14" placeholder="CPF (para a etiqueta dos Correios)">
     <input id="shEmail" type="email" inputmode="email" autocomplete="email" placeholder="E-mail (para o rastreio)">
@@ -1347,9 +1348,17 @@ function renderSum(){ var card=payMode()==='cartao', el=document.getElementById(
 function payMode(){ var r=document.querySelector('input[name=payM]:checked'); return r?r.value:'pix'; }
 function shipVals(){ var g=function(id){ return (document.getElementById(id).value||'').trim(); }; return {nome:g('shNome'),cpf:g('shCpf'),email:g('shEmail'),rua:g('shRua'),num:g('shNum'),comp:g('shComp'),bairro:g('shBairro'),cid:g('shCid')}; }
 function checkShip(){ if(!freteAtual) return true; var v=shipVals(), need=['shNome','shRua','shNum','shBairro','shCid']; if(freteAtual.v!==undefined && !/Motoboy/.test(freteAtual.txt)) need.push('shCpf','shEmail');
-  var ok=true; need.forEach(function(id){ var el=document.getElementById(id), bad=!el.value.trim()||(id==='shCpf'&&el.value.replace(/\D/g,'').length!==11)||(id==='shEmail'&&!/^\S+@\S+\.\S+$/.test(el.value.trim())); el.classList.toggle('err',bad); if(bad) ok=false; });
+  if(freteAtual.ret) need=['shNome']; var ok=true; need.forEach(function(id){ var el=document.getElementById(id), bad=!el.value.trim()||(id==='shCpf'&&el.value.replace(/\D/g,'').length!==11)||(id==='shEmail'&&!/^\S+@\S+\.\S+$/.test(el.value.trim())); el.classList.toggle('err',bad); if(bad) ok=false; });
   if(!ok) toast('Preencha os dados de entrega'); return ok; }
-function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace(/\D/g,''), out=document.getElementById('freteOut'), n=count();
+function setRet(on){ var out=document.getElementById('freteOut'), sb=document.getElementById('shipbox'), rb=document.getElementById('retBtn');
+  rb.classList.toggle('on',!!on);
+  ['shCpf','shEmail','shComp'].forEach(function(id){ document.getElementById(id).style.display=on?'none':''; });
+  [].forEach.call(sb.querySelectorAll('.shr'),function(el){ el.style.display=on?'none':''; });
+  document.getElementById('shLbl').textContent=on?'Seu nome':'Dados para entrega';
+  if(on){ freteAtual={cep:'',v:0,txt:'Retirada / entrega combinada',ret:true}; sb.hidden=false;
+    out.innerHTML='<div class="fr"><span>Retirada ou entrega combinada<br><small>Sem frete. Depois do pagamento, combinamos pelo WhatsApp.</small></span><b>Grátis</b></div><div class="ftot"><span>Total <small style="display:inline;font-size:11px">'+(payMode()==='pix'?'no PIX':'no cartão, até 3x')+'</small></span><b>'+BRL(payTotal())+'</b></div>'; }
+  else { freteAtual=null; out.innerHTML=''; } }
+function calcFrete(){ if(freteAtual&&freteAtual.ret){ setRet(true); return; } var c=(document.getElementById('cepIn').value||'').replace(/\D/g,''), out=document.getElementById('freteOut'), n=count();
   if(c.length!==8){ freteAtual=null; out.innerHTML='<small>Digite os 8 números do CEP.</small>'; return; }
   var z=cepZona(c), base=payTotal(), h='';
   if(z==='regiao'){ var v=n>=FRETE_GRATIS_QTD?0:FRETE_REGIAO; freteAtual={cep:c,v:v,txt:'Motoboy (Grande Florianópolis)'};
@@ -1373,23 +1382,24 @@ function calcFrete(){ var c=(document.getElementById('cepIn').value||'').replace
       if(d.logradouro) document.getElementById('shNum').focus(); }).catch(function(){}); }catch(e){} } }
 (function(){ var i=document.getElementById('cepIn'); if(!i) return;
   try{ var sv=localStorage.getItem('cougarCep'); if(sv) i.value=sv.slice(0,5)+'-'+sv.slice(5); }catch(e){}
-  i.addEventListener('input',function(){ var d=i.value.replace(/\D/g,'').slice(0,8); i.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===8) calcFrete(); });
+  i.addEventListener('input',function(){ if(freteAtual&&freteAtual.ret) setRet(false); var d=i.value.replace(/\D/g,'').slice(0,8); i.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d; if(d.length===8) calcFrete(); });
   i.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); calcFrete(); } });
-  document.getElementById('cepBtn').addEventListener('click',calcFrete);
+  document.getElementById('cepBtn').addEventListener('click',function(){ if(freteAtual&&freteAtual.ret) setRet(false); calcFrete(); });
+  document.getElementById('retBtn').addEventListener('click',function(){ setRet(!(freteAtual&&freteAtual.ret)); });
   [].forEach.call(document.querySelectorAll('input[name=payM]'),function(r){ r.addEventListener('change',function(){ renderSum(); updModTot(); if(freteAtual) calcFrete(); }); });
   var cp=document.getElementById('shCpf'); cp.addEventListener('input',function(){ var d=cp.value.replace(/\D/g,'').slice(0,11); cp.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); }); })();
 
-function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)'):''; })()+'\n\nPagamento: '+(payMode()==='pix'?'PIX à vista':'Cartão de crédito, até 3x sem juros')+'\nTotal dos perfumes: '+BRL(payTotal())+(freteAtual?(function(){ var v=shipVals(), cep=freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5); return '\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt+'\nTotal com frete: '+BRL(payTotal()+freteAtual.v)+'\n\nDados para entrega:\n'+v.nome+(!/Motoboy/.test(freteAtual.txt)?'\nCPF: '+v.cpf+'\nE-mail: '+v.email:'')+'\n'+v.rua+', '+v.num+(v.comp?' — '+v.comp:'')+'\n'+v.bairro+' — '+v.cid+'\nCEP '+cep+(document.getElementById('optIn').checked?'\n\n✅ Quero receber novidades e ofertas':''); })():'\n\nMeu CEP para entrega: '); }
+function orderText(){ var ids=Object.keys(cart); if(!ids.length) return ''; var ls=ids.map(function(id){ var p=byId(id); return '• '+cart[id]+'x Cougar Nº '+pad(p.num)+' — '+BRL(p.price*cart[id]); }); return 'Essas foram minhas escolhas do site da Cougar Parfum:\n\n'+ls.join('\n')+(function(){ var c=kitCalc(); return c.kit?'\n\n'+c.kit.label+(c.gift?' (brinde: Nº '+pad(c.gift.num)+')':' (vou escolher o brinde Designer)'):''; })()+'\n\nPagamento: '+(payMode()==='pix'?'PIX à vista':'Cartão de crédito, até 3x sem juros')+'\nTotal dos perfumes: '+BRL(payTotal())+(freteAtual?(function(){ var v=shipVals(), cep=freteAtual.ret?'':freteAtual.cep.slice(0,5)+'-'+freteAtual.cep.slice(5); return '\nFrete: '+(freteAtual.v?BRL(freteAtual.v):'grátis')+' — '+freteAtual.txt+'\nTotal com frete: '+BRL(payTotal()+freteAtual.v)+'\n\n'+(freteAtual.ret?'Nome: '+v.nome+'\nVou retirar / combinar a entrega':'Dados para entrega:\n'+v.nome+(!/Motoboy/.test(freteAtual.txt)?'\nCPF: '+v.cpf+'\nE-mail: '+v.email:'')+'\n'+v.rua+', '+v.num+(v.comp?' — '+v.comp:'')+'\n'+v.bairro+' — '+v.cid+'\nCEP '+cep)+(document.getElementById('optIn').checked?'\n\n✅ Quero receber novidades e ofertas':''); })():'\n\nMeu CEP para entrega: '); }
 function fallbackCopy(t){ try{ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('Pedido copiado — cole no WhatsApp'); }catch(e){ toast('Anote os itens e mande no WhatsApp <b>(48) 99216-6905</b>'); } }
 $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast('Pedido copiado — cole no WhatsApp'); }, function(){ fallbackCopy(t); }); } else fallbackCopy(t); }catch(e){ fallbackCopy(t); } });
 
 $('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); if(!freteAtual){ toast('Digite seu CEP para calcular o frete'); document.getElementById('cepIn').focus(); return; } if(!checkShip()) return; var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
 /* ===== Pagar agora (Mercado Pago). Vazio = botão escondido. Preencher com o endereço da Vercel, ex.: https://xxxx.vercel.app/api/pagar ===== */
 var PAGAR_URL='https://cougar-five.vercel.app/api/pagar';
-function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && (/Motoboy/.test(freteAtual.txt)||freteAtual.serv) && count()); if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
+function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && (/Motoboy/.test(freteAtual.txt)||freteAtual.serv||freteAtual.ret) && count()); if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
 if(PAGAR_URL){ setInterval(payNowUI,400);
   $('#payNow').addEventListener('click',function(){ var b=this; if(!checkShip()) return; var v=shipVals(), txt=orderText(); b.disabled=true; b.textContent='Abrindo o pagamento...';
-    fetch(PAGAR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens:cart,modo:payMode(),cep:freteAtual.cep,frete:{id:freteAtual.serv||''},entrega:{nome:v.nome,rua:v.rua,num:v.num,comp:v.comp,bairro:v.bairro,cid:v.cid,cpf:v.cpf,email:v.email}})})
+    fetch(PAGAR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens:cart,modo:payMode(),retirada:!!freteAtual.ret,cep:freteAtual.cep,frete:{id:freteAtual.serv||''},entrega:{nome:v.nome,rua:v.rua,num:v.num,comp:v.comp,bairro:v.bairro,cid:v.cid,cpf:v.cpf,email:v.email}})})
     .then(function(r){ return r.json(); }).then(function(d){ if(!d.url) throw new Error(d.erro||''); try{ localStorage.setItem('cougarPedido',JSON.stringify({ref:d.ref,txt:txt})); }catch(e){} location.href=d.url; })
     .catch(function(e){ b.disabled=false; toast((e&&e.message&&!/fetch|JSON|network/i.test(e.message))?e.message:'Não consegui abrir o pagamento. Envie o pedido pelo WhatsApp.'); }); }); }
 (function(){ var st=(location.search.match(/[?&]pagamento=(ok|pendente|falhou)/)||[])[1]; if(!st) return; var o=null; try{ o=JSON.parse(localStorage.getItem('cougarPedido')||'null'); }catch(e){}

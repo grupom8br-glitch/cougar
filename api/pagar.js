@@ -76,22 +76,24 @@ function montar(body, cat, freteME) {
     cart[id] = q;
   }
   if (!Object.keys(cart).length) throw erro('Sua sacola está vazia.');
-  const cep = txt(body.cep, 9).replace(/\D/g, '');
-  if (!/^\d{8}$/.test(cep)) throw erro('CEP inválido.');
-  const local = regiao(cep);
+  const ret = body.retirada === true;
+  const cep = ret ? '' : txt(body.cep, 9).replace(/\D/g, '');
+  if (!ret && !/^\d{8}$/.test(cep)) throw erro('CEP inválido.');
+  const local = ret || regiao(cep);
   if (!local && !freteME) throw erro('Escolha uma opção de frete e tente de novo.');
   const e = body.entrega || {};
   const end = { nome: txt(e.nome, 80), rua: txt(e.rua, 120), num: txt(e.num, 15), comp: txt(e.comp, 60), bairro: txt(e.bairro, 60), cid: txt(e.cid, 60), uf: txt(e.uf, 2), cpf: txt(e.cpf, 14).replace(/\D/g, ''), email: txt(e.email, 120) };
-  if (!end.nome || !end.rua || !end.num || !end.bairro || !end.cid) throw erro('Preencha os dados de entrega.');
+  if (ret && !end.nome) throw erro('Preencha seu nome.');
+  if (!ret && (!end.nome || !end.rua || !end.num || !end.bairro || !end.cid)) throw erro('Preencha os dados de entrega.');
   if (!local && (end.cpf.length !== 11 || !/^\S+@\S+\.\S+$/.test(end.email))) throw erro('Para envio pelos Correios, preencha CPF e e-mail.');
 
   const c = calcular(cart, cat, modo);
-  const frete = local ? (c.n >= FRETE_GRATIS_QTD ? 0 : FRETE) : freteME.valor;
+  const frete = ret ? 0 : local ? (c.n >= FRETE_GRATIS_QTD ? 0 : FRETE) : freteME.valor;
   const lista = Object.keys(cart).map(id => cart[id] + 'x Nº ' + pad(cat[id].num)).join(', ');
   const ref = 'COUGAR-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
   const items = [{
     id: ref, title: txt('Cougar Parfum: ' + lista, 250), quantity: 1, currency_id: 'BRL', unit_price: c.total,
-    description: txt((c.kit ? c.kit.label + '. ' : '') + 'Entrega: ' + end.nome + ', ' + end.rua + ', ' + end.num + (end.comp ? ' ' + end.comp : '') + ', ' + end.bairro + ', ' + end.cid + ', CEP ' + cep, 250)
+    description: txt((c.kit ? c.kit.label + '. ' : '') + (ret ? 'Retirada / entrega combinada: ' + end.nome : 'Entrega: ' + end.nome + ', ' + end.rua + ', ' + end.num + (end.comp ? ' ' + end.comp : '') + ', ' + end.bairro + ', ' + end.cid + ', CEP ' + cep), 250)
   }];
   if (frete) items.push({ id: 'frete', title: local ? 'Entrega por motoboy (Grande Florianópolis)' : txt('Frete ' + freteME.nome + (freteME.prazo ? ' (até ' + freteME.prazo + ' dias úteis)' : ''), 250), quantity: 1, currency_id: 'BRL', unit_price: frete });
   const fora = modo === 'pix' ? ['credit_card', 'debit_card', 'prepaid_card', 'ticket', 'atm'] : ['bank_transfer', 'ticket', 'atm'];
@@ -104,7 +106,7 @@ function montar(body, cat, freteME) {
       payment_methods: { excluded_payment_types: fora.map(id => ({ id })), installments: modo === 'cartao' ? 3 : 1 },
       back_urls: { success: SITE + '/?pagamento=ok', pending: SITE + '/?pagamento=pendente', failure: SITE + '/?pagamento=falhou' },
       auto_return: 'approved',
-      metadata: { itens: JSON.stringify(cart), nomes: txt(Object.keys(cart).map(id => 'Nº ' + pad(cat[id].num) + ' ' + cat[id].insp).join('; '), 400), total_frete: frete, pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, frete: local ? 'motoboy' : freteME.nome, frete_id: local ? '' : freteME.id, ...end }
+      metadata: { itens: JSON.stringify(cart), nomes: txt(Object.keys(cart).map(id => 'Nº ' + pad(cat[id].num) + ' ' + cat[id].insp).join('; '), 400), total_frete: frete, pedido: lista, kit: c.kit ? c.kit.label : '', modo, cep, frete: ret ? 'retirada' : local ? 'motoboy' : freteME.nome, frete_id: local ? '' : freteME.id, ...end }
     }
   };
 }
@@ -124,7 +126,7 @@ module.exports = async (req, res) => {
     const cat = catalogo(fs.readFileSync(path.join(process.cwd(), 'index.html'), 'utf8'));
     const cep = String(body.cep || '').replace(/\D/g, '');
     let freteME = null;
-    if (/^\d{8}$/.test(cep) && !regiao(cep)) {
+    if (body.retirada !== true && /^\d{8}$/.test(cep) && !regiao(cep)) {
       const itens = body.itens && typeof body.itens === 'object' ? body.itens : {};
       const n = Object.keys(itens).reduce((s, k) => s + (Number.isInteger(itens[k]) ? itens[k] : 0), 0);
       if (n < 1 || n > 30) throw erro('Sua sacola está vazia.');
