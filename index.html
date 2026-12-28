@@ -1156,7 +1156,7 @@ function renderGrid(){
   if(filter==='busca'){ renderSearch(); return; }
   if(filter==='esgotado'){ var le=PRODUCTS.filter(function(p){ return ADMIN && p.sold; }); shownList=le; $('#grid').innerHTML=le.map(cardHtml).join(''); return; }
   if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && inGrp(p,gk); }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((x.grp===gk?0:1)-(y.grp===gk?0:1)) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
-    $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+lg.map(cardHtml).join(''); return; }
+    $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+(function(){ var html='', ord=[]; [['Feminino','Femininos'],['Unissex','Unissex · para os dois'],['Masculino','Masculinos']].forEach(function(L){ var it=lg.filter(function(p){ return p.line===L[0]; }); if(it.length){ html+='<h3 class="grouphd">'+L[1]+' ('+it.length+')</h3>'+it.map(cardHtml).join(''); ord=ord.concat(it); } }); shownList=ord; return html; })(); return; }
   if(filter==='maceracao'){ var lm=PRODUCTS.filter(function(p){ return p.macer; }); shownList=lm; $('#grid').innerHTML=lm.map(cardHtml).join(''); return; }
   if(filter==='nicho'){
     var nicho=PRODUCTS.filter(function(p){ return !p.sold && !p.prem && p.orig>1500; });
