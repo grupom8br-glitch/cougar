@@ -630,6 +630,9 @@ footer .legal .gold{color:#c9a24b}
 .kitbox .kc{font-size:11px; color:#b9b09d}
 @media (max-width:640px){ .kgrid{grid-template-columns:1fr; gap:18px} }
 .retbtn{display:block;width:100%;margin-top:10px;background:none;border:1px dashed var(--line,#c9b88a);padding:10px;font:inherit;font-size:14px;cursor:pointer;color:inherit}.retbtn.on{border-style:solid;background:rgba(201,168,92,.12);font-weight:600}
+.gline{grid-column:1/-1; display:flex; gap:8px; justify-content:center; margin:4px 0 14px}
+.gline button{font:inherit; font-size:13px; letter-spacing:.08em; text-transform:uppercase; padding:10px 18px; border:1px solid var(--ink,#111); background:transparent; color:inherit; cursor:pointer}
+.gline button[aria-pressed=true]{background:var(--ink,#111); color:#fff}
 </style>
 </head>
 <body>
@@ -1142,6 +1145,7 @@ var GRUPO_DE={frescos:[4,7,8,11,15,20,58,61,62,65,72,86,94,99],aromaticos:[16,17
 /* família secundária: pelo nome da família olfativa (ex.: Floral Amadeirado também conta como amadeirado no teste) */
 var GRP_KW={frescos:/c[ií]tric|aqu[áa]t|fresc|marinh/i,aromaticos:/arom[áa]t|foug[èe]re/i,amadeirados:/amadeir|couro|madeir/i,florais:/floral/i,doces:/gourmand|baunilh|doce|melad/i,intensos:/oriental|especiad|[âa]mbar|oud/i};
 Object.keys(GRUPO_DE).forEach(function(g){ GRUPO_DE[g].forEach(function(n){ var p=PRODUCTS.find(function(x){return x.num===n;}); if(p) p.grp=g; }); });
+var gLine='';
 function inGrp(p,g){ return p.grp===g || (GRP_KW[g] && GRP_KW[g].test(p.fam||'')); }
 PRODUCTS.forEach(function(p){ if(!p.grp){ var k=Object.keys(GRP_KW).filter(function(g){ return GRP_KW[g].test(p.fam||''); })[0]; if(k) p.grp=k; } });
 function renderGuia(){ var el=document.getElementById('guiaGrid'); if(!el) return;
@@ -1155,8 +1159,8 @@ function renderGrid(){
     $('#grid').innerHTML='<h3 class="grouphd">Masculinos que as mulheres mais elogiam</h3>'+m.map(cardHtml).join('')+'<h3 class="grouphd">Femininos mais amados</h3>'+f.map(cardHtml).join(''); return; }
   if(filter==='busca'){ renderSearch(); return; }
   if(filter==='esgotado'){ var le=PRODUCTS.filter(function(p){ return ADMIN && p.sold; }); shownList=le; $('#grid').innerHTML=le.map(cardHtml).join(''); return; }
-  if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && inGrp(p,gk); }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((x.grp===gk?0:1)-(y.grp===gk?0:1)) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
-    $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+(function(){ var html='', ord=[]; [['Feminino','Femininos'],['Unissex','Unissex · para os dois'],['Masculino','Masculinos']].forEach(function(L){ var it=lg.filter(function(p){ return p.line===L[0]; }); if(it.length){ html+='<h3 class="grouphd">'+L[1]+' ('+it.length+')</h3>'+it.map(cardHtml).join(''); ord=ord.concat(it); } }); shownList=ord; return html; })(); return; }
+  if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && inGrp(p,gk) && (!gLine || p.line===gLine || p.line==='Unissex'); }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((x.grp===gk?0:1)-(y.grp===gk?0:1)) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
+    $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+'<div class="gline">'+[['','Todos'],['Feminino','Feminino'],['Masculino','Masculino']].map(function(o){ return '<button type="button" data-gl="'+o[0]+'" aria-pressed="'+(gLine===o[0])+'">'+o[1]+'</button>'; }).join('')+'</div>'+(function(){ var html='', ord=[]; (gLine?[[gLine,gLine==='Feminino'?'Femininos':'Masculinos'],['Unissex','Unissex · também para '+(gLine==='Feminino'?'elas':'eles')]]:[['Feminino','Femininos'],['Unissex','Unissex · para os dois'],['Masculino','Masculinos']]).forEach(function(L){ var it=lg.filter(function(p){ return p.line===L[0]; }); if(it.length){ html+='<h3 class="grouphd">'+L[1]+' ('+it.length+')</h3>'+it.map(cardHtml).join(''); ord=ord.concat(it); } }); shownList=ord; return html; })(); return; }
   if(filter==='maceracao'){ var lm=PRODUCTS.filter(function(p){ return p.macer; }); shownList=lm; $('#grid').innerHTML=lm.map(cardHtml).join(''); return; }
   if(filter==='nicho'){
     var nicho=PRODUCTS.filter(function(p){ return !p.sold && !p.prem && p.orig>1500; });
@@ -1287,7 +1291,8 @@ document.addEventListener('click', function(e){
   var inc=e.target.closest('[data-inc]'); if(inc){ var i2=inc.getAttribute('data-inc'); var p2=byId(i2); if(p2.stock<=0||cart[i2]<p2.stock) cart[i2]++; else toast('Só temos <b>'+p2.stock+'</b> em estoque'); renderCart(); return; }
   var dec=e.target.closest('[data-dec]'); if(dec){ var i3=dec.getAttribute('data-dec'); cart[i3]--; if(cart[i3]<=0) delete cart[i3]; renderCart(); return; }
   var rm=e.target.closest('[data-rm]'); if(rm){ delete cart[rm.getAttribute('data-rm')]; renderCart(); return; }
-  var gc=e.target.closest('[data-grp]'); if(gc){ filter='g:'+gc.getAttribute('data-grp'); [].forEach.call(document.querySelectorAll('#filters button'),function(b){b.setAttribute('aria-pressed','false');}); [].forEach.call(document.querySelectorAll('.gcard'),function(b){b.classList.toggle('on',b===gc);}); renderGrid(); var gr=document.getElementById('grid'); if(gr) window.scrollTo({top:gr.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'}); return; }
+  var gl=e.target.closest('[data-gl]'); if(gl){ gLine=gl.getAttribute('data-gl'); renderGrid(); return; }
+  var gc=e.target.closest('[data-grp]'); if(gc){ gLine=''; filter='g:'+gc.getAttribute('data-grp'); [].forEach.call(document.querySelectorAll('#filters button'),function(b){b.setAttribute('aria-pressed','false');}); [].forEach.call(document.querySelectorAll('.gcard'),function(b){b.classList.toggle('on',b===gc);}); renderGrid(); var gr=document.getElementById('grid'); if(gr) window.scrollTo({top:gr.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'}); return; }
   var qo=e.target.closest('[data-q]'); if(qo){ quizAnswer(qo); return; }
   var f=e.target.closest('#filters button'); if(f){ filter=f.getAttribute('data-f'); [].forEach.call(document.querySelectorAll('.gcard'),function(b){b.classList.remove('on');}); [].forEach.call(document.querySelectorAll('#filters button'),function(b){b.setAttribute('aria-pressed',b===f?'true':'false');}); renderGrid(); return; }
 });
