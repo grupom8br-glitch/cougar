@@ -1142,9 +1142,10 @@ var GRUPO_DE={frescos:[4,7,8,11,15,20,58,61,62,65,72,86,94,99],aromaticos:[16,17
 /* família secundária: pelo nome da família olfativa (ex.: Floral Amadeirado também conta como amadeirado no teste) */
 var GRP_KW={frescos:/c[ií]tric|aqu[áa]t|fresc|marinh/i,aromaticos:/arom[áa]t|foug[èe]re/i,amadeirados:/amadeir|couro|madeir/i,florais:/floral/i,doces:/gourmand|baunilh|doce|melad/i,intensos:/oriental|especiad|[âa]mbar|oud/i};
 Object.keys(GRUPO_DE).forEach(function(g){ GRUPO_DE[g].forEach(function(n){ var p=PRODUCTS.find(function(x){return x.num===n;}); if(p) p.grp=g; }); });
+function inGrp(p,g){ return p.grp===g || (GRP_KW[g] && GRP_KW[g].test(p.fam||'')); }
 PRODUCTS.forEach(function(p){ if(!p.grp){ var k=Object.keys(GRP_KW).filter(function(g){ return GRP_KW[g].test(p.fam||''); })[0]; if(k) p.grp=k; } });
 function renderGuia(){ var el=document.getElementById('guiaGrid'); if(!el) return;
-  el.innerHTML=Object.keys(GRUPOS).map(function(k){ var g=GRUPOS[k]; var n=PRODUCTS.filter(function(p){return p.grp===k && !p.sold;}).length;
+  el.innerHTML=Object.keys(GRUPOS).map(function(k){ var g=GRUPOS[k]; var n=PRODUCTS.filter(function(p){return inGrp(p,k) && !p.sold;}).length;
     return '<button class="gcard" data-grp="'+k+'"><span class="gic">'+g.ic+'</span><span class="gt">'+g.t+'</span><span class="gc">'+g.cheiro+'</span><span class="gq">'+g.quando+'</span><span class="gn">'+n+' perfumes</span></button>'; }).join(''); }
 function renderGrid(){
   if(filter==='desejados'){
@@ -1154,7 +1155,7 @@ function renderGrid(){
     $('#grid').innerHTML='<h3 class="grouphd">Masculinos que as mulheres mais elogiam</h3>'+m.map(cardHtml).join('')+'<h3 class="grouphd">Femininos mais amados</h3>'+f.map(cardHtml).join(''); return; }
   if(filter==='busca'){ renderSearch(); return; }
   if(filter==='esgotado'){ var le=PRODUCTS.filter(function(p){ return ADMIN && p.sold; }); shownList=le; $('#grid').innerHTML=le.map(cardHtml).join(''); return; }
-  if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && p.grp===gk; }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
+  if(filter.indexOf('g:')===0){ var gk=filter.slice(2), G=GRUPOS[gk]; var lg=PRODUCTS.filter(function(p){ return !p.sold && inGrp(p,gk); }); lg.sort(function(x,y){ return (x.macer?1:0)-(y.macer?1:0) || ((x.grp===gk?0:1)-(y.grp===gk?0:1)) || ((y.stock>0)-(x.stock>0)) || x.num-y.num; }); shownList=lg;
     $('#grid').innerHTML='<div class="gintro"><span class="gic">'+G.ic+'</span><div><h3>'+G.t+'</h3><p>'+G.txt+'</p><p class="gquem"><b>Combina com</b> '+G.quem+' <b>Melhor para:</b> '+G.quando.toLowerCase()+'.</p></div></div>'+lg.map(cardHtml).join(''); return; }
   if(filter==='maceracao'){ var lm=PRODUCTS.filter(function(p){ return p.macer; }); shownList=lm; $('#grid').innerHTML=lm.map(cardHtml).join(''); return; }
   if(filter==='nicho'){
