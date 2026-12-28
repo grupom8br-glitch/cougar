@@ -2,7 +2,7 @@
 const { cotar, escolher } = require('./_melhorenvio');
 const SITE = 'https://cougarparfum.grupom8br.com.br';
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', SITE);
+  const _o = String(req.headers.origin || ''); res.setHeader('Access-Control-Allow-Origin', /^https:\/\/(www\.)?cougarparfum\.grupom8br\.com\.br$|^https:\/\/grupom8br-glitch\.github\.io$/.test(_o) ? _o : SITE);
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   res.setHeader('Vary', 'Origin');
