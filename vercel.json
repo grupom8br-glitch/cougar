@@ -1,3 +1,6 @@
 {
-  "functions": { "api/pagar.js": { "includeFiles": "index.html" } }
+  "functions": {
+    "api/pagar.js": { "includeFiles": "index.html" },
+    "api/num-aviso.js": { "maxDuration": 60 }
+  }
 }

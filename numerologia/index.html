@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M8 Numerologia Fortuna · Seu 2027</title>
+<meta name="claude:search" content="Página de venda de mapa numerológico com calculadora grátis do número de destino e do ano pessoal 2027. A pessoa digita nome e data de nascimento, lê o resultado na hora e pode pedir o mapa completo em PDF. Visual minimalista e elegante, preto e branco com serifa clássica, no estilo de casa de luxo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0e0c);--alt:light-dark(#f5f3ef,#181714);--ink:light-dark(#111,#f2efe8);--soft:light-dark(#444,#c9c3b8);--line:light-dark(#dcd8d0,#33302a);--gold:light-dark(#8a6d2b,#c9a65a);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;font:500 14px/1 var(--sans);letter-spacing:.04em;padding:18px 28px;min-height:52px;cursor:pointer;text-decoration:none}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-family:var(--serif);font-size:24px;letter-spacing:.12em}
+@media(max-width:560px){.logo{font-size:17px;letter-spacing:.06em}header a{font-size:13px;white-space:nowrap}}
+header a{color:var(--ink);font-size:14px}
+</style>
+<header><div class="w"><span class="logo">M8 NUMEROLOGIA FORTUNA</span><a href="#calc">Calcular grátis</a></div></header>
+
+<style>
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(38px,7vw,64px);max-width:16ch;margin:0 auto}
+.hero p{color:var(--soft);max-width:34em;margin:18px auto 0;font-size:19px}
+.proof{display:inline-flex;gap:10px;align-items:center;margin-top:22px;font-size:15px;color:var(--soft);border:1px solid var(--line);padding:8px 14px}
+.hero .btn{margin-top:26px}
+.num{font-family:var(--serif);font-size:clamp(90px,22vw,180px);line-height:1;color:var(--gold);margin:24px 0 0;font-weight:400}
+</style>
+<section class="hero"><div class="w">
+<h1>Seu nome e sua data de nascimento guardam um mapa do seu 2027</h1>
+<p>Descubra agora, de graça, o seu Número de Destino, o que ele diz sobre você e o dinheiro, e a energia do seu próximo ano. Leva menos de um minuto.</p>
+<div class="num" aria-hidden="true">8</div>
+<a class="btn" href="#calc">Calcular meu número grátis</a><br>
+<span class="proof">Escola brasileira de numerologia · conta à mostra · sem cadastro pago</span>
+</div></section>
+
+<style>
+.calc{background:var(--alt);padding:48px 0}
+.card{max-width:520px;margin:0 auto;background:var(--bg);border:1px solid var(--line);padding:28px 22px}
+.card h2{font-size:30px;text-align:center}
+.card .sub{text-align:center;color:var(--soft);font-size:14px;margin:6px 0 20px}
+label{display:block;font-size:15px;color:var(--soft);margin:14px 0 6px}
+input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;font:400 16px var(--sans);padding:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14px;color:var(--soft)}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.card .btn{width:100%;margin-top:22px}
+.err{color:#b3261e;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+.priv{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+</style>
+<section class="calc" id="calc"><div class="w">
+<form class="card" id="f" novalidate>
+<h2>Seu mapa gratuito</h2>
+<p class="sub">Resultado na hora, nesta mesma tela.</p>
+<label for="nome">Nome completo, igual ao da certidão de nascimento</label>
+<input type="text" id="nome" autocomplete="name" required>
+<label for="nasc">Data de nascimento</label>
+<input type="date" id="nasc" required>
+<label for="email">E-mail</label>
+<input type="email" id="email" autocomplete="email" required>
+<label for="zap">WhatsApp</label>
+<input type="tel" id="zap" autocomplete="tel" placeholder="(48) 99999-9999" required>
+<div class="chk"><input type="checkbox" id="lgpd"><label for="lgpd" style="margin:0">Autorizo o uso dos meus dados para receber meu resultado e conteúdos da M8 Numerologia Fortuna, conforme a LGPD. Posso cancelar quando quiser.</label></div>
+<button class="btn" type="submit">Ver meu resultado</button>
+<div class="err" id="err" role="alert"></div>
+<p class="priv">Seus dados não são vendidos nem compartilhados.</p>
+</form>
+</div></section>
+
+<style>
+.res{padding:56px 0;display:none}
+.res.on{display:block}
+.res .hi{text-align:center;font-size:15px;color:var(--soft)}
+.res h2{font-size:clamp(32px,6vw,48px);text-align:center;margin-top:6px}
+.big{font-family:var(--serif);font-size:120px;line-height:1;color:var(--gold);text-align:center}
+.block{max-width:640px;margin:34px auto 0;border-top:1px solid var(--line);padding-top:26px}
+.block h3{font-size:28px;margin-bottom:10px}
+.block p{margin:8px 0}
+.block b{font-weight:500}
+.lock{max-width:640px;margin:34px auto 0;background:var(--alt);padding:26px 22px}
+.lock h3{font-size:26px;margin-bottom:14px}
+.lock li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.lock ul{padding:0;margin:0}
+.lock .blur{filter:blur(5px);user-select:none;color:var(--soft)}
+.cta{text-align:center;margin-top:26px}
+.cta .price{font-family:var(--serif);font-size:44px}
+.cta small{display:block;color:var(--soft);margin:2px 0 16px}
+.bump{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px dashed var(--gold);padding:14px;margin:6px 0 18px;font-size:16px;color:var(--ink);cursor:pointer}
+.bump input{width:22px;height:22px;flex:none;margin-top:3px}
+#par{text-align:left;margin-bottom:16px}
+.gar{margin-top:16px;font-size:15px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px;min-height:20px}
+</style>
+<section class="res" id="res" aria-live="polite"><div class="w">
+<p class="hi" id="hi"></p>
+<h2>Seu Número de Destino</h2>
+<div class="big" id="vn"></div>
+<div class="block"><h3 id="vt"></h3><p id="vd"></p><p><b>Seu ponto forte:</b> <span id="vf"></span></p><p><b>Seu ponto de atenção:</b> <span id="va"></span></p><p><b>Você e o dinheiro:</b> <span id="vm"></span></p></div>
+<div class="block"><h3 id="yt"></h3><p id="yd"></p></div>
+<div class="lock"><h3>Seu nome ainda esconde 4 números</h3><p style="margin:0 0 10px;color:var(--soft)">O seu Destino é só a primeira camada. O mapa completo revela o resto:</p><ul>
+<li><span>Seus 3 meses mais fortes de 2027</span><span class="blur">mar · jul · nov</span></li>
+<li><span>Seus dias de poder para negociar e decidir</span><span class="blur">12 · 21 · 30</span></li>
+<li><span>Seu número de Expressão: o seu talento</span><span class="blur">8</span></li>
+<li><span>Amor: o que você busca e o que afasta</span><span class="blur">número 6</span></li>
+<li><span>2027 mês a mês, com um conselho por mês</span><span class="blur">12 meses</span></li>
+<li><span>Seus números de sorte: casa, telefone, placa e preço</span><span class="blur">2 · 6 · 8</span></li>
+<li><span>Três ações práticas para começar o ano</span><span class="blur">janeiro</span></li>
+</ul>
+<div class="cta"><small style="margin:0 0 4px">Preço de lançamento</small><div class="price">R$ 47</div><small>no PIX ou cartão · PDF de 15 a 20 páginas · no seu e-mail em até 24 horas</small>
+<label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
+<div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"></div>
+<button class="btn" id="buy" type="button">Quero meu mapa completo</button>
+<div class="gar"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail ou WhatsApp, sem perguntas.</div>
+<p class="note" id="note"></p></div></div>
+</div></section>
+
+
+<style>
+.story{padding:56px 0;border-top:1px solid var(--line)}
+.story .in{max-width:680px;margin:0 auto}
+.story h2{font-size:clamp(30px,5vw,42px);margin-bottom:16px}
+.story p{margin:0 0 14px}
+.story .sig{font-family:var(--serif);font-style:italic;font-size:26px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;max-width:900px;margin:0 auto}
+.steps div{border-top:2px solid var(--ink);padding-top:12px}
+.steps b{font-family:var(--serif);font-size:36px;color:var(--gold);font-weight:500;display:block;line-height:1}
+.how{padding:56px 0;background:var(--alt)}
+.how h2{font-size:clamp(30px,5vw,42px);text-align:center;margin-bottom:26px}
+</style>
+<section class="story"><div class="w"><div class="in">
+<h2>Por que eu criei este mapa</h2>
+<p>Eu sou o Marcelo F Barbosa. Durante anos eu assinei só "Marcelo Barbosa". Quando fiz o meu mapa numerológico, entendi meus números e passei a assinar Marcelo F Barbosa, como a numerologia indicou.</p>
+<p>Pode ser que você chame isso de superstição. Para mim, foi o começo de uma fase diferente: mais clareza para decidir, mais coragem para agir e um olhar novo para o meu trabalho e o meu dinheiro.</p>
+<p>Criei a M8 Numerologia Fortuna para que você tenha a mesma clareza: um mapa feito com a conta à mostra, em linguagem simples, com o que fazer em cada mês do seu ano.</p>
+<p class="sig">Marcelo F Barbosa</p>
+</div></div></section>
+<section class="how"><div class="w">
+<h2>Como funciona</h2>
+<div class="steps">
+<div><b>1</b><p>Você calcula o seu Número de Destino grátis, aqui na página.</p></div>
+<div><b>2</b><p>Se quiser ir fundo, pede o mapa completo por R$ 47, no PIX ou cartão.</p></div>
+<div><b>3</b><p>Em até 24 horas, o seu mapa de 15 a 20 páginas chega no seu e-mail, em letra grande e fácil de ler.</p></div>
+</div></div></section>
+<style>
+.inc{padding:56px 0;border-top:1px solid var(--line)}
+.inc h2{font-size:clamp(30px,5vw,42px);text-align:center;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid div{background:var(--bg);padding:22px}
+.grid h3{font-size:22px;margin-bottom:6px}
+.grid p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section class="inc"><div class="w">
+<h2>O que vem no seu mapa completo</h2>
+<div class="grid" id="inc"></div>
+</div></section>
+
+<style>
+.sub2{background:var(--ink);color:var(--bg);padding:56px 0;text-align:center}
+.sub2 h2{font-size:clamp(30px,5vw,42px)}
+.sub2 p{max-width:34em;margin:14px auto 0;opacity:.8}
+.sub2 .tag{display:inline-block;border:1px solid currentColor;padding:6px 12px;font-size:12px;margin-top:20px;opacity:.8}
+</style>
+<section class="sub2"><div class="w">
+<h2>Seu mês, todo mês</h2>
+<p>Todo dia 1º, o seu Mês Pessoal no WhatsApp: a energia do mês, os dias bons para decidir e um áudio chamando você pelo nome.</p>
+<span class="tag">Em breve · R$ 24,90 por mês · quem compra o mapa entra primeiro na lista</span>
+</div></section>
+
+<style>
+.faq{padding:56px 0}
+.faq h2{font-size:clamp(30px,5vw,42px);text-align:center;margin-bottom:20px}
+details{max-width:680px;margin:0 auto;border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;min-height:28px}
+details p{color:var(--soft);margin:10px 0 0}
+
+.aviso-pg{background:#111;color:#f2eee6;padding:16px 20px;text-align:center;font-size:17px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:13px;color:var(--soft)}
+</style>
+<section class="faq"><div class="w">
+<h2>Perguntas frequentes</h2>
+<div id="faq"></div>
+</div></section>
+<footer><div class="w">M8 Numerologia Fortuna · Academia Grupo M8 · por Marcelo F Barbosa<br><a href="privacidade.html" style="color:inherit">Privacidade, termos e reembolso</a><br>Numerologia é uma ferramenta de autoconhecimento e não substitui orientação médica, psicológica ou financeira.</div></footer>
+
+<script>
+{
+const V={
+1:['O Pioneiro','Você nasceu para abrir caminhos. Decide rápido, prefere fazer do seu jeito e se incomoda quando depende dos outros.','iniciativa e coragem para começar o que ninguém começou','a impaciência e a vontade de fazer tudo sozinho','ganha bem quando é dono do próprio negócio ou lidera; perde quando age por impulso'],
+2:['O Diplomata','Você sente o ambiente antes de entrar nele. As pessoas confiam em você porque você escuta de verdade.','criar parcerias e manter a paz onde todo mundo briga','guardar o que sente para não desagradar ninguém','prospera em sociedade e em parcerias; perde quando não cobra o que vale'],
+3:['O Comunicador','Você tem brilho próprio. Fala, escreve, cria e anima qualquer lugar em que chega.','a criatividade e o talento para encantar com as palavras','começar muitas coisas e terminar poucas','o dinheiro vem da sua imagem e da sua voz; escapa quando você gasta para se sentir bem'],
+4:['O Construtor','Você é a pessoa em quem todo mundo se apoia. Organizado, leal e firme no que promete.','disciplina para construir algo sólido, tijolo por tijolo','a rigidez e o medo de mudar o que já funciona','constrói patrimônio com constância; trava quando tem medo de arriscar'],
+5:['O Livre','Você precisa de movimento. Viagens, novidades e pessoas diferentes são o seu combustível.','adaptar-se a qualquer situação e vender qualquer ideia','a inquietação que faz largar as coisas pela metade','ganha com vendas, contatos e oportunidades rápidas; perde quando se dispersa'],
+6:['O Protetor','Você cuida. Da família, dos amigos, de quem chega perto. Tem um senso forte de responsabilidade.','acolher e criar beleza e harmonia ao seu redor','carregar o problema dos outros como se fosse seu','prospera servindo bem as pessoas; perde quando não sabe dizer não'],
+7:['O Analista','Você enxerga o que os outros não veem. Observa, estuda e só confia depois de entender.','a inteligência profunda e a intuição certeira','se fechar e desconfiar até de quem quer ajudar','ganha como especialista no que domina; perde quando pensa demais e não age'],
+8:['O Realizador','Você nasceu com a energia do poder e da conquista. Gosta de resultado, de meta e de crescer.','visão de negócio e força para chegar onde quer','medir o próprio valor só pelo que conquista','tem facilidade para atrair dinheiro; precisa cuidar para não perder tudo por excesso de confiança'],
+9:['O Humanitário','Você pensa grande e sente pelo mundo. Tem uma sabedoria que parece de alguém mais velho.','generosidade e capacidade de inspirar as pessoas','se doar demais e esquecer de si','prospera quando o seu trabalho ajuda muita gente; perde quando empresta o que não pode'],
+11:['O Intuitivo (número mestre)','O 11 é um número mestre. Você sente as coisas antes de elas acontecerem e tem um magnetismo que atrai as pessoas.','a intuição fora do comum e o poder de inspirar','a ansiedade e a sensibilidade à flor da pele','ganha quando usa a sua visão para guiar outras pessoas; perde quando duvida de si'],
+22:['O Mestre Construtor (número mestre)','O 22 é o número mestre dos grandes projetos. Você une sonho e prática como pouca gente consegue.','transformar ideias grandes em coisas reais','a pressão que coloca em si mesmo','tem potencial para construir algo grande; trava quando quer tudo perfeito']};
+const Y={
+1:['2027 é o seu Ano 1: o recomeço','Um ciclo de nove anos termina e outro começa. É o ano de plantar: projeto novo, trabalho novo, decisões que vão marcar os próximos anos.'],
+2:['2027 é o seu Ano 2: o ano das parcerias','Um ano de paciência e de alianças. O que você plantou cresce devagar, e as pessoas certas fazem toda a diferença.'],
+3:['2027 é o seu Ano 3: o ano da expressão','Um ano para aparecer, falar, criar e ser visto. Sua comunicação abre portas que estavam fechadas.'],
+4:['2027 é o seu Ano 4: o ano da construção','Um ano de trabalho e de organização. Não é o ano do atalho: é o ano de construir a base que sustenta o resto.'],
+5:['2027 é o seu Ano 5: o ano da mudança','Um ano de movimento e liberdade. Mudanças de casa, de trabalho ou de rumo aparecem, e é melhor ir com elas do que contra.'],
+6:['2027 é o seu Ano 6: o ano da família e do lar','Um ano voltado para casa, para quem você ama e para as responsabilidades. Bom para assumir compromissos.'],
+7:['2027 é o seu Ano 7: o ano da reflexão','Um ano para olhar para dentro, estudar e se especializar. Menos barulho, mais clareza sobre o que você quer.'],
+8:['2027 é o seu Ano 8: o ano da colheita','Um ano de resultado e de reconhecimento. É quando o esforço dos últimos anos aparece, principalmente no trabalho.'],
+9:['2027 é o seu Ano 9: o ano do fechamento','Um ano de encerrar ciclos e abrir espaço. O que não serve mais vai embora, para o novo chegar no próximo ano.']};
+const INC=[['Quem você é','Seus 5 números principais: motivação, impressão, expressão, destino e missão, com pontos fortes e de atenção.'],['Seu talento natural','O número de Expressão aplicado à carreira e ao trabalho.'],['Você e o dinheiro','Onde você ganha, onde você perde e como mudar o padrão.'],['Amor e relações','O que você busca, o que afasta e os números que combinam com o seu.'],['Seu 2027 mês a mês','A energia de cada mês, com um conselho prático por mês.'],['Seus dias de poder','As melhores datas de cada trimestre para decidir, negociar e assinar.']];
+const FAQ=[['Como o mapa é feito?','Pela escola brasileira de numerologia (tabela de Cheiro adaptada), a partir do seu nome completo de registro e da sua data de nascimento. Cada número é calculado com a conta à mostra e interpretado para você.'],['Quando eu recebo?','No seu e-mail, em até 24 horas depois da confirmação do pagamento.'],['Por que o nome tem que ser o da certidão?','Porque é o nome de registro que forma os seus números. Apelido ou nome de casada mudam o resultado.'],['E se eu não gostar?','Você tem 7 dias para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.'],['Recebo em papel?','Não. Você recebe o PDF no e-mail e pode ler no celular, no computador ou imprimir. A letra é grande, pensada para leitura confortável.'],['O mapa promete que eu vou ganhar dinheiro?','Não. Ele mostra tendências, seus pontos fortes e os melhores momentos do ano para decidir e agir, segundo a tradição da numerologia. As decisões e os resultados continuam sendo seus.'],['Isso substitui terapia ou consultoria financeira?','Não. A numerologia é uma ferramenta de autoconhecimento e reflexão.']];
+const API='https://cougar-five.vercel.app/api/';
+const $=i=>document.getElementById(i);
+$('inc').innerHTML=INC.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const red=(n,m)=>{while(n>9&&!(m&&(n===11||n===22)))n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
+const dig=s=>s.replace(/\D/g,'').split('').reduce((a,b)=>a+ +b,0);
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
+  let msg='';
+  if(nome.split(/\s+/).length<2)msg='Digite seu nome completo.';
+  else if(!/^\d{4}-\d{2}-\d{2}$/.test(d))msg='Digite sua data de nascimento.';
+  else if(!/^\S+@\S+\.\S+$/.test(em))msg='Digite um e-mail válido.';
+  else if(z.length<10)msg='Digite seu WhatsApp com DDD.';
+  else if(!$('lgpd').checked)msg='Marque a autorização para ver o resultado.';
+  $('err').textContent=msg;if(msg)return;
+  const [a,m,dd]=d.split('-');
+  const vida=red(dig(d),true),ano=red(dig(dd+m+'2027'),false);
+  const v=V[vida],y=Y[ano],pn=nome.split(/\s+/)[0];
+  $('hi').textContent=`${pn}, este é o seu resultado`;
+  $('vn').textContent=vida;$('vt').textContent=v[0];$('vd').textContent=v[1];$('vf').textContent=v[2];$('va').textContent=v[3];$('vm').textContent=v[4];
+  $('yt').textContent=y[0];$('yd').textContent=y[1];
+  $('res').classList.add('on');$('res').scrollIntoView({behavior:'smooth'});
+  try{fetch(API+'num-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,origem:new URLSearchParams(location.search).get('utm_source')||''})}).catch(()=>{});}catch(_){}
+});
+$('bump').addEventListener('change',e=>{$('par').hidden=!e.target.checked;});
+$('buy').addEventListener('click',async()=>{
+  const nt=$('note'),bt=$('buy');
+  const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
+  if(nome.split(/\s+/).length<2||!d||!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Preencha o formulário lá em cima (nome completo, data e e-mail) antes de finalizar.';$('f').scrollIntoView({behavior:'smooth'});return;}
+  const casal=$('bump').checked;
+  if(casal&&($('pnome').value.trim().split(/\s+/).length<2||!$('pnasc').value)){nt.textContent='Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.';return;}
+  bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
+  try{
+    const r=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,casal,pnome:$('pnome').value.trim(),pnasc:$('pnasc').value})});
+    const j=await r.json().catch(()=>({}));
+    if(j.url){location.href=j.url;return;}
+    nt.textContent=j.erro||'Não consegui abrir o pagamento. Tente de novo.';
+  }catch(_){nt.textContent='Sem conexão com o pagamento agora. Confira a internet e tente de novo.';}
+  bt.disabled=false;
+});
+const pg=new URLSearchParams(location.search).get('pagamento');
+if(pg){const b=document.createElement('div');b.className='aviso-pg';
+  b.textContent=pg==='ok'?'Pagamento confirmado! O seu mapa chega no seu e-mail em até 24 horas (normalmente em poucos minutos). Confira também a caixa de spam e a aba Promoções.':pg==='pendente'?'Pagamento em análise. Assim que for aprovado, o seu mapa é enviado para o seu e-mail.':'O pagamento não foi concluído. Você pode tentar de novo quando quiser.';
+  document.body.prepend(b);}
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
