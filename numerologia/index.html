@@ -8,10 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f0e0c);--alt:light-dark(#f5f3ef,#181714);--ink:light-dark(#111,#f2efe8);--soft:light-dark(#444,#c9c3b8);--line:light-dark(#dcd8d0,#33302a);--gold:light-dark(#8a6d2b,#c9a65a);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#faf8f4;--alt:#efeae0;--ink:#0c0b0a;--soft:#3b3834;--line:#cfc8bb;--gold:#75530f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Inter Tight','Helvetica Neue',Arial,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);overflow-x:clip}
+body{margin:0;font-variant-numeric:lining-nums;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--sans);overflow-x:clip}
 h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);border:0;font:500 14px/1 var(--sans);letter-spacing:.04em;padding:18px 28px;min-height:52px;cursor:pointer;text-decoration:none}
@@ -109,19 +108,20 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <div class="block"><h3 id="vt"></h3><p id="vd"></p><p><b>Seu ponto forte:</b> <span id="vf"></span></p><p><b>Seu ponto de atenção:</b> <span id="va"></span></p><p><b>Você e o dinheiro:</b> <span id="vm"></span></p></div>
 <div class="block"><h3 id="yt"></h3><p id="yd"></p></div>
 <div class="lock"><h3>Seu nome ainda esconde 4 números</h3><p style="margin:0 0 10px;color:var(--soft)">O seu Destino é só a primeira camada. O mapa completo revela o resto:</p><ul>
-<li><span>Seus 3 meses mais fortes de 2027</span><span class="blur">mar · jul · nov</span></li>
+<li><span>As suas datas para assinar, mudar e viajar</span><span class="blur">12 · 20 · 26</span></li>
 <li><span>Seus dias de poder para negociar e decidir</span><span class="blur">12 · 21 · 30</span></li>
 <li><span>Seu número de Expressão: o seu talento</span><span class="blur">8</span></li>
 <li><span>Amor: o que você busca e o que afasta</span><span class="blur">número 6</span></li>
 <li><span>2027 mês a mês, com um conselho por mês</span><span class="blur">12 meses</span></li>
-<li><span>Seus números de sorte: casa, telefone, placa e preço</span><span class="blur">2 · 6 · 8</span></li>
+<li><span>Seu guia de números: casa, apartamento, placa e telefone</span><span class="blur">2 · 6 · 8</span></li>
 <li><span>Três ações práticas para começar o ano</span><span class="blur">janeiro</span></li>
 </ul>
-<div class="cta"><small style="margin:0 0 4px">Preço de lançamento</small><div class="price">R$ 47</div><small>no PIX ou cartão · PDF de 15 a 20 páginas · no seu e-mail em até 24 horas</small>
+<div class="cta"><small style="margin:0 0 4px">Preço de lançamento</small><div class="price">R$ 47</div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em até 24 horas</small>
 <label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
 <div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"></div>
+<div style="text-align:left;margin-bottom:18px"><label for="nuso">Nome que você usa hoje, se for diferente do registro (opcional)</label><input type="text" id="nuso" placeholder="Ex.: Ana Souza"></div>
 <button class="btn" id="buy" type="button">Quero meu mapa completo</button>
-<div class="gar"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail ou WhatsApp, sem perguntas.</div>
+<div class="gar"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail, sem perguntas.</div>
 <p class="note" id="note"></p></div></div>
 </div></section>
 
@@ -150,7 +150,7 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <div class="steps">
 <div><b>1</b><p>Você calcula o seu Número de Destino grátis, aqui na página.</p></div>
 <div><b>2</b><p>Se quiser ir fundo, pede o mapa completo por R$ 47, no PIX ou cartão.</p></div>
-<div><b>3</b><p>Em até 24 horas, o seu mapa de 15 a 20 páginas chega no seu e-mail, em letra grande e fácil de ler.</p></div>
+<div><b>3</b><p>Em até 24 horas, o seu mapa com cerca de 40 páginas chega no seu e-mail, em letra grande e fácil de ler.</p></div>
 </div></div></section>
 <style>
 .inc{padding:56px 0;border-top:1px solid var(--line)}
@@ -217,8 +217,8 @@ const Y={
 7:['2027 é o seu Ano 7: o ano da reflexão','Um ano para olhar para dentro, estudar e se especializar. Menos barulho, mais clareza sobre o que você quer.'],
 8:['2027 é o seu Ano 8: o ano da colheita','Um ano de resultado e de reconhecimento. É quando o esforço dos últimos anos aparece, principalmente no trabalho.'],
 9:['2027 é o seu Ano 9: o ano do fechamento','Um ano de encerrar ciclos e abrir espaço. O que não serve mais vai embora, para o novo chegar no próximo ano.']};
-const INC=[['Quem você é','Seus 5 números principais: motivação, impressão, expressão, destino e missão, com pontos fortes e de atenção.'],['Seu talento natural','O número de Expressão aplicado à carreira e ao trabalho.'],['Você e o dinheiro','Onde você ganha, onde você perde e como mudar o padrão.'],['Amor e relações','O que você busca, o que afasta e os números que combinam com o seu.'],['Seu 2027 mês a mês','A energia de cada mês, com um conselho prático por mês.'],['Seus dias de poder','As melhores datas de cada trimestre para decidir, negociar e assinar.']];
-const FAQ=[['Como o mapa é feito?','Pela escola brasileira de numerologia (tabela de Cheiro adaptada), a partir do seu nome completo de registro e da sua data de nascimento. Cada número é calculado com a conta à mostra e interpretado para você.'],['Quando eu recebo?','No seu e-mail, em até 24 horas depois da confirmação do pagamento.'],['Por que o nome tem que ser o da certidão?','Porque é o nome de registro que forma os seus números. Apelido ou nome de casada mudam o resultado.'],['E se eu não gostar?','Você tem 7 dias para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.'],['Recebo em papel?','Não. Você recebe o PDF no e-mail e pode ler no celular, no computador ou imprimir. A letra é grande, pensada para leitura confortável.'],['O mapa promete que eu vou ganhar dinheiro?','Não. Ele mostra tendências, seus pontos fortes e os melhores momentos do ano para decidir e agir, segundo a tradição da numerologia. As decisões e os resultados continuam sendo seus.'],['Isso substitui terapia ou consultoria financeira?','Não. A numerologia é uma ferramenta de autoconhecimento e reflexão.']];
+const INC=[['Quem você é','Seus 5 números principais: motivação, impressão, expressão, destino e missão, com pontos fortes e de atenção.'],['Seu talento natural','O número de Expressão aplicado à carreira e ao trabalho.'],['Você e o dinheiro','Onde você ganha, onde você perde e como mudar o padrão.'],['Amor e relações','O que você busca, o que afasta e os números que combinam com o seu.'],['Seu 2027 mês a mês','A energia de cada mês, com um conselho prático por mês.'],['Datas do seu ano','Calendário de 2027 inteiro, dias de poder e a melhor data para mudar, casar, viajar, assinar e negociar.'],['Casa e apartamento','O que cada número pede, listas prontas e uma tabela do 1º ao 20º andar com os que combinam com você.'],['Placa, telefone e preços','Como somar qualquer número e saber se ele é principal, de apoio ou harmônico no seu mapa.'],['O nome que você usa hoje','Comparação entre o nome de registro e o nome atual, se você quiser incluir.'],['Compatibilidade','Você e cada número de 1 a 9: o que flui e o que pede conversa.'],['Ciclos da vida','Em que fase você está, por idade, e os seus próximos dez anos.']];
+const FAQ=[['Como o mapa é feito?','Pela escola brasileira de numerologia (tabela de Cheiro adaptada), a partir do seu nome completo de registro e da sua data de nascimento. Cada número é calculado com a conta à mostra e interpretado para você.'],['Quando eu recebo?','No seu e-mail, em até 24 horas depois da confirmação do pagamento.'],['Por que o nome tem que ser o da certidão?','Porque é o nome de registro que forma os seus números. O nome que você usa hoje também pode entrar, como uma análise extra: é só escrever antes de pagar.'],['E se eu não gostar?','Você tem 7 dias para pedir o dinheiro de volta, como garante o Código de Defesa do Consumidor.'],['Recebo em papel?','Não. Você recebe o PDF no e-mail e pode ler no celular, no computador ou imprimir. A letra é grande, pensada para leitura confortável.'],['O mapa promete que eu vou ganhar dinheiro?','Não. Ele mostra tendências, seus pontos fortes e os melhores momentos do ano para decidir e agir, segundo a tradição da numerologia. As decisões e os resultados continuam sendo seus.'],['Isso substitui terapia ou consultoria financeira?','Não. A numerologia é uma ferramenta de autoconhecimento e reflexão.']];
 const API='https://cougar-five.vercel.app/api/';
 const $=i=>document.getElementById(i);
 $('inc').innerHTML=INC.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -253,7 +253,7 @@ $('buy').addEventListener('click',async()=>{
   if(casal&&($('pnome').value.trim().split(/\s+/).length<2||!$('pnasc').value)){nt.textContent='Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.';return;}
   bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
   try{
-    const r=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,casal,pnome:$('pnome').value.trim(),pnasc:$('pnasc').value})});
+    const r=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,casal,nuso:$('nuso').value.trim(),pnome:$('pnome').value.trim(),pnasc:$('pnasc').value})});
     const j=await r.json().catch(()=>({}));
     if(j.url){location.href=j.url;return;}
     nt.textContent=j.erro||'Não consegui abrir o pagamento. Tente de novo.';

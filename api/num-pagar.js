@@ -1,6 +1,6 @@
 // M8 Numerologia Fortuna: cria o pagamento no Mercado Pago (Checkout Pro). Preço definido aqui, nunca no navegador.
 // Chave: NUM_MP_TOKEN (se existir) ou MP_ACCESS_TOKEN, nas variáveis da Vercel. Nunca neste arquivo.
-const { PAGINA, txt, erro, cors, corpo, data, nomeOk } = require('./_num/comum');
+const { PAGINA, txt, erro, cors, corpo, data, nomeOk, planilha } = require('./_num/comum');
 const PRECO = 47, BUMP = 27;
 const AVISO = 'https://cougar-five.vercel.app/api/num-aviso';
 module.exports = async (req, res) => {
@@ -15,9 +15,13 @@ module.exports = async (req, res) => {
     if (!nomeOk(nome)) throw erro('Digite seu nome completo de registro.');
     if (!nasc) throw erro('Confira a sua data de nascimento.');
     if (!/^\S+@\S+\.\S+$/.test(email)) throw erro('Digite um e-mail válido: é nele que o mapa chega.');
+    const nuso = txt(b.nuso, 80);
     const casal = b.casal === true;
     const pnome = casal ? txt(b.pnome, 100) : '', pnasc = casal ? data(b.pnasc) : '';
     if (casal && (!nomeOk(pnome) || !pnasc)) throw erro('Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.');
+    // só cobra se a entrega estiver funcionando: a planilha (que envia o PDF) precisa responder
+    try { await planilha({ acao: 'existe', ref: 'teste-entrega' }); }
+    catch (e) { console.error('num-pagar entrega', e.message); return res.status(503).json({ erro: 'As vendas abrem em instantes. Tente de novo daqui a pouco.' }); }
     const ref = 'M8NUM-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
     const items = [{ id: 'mapa2027', title: 'Mapa Pessoal + Ano 2027 · M8 Numerologia Fortuna', description: 'PDF enviado por e-mail', quantity: 1, currency_id: 'BRL', unit_price: PRECO, category_id: 'services' }];
     if (casal) items.push({ id: 'casal', title: 'Mapa do Casal · M8 Numerologia Fortuna', quantity: 1, currency_id: 'BRL', unit_price: BUMP, category_id: 'services' });
@@ -27,7 +31,7 @@ module.exports = async (req, res) => {
       payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }], installments: 3 },
       back_urls: { success: PAGINA + '?pagamento=ok', pending: PAGINA + '?pagamento=pendente', failure: PAGINA + '?pagamento=falhou' },
       auto_return: 'approved',
-      metadata: { produto: 'numerologia', nome, nasc, email, zap, casal: casal ? 'sim' : 'nao', pnome, pnasc }
+      metadata: { produto: 'numerologia', nome, nasc, email, zap, casal: casal ? 'sim' : 'nao', pnome, pnasc, nuso }
     };
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Idempotency-Key': ref }, body: JSON.stringify(pref)
