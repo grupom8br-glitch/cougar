@@ -232,13 +232,14 @@ function montarHTML(dados) {
   // guia prático
   const { princ, apoio, harm: harmG, pede } = G.grupos;
   parte('Guia prático');
-  [['O ranking dos seus números', G.ranking], ['Como somar qualquer número', G.somar], ['Número da casa', G.casa], ['Casas que combinam', G.casas], ['Apartamento por andar e final', G.apto], ['Placa de carro', G.placa], ['Telefone', G.telefone], ['Preços, contas e senhas', G.precos], ['Dúvidas comuns', G.duvidas], ['Folha de cálculo', G.folha]].forEach(([t, f]) => gp(t, f()));
+  [['O ranking dos seus números', G.ranking], ['Números a evitar', G.evitar], ['Como somar qualquer número', G.somar], ['Número da casa', G.casa], ['Casas que combinam', G.casas], ['Apartamento por andar e final', G.apto], ['Placa de carro', G.placa], ['Telefone', G.telefone], ['Preços, contas e senhas', G.precos], ['Dúvidas comuns', G.duvidas], ['Folha de cálculo', G.folha]].forEach(([t, f]) => gp(t, f(), t === 'Números a evitar' ? 'cmp2' : ''));
   // cartão-resumo
   page(`<div class="card-sum"><div class="cs-top">M8 Numerologia Fortuna · Cartão-resumo</div>
 <div class="cs-name">${esc(nomeReg)}</div><div class="cs-date">${fmtData(c)}</div>
 <div class="cs-grid"><div><b>${c.des.reduzido}</b>Destino</div><div><b>${c.mot.reduzido}</b>Motivação</div><div><b>${c.imp.reduzido}</b>Impressão</div><div><b>${c.exp.reduzido}</b>Expressão</div><div><b>${c.mis.reduzido}</b>Missão</div><div><b>${c.ap}</b>Ano ${c.ano}</div></div>
 <div class="cs-line"><span>Números principais</span>${princ.join(' · ')}</div>
-${temUso ? `<div class="cs-line"><span>Hoje: ${esc(nomeUso)}</span>${G.usoNums}</div>` : ''}<div class="cs-line"><span>Apoio</span>${apoio.join(' · ') || '–'}</div><div class="cs-line"><span>Harmônicos</span>${harmG.join(' · ') || '–'}</div>${pede.length ? `<div class="cs-line"><span>Pedem atenção</span>${pede.join(' · ')}</div>` : ''}
+${temUso ? `<div class="cs-line"><span>Hoje: ${esc(nomeUso)}</span>${G.usoNums}</div>` : ''}<div class="cs-line"><span>Apoio</span>${apoio.join(' · ') || '–'}</div><div class="cs-line"><span>Harmônicos</span>${harmG.join(' · ') || '–'}</div>${pede.length ? `<div class="cs-line"><span>Evitar</span>${pede.join(' · ')}</div>` : ''}
+<div class="cs-line"><span>Evitar para começar algo</span>9 · 7</div>
 <div class="cs-line"><span>Tema de ${c.ano}</span>${esc(T.TEMA_ANO[c.ap])}</div>
 <div class="cs-line"><span>Frase do ano</span>${esc(T.FRASE_ANO[c.ap])}</div>
 <div class="cs-foot">Fotografe ou deixe na tela de bloqueio.</div></div>`, 'center', false, 'Cartão-resumo');

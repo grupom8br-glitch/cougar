@@ -23,6 +23,8 @@ h1{font-size:30pt}h2{font-size:24pt;line-height:1.15;margin:3mm 0 6mm}h3{font-si
 .harm,.invite,.box{background:var(--cream)}.day{font-size:16pt;font-weight:600}
 .card-sum{background:#fbf9f5;color:var(--ink);border:1.5px solid var(--ink);outline-color:var(--line);padding:11mm}.cs-top{color:var(--gold);font-weight:700;letter-spacing:.12em;font-size:10.5pt}.cs-name{font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:17pt;line-height:1.3}.cs-date,.cs-foot{color:var(--soft)}.cs-grid{color:var(--ink);font-size:11pt;letter-spacing:.04em;margin:6mm 0}.cs-grid b{color:var(--gold);font-weight:500}.cs-line{border-color:var(--line);font-size:13pt;font-weight:700;padding:2.4mm 0}.cs-line span{color:var(--ink);font-weight:500}
 /* guia */
+.g.cmp2{font-size:13.2pt;padding-top:15mm}.cmp2 h2{margin-bottom:4mm}.cmp2 h3{margin:3.5mm 0 1.5mm}.cmp2 .tb td,.cmp2 .tb th{padding:1.45mm 1.4mm;font-size:12.5pt;line-height:1.28}
+.ev{font-size:22pt;color:var(--gold);font-weight:600;margin-left:2mm}
 .g{display:flex;flex-direction:column;padding:18mm 19mm 26mm}
 .push{margin-top:auto!important}.mt{margin-top:4mm}.t0{margin-top:0}
 .sm{font-size:11.8pt;line-height:1.38;color:var(--soft);margin-bottom:0;padding-top:3mm}
@@ -38,6 +40,6 @@ h1{font-size:30pt}h2{font-size:24pt;line-height:1.15;margin:3mm 0 6mm}h3{font-si
 .ap{width:100%;border-collapse:collapse;table-layout:fixed}.ap td,.ap th{border:1px solid var(--line);text-align:center;padding:1.3mm 0;font-size:12.2pt;line-height:1.2}.ap th{color:var(--gold);font-weight:700}.ap small{font-size:10pt}.ap .g{display:table-cell;font-size:18pt;padding:1.3mm 0}.ap .cr{background:var(--cream);font-weight:700;line-height:1.35}
 .qa{border-top:1px solid var(--line);padding:3.2mm 0;font-size:13.8pt}
 .ws{width:100%;border-collapse:collapse}.ws th{text-align:left;color:var(--gold);padding:2mm}.ws td{height:13mm;border:1px solid var(--line);background:#fff;padding:1mm 3mm;font-size:12.8pt;line-height:1.25}.ws td:first-child{background:var(--cream);width:38%}.ws td:last-child{width:26mm}
-.toc table{width:100%;border-collapse:collapse;align-self:start}.toc td{font-size:12.8pt;line-height:1.28;padding:1.6mm 0;border-bottom:1px solid var(--line)}.toc td+td{text-align:right;font-weight:700}.toc .s td{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-color:var(--ink);padding-top:4mm}
+.toc table{width:100%;border-collapse:collapse;align-self:start}.toc td{font-size:12.8pt;line-height:1.28;padding:1.35mm 0;border-bottom:1px solid var(--line)}.toc td+td{text-align:right;font-weight:700}.toc .s td{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-color:var(--ink);padding-top:4mm}
 .acts p{font-size:13.8pt}
 `;
