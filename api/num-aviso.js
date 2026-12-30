@@ -2,8 +2,10 @@
 // e manda para a planilha (Apps Script em NUM_SCRIPT_URL), que grava a venda e envia o PDF ao cliente por e-mail.
 // A planilha responde se a venda é nova, para não enviar duas vezes.
 const { montarHTML, gerarPDF } = require('./_num/mapa');
-const { planilha } = require('./_num/comum');
+const { planilha, cors } = require('./_num/comum');
 module.exports = async (req, res) => {
+  cors(req, res);
+  if (req.method === 'OPTIONS') return res.status(204).end();
   const q = req.query || {};
   let b = req.body || {};
   if (typeof b === 'string') { try { b = JSON.parse(b); } catch (e) { b = {}; } }

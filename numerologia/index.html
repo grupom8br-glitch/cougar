@@ -264,7 +264,10 @@ $('buy').addEventListener('click',async()=>{
 const pg=new URLSearchParams(location.search).get('pagamento');
 if(pg){const b=document.createElement('div');b.className='aviso-pg';
   b.textContent=pg==='ok'?'Pagamento confirmado! O seu mapa chega no seu e-mail em até 24 horas (normalmente em poucos minutos). Confira também a caixa de spam e a aba Promoções.':pg==='pendente'?'Pagamento em análise. Assim que for aprovado, o seu mapa é enviado para o seu e-mail.':'O pagamento não foi concluído. Você pode tentar de novo quando quiser.';
-  document.body.prepend(b);}
+  document.body.prepend(b);
+  // reforço: além do aviso do Mercado Pago, a volta do cliente também dispara a entrega (o servidor confere o pagamento e não envia duas vezes)
+  const pid=(new URLSearchParams(location.search).get('payment_id')||'').replace(/\D/g,'');
+  if(pg==='ok'&&pid)fetch(API+'num-aviso?type=payment&data.id='+pid,{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});}
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

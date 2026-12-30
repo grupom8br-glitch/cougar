@@ -7,11 +7,6 @@
       "maxDuration": 60,
       "memory": 1769,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
-    },
-    "api/num-diag.js": {
-      "maxDuration": 60,
-      "memory": 1769,
-      "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
   }
 }
