@@ -257,8 +257,9 @@ ${temUso ? `<div class="cs-line"><span>Hoje: ${esc(nomeUso)}</span>${G.usoNums}<
 }
 
 async function gerarPDF(html) {
-  const cm = require('@sparticuz/chromium'); const chromium = cm.default || cm;
-  const puppeteer = require('puppeteer-core');
+  // import(): os dois pacotes são ES Modules e o require() falha na Vercel
+  const cm = await import('@sparticuz/chromium'); const chromium = cm.default || cm;
+  const pm = await import('puppeteer-core'); const puppeteer = pm.default || pm;
   const browser = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: true });
   try {
     const pg = await browser.newPage();
