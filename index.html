@@ -974,6 +974,7 @@ var DEPO=[
     <li><b>Pagamento:</b> enviamos um link do Mercado Pago com o valor total. PIX ou cartão.</li>
   </ol>
   <button class="wpp" id="payNow" type="button" hidden style="width:100%;border:0;background:#16130f;color:#fff;margin-bottom:10px">Pagar agora</button>
+  <p id="payBy" hidden style="margin:0 0 12px;font-size:14px;line-height:1.4;text-align:center">Pagamento processado pelo Grupo M8, no Mercado Pago.</p>
   <a class="wpp" id="waCheckout" href="https://wa.me/5548992166905" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
   <button class="wpp alt" id="copyOrder">Copiar pedido</button>
   <p class="mnote">Vai abrir o WhatsApp com seu pedido já escrito — é só tocar em enviar. 💬</p>
@@ -1406,7 +1407,7 @@ $('#copyOrder').addEventListener('click', function(){ var t=orderText(); if(!t){
 $('#waCheckout').addEventListener('click', function(e){ e.preventDefault(); if(!freteAtual){ toast('Digite seu CEP para calcular o frete'); document.getElementById('cepIn').focus(); return; } if(!checkShip()) return; var t=orderText(); if(!t){ toast('Sua sacola está vazia'); return; } window.open('https://wa.me/5548992166905?text='+encodeURIComponent(t), '_blank'); });
 /* ===== Pagar agora (Mercado Pago). Vazio = botão escondido. Preencher com o endereço da Vercel, ex.: https://xxxx.vercel.app/api/pagar ===== */
 var PAGAR_URL='https://cougar-five.vercel.app/api/pagar';
-function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && (/Motoboy/.test(freteAtual.txt)||freteAtual.serv||freteAtual.ret) && count()); if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
+function payNowUI(){ var b=document.getElementById('payNow'); if(!b) return; b.hidden=!(PAGAR_URL && freteAtual && (/Motoboy/.test(freteAtual.txt)||freteAtual.serv||freteAtual.ret) && count()); var pb=document.getElementById('payBy'); if(pb) pb.hidden=b.hidden; if(!b.hidden && !b.disabled) b.textContent='Pagar agora '+BRL(payTotal()+freteAtual.v)+(payMode()==='pix'?' no PIX':' no cartão'); }
 if(PAGAR_URL){ setInterval(payNowUI,400);
   $('#payNow').addEventListener('click',function(){ var b=this; if(!checkShip()) return; var v=shipVals(), txt=orderText(); b.disabled=true; b.textContent='Abrindo o pagamento...';
     fetch(PAGAR_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({itens:cart,modo:payMode(),retirada:!!freteAtual.ret,cep:freteAtual.cep,frete:{id:freteAtual.serv||''},entrega:freteAtual.ret?{nome:v.nome}:{nome:v.nome,rua:v.rua,num:v.num,comp:v.comp,bairro:v.bairro,cid:v.cid,cpf:v.cpf,email:v.email}})})
