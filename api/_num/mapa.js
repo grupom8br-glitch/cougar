@@ -211,6 +211,20 @@ function montarHTML(dados) {
 <h3>${esc(rt)}</h3><div class="body"><p>${sub(rx)}</p>
 <p><b>${esc(pn)}</b> (Destino ${a1}) ${sub(T.COMO_AMA[a1])}</p><p><b>${esc(pp)}</b> (Destino ${a2}) ${sub(T.COMO_AMA[a2])}</p></div>
 <div class="note">Calculado pela mesma escola, com o nome de registro e a data informados: ${esc(nomeP)}, ${fmtData(q)}. Afinidade numerológica é tema de conversa, não veredito sobre a relação.</div>`, '', false, 'Vocês dois');
+    // nomes que cada um usa hoje (só entra se pelo menos um for diferente do registro)
+    const usoP = nomeBonito(dados.pnuso || '');
+    const temP = usoP && /[A-Za-zÀ-ÿ]/.test(usoP) && usoP.toLowerCase() !== nomeP.toLowerCase();
+    if (temUso || temP) {
+      const h1 = temUso ? { n: nomeUso, c: calcular(nomeUso, dados.nasc) } : { n: nomeReg, c };
+      const h2 = temP ? { n: usoP, c: calcular(usoP, dados.pnasc) } : { n: nomeP, c: q };
+      const e1 = raiz(h1.c.exp.reduzido), e2 = raiz(h2.c.exp.reduzido);
+      const lin = (t, k) => `<tr><td><b>${t}</b></td><td>${h1.c[k].reduzido}</td><td>${h2.c[k].reduzido}</td></tr>`;
+      const ler = [['Por dentro', 'mot', T.MOTIVACAO], ['Por fora', 'imp', T.IMPRESSAO], ['Na ação', 'exp', T.EXPRESSAO]].map(([t, k, X]) => { const v = h2.c[k].reduzido; return `<div class="mrow"><div class="mn">${v}</div><div><h4>${t}</h4><p><b>Realça:</b> ${sub(X[v].forca)}</p><p><b>Atenção:</b> ${sub(X[v].atencao)}</p></div></div>`; }).join('');
+      gp('Os nomes que vocês usam hoje', `<div class="divider-tag">Mapa do Casal</div><h2>Os nomes que vocês usam hoje</h2><p>O nome de registro é a base. O nome usado para assinar e se apresentar mostra o tom do dia a dia.</p>
+<table class="tb"><tr><th></th><th>${esc(h1.n)}${temUso ? '' : ' (registro)'}</th><th>${esc(h2.n)}${temP ? '' : ' (registro)'}</th></tr>${lin('Motivação', 'mot')}${lin('Impressão', 'imp')}${lin('Expressão', 'exp')}</table>
+<h3>${temP ? `O que o nome ${esc(usoP)} mostra` : `O que o nome de ${esc(pp)} mostra`}</h3>${ler}
+<div class="box push"><p><b>Os dois nomes juntos:</b> ${e1 === e2 ? `as Expressões têm a mesma raiz (${e1}). No dia a dia, vocês tendem a agir de um jeito parecido. Combinem quem cuida do quê.` : familia(e1) === familia(e2) ? `as Expressões ${h1.c.exp.reduzido} e ${h2.c.exp.reduzido} são da mesma família harmônica. No dia a dia, o jeito de agir tende a conversar bem.` : `as Expressões ${h1.c.exp.reduzido} e ${h2.c.exp.reduzido} são de famílias diferentes. No dia a dia, cada um resolve do seu jeito, e um completa o outro quando há conversa.`}</p></div>`);
+    }
     page(`<div class="divider-tag">Mapa do Casal</div><div class="nhead"><div class="bign">${anoCasal}</div><div><h2>O ${c.ano} de vocês dois</h2><div class="conta">ano de ${esc(pn)} (${c.ap}) + ano de ${esc(pp)} (${q.ap}) › ${anoCasal}</div></div></div>
 <div class="body"><p>${sub(T.CASAL_ANO[anoCasal])}</p><p>Nesta tradição, somar os anos pessoais mostra o clima que a relação tende a viver no ano: o tema do casal é <b>${esc(T.TEMA_ANO[anoCasal])}</b>. Cada um continua vivendo o próprio ano, e vale conversar sobre o que cada um precisa: ${esc(pn)} vive um ano de ${esc(T.TEMA_ANO[c.ap].split(',')[0])}, ${esc(pp)} um ano de ${esc(T.TEMA_ANO[q.ap].split(',')[0])}.</p></div>
 <h3>Três combinados para o casal</h3><div class="acts">${T.DICA_CASAL.map((x, i) => `<div><span>${i + 1}</span><p>${sub(x)}</p></div>`).join('')}</div>`);

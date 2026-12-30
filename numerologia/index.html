@@ -118,7 +118,7 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 </ul>
 <div class="cta"><small style="margin:0 0 4px">Preço de lançamento</small><div class="price">R$ 49,85</div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em até 24 horas</small>
 <label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
-<div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"></div>
+<div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"><label for="pnuso">Nome que a outra pessoa usa hoje para assinar, se for diferente do registro (opcional)</label><input type="text" id="pnuso" placeholder="Ex.: Ana Souza"></div>
 <div style="text-align:left;margin-bottom:18px"><label for="nuso">Nome que você usa hoje, se for diferente do registro (opcional)</label><input type="text" id="nuso" placeholder="Ex.: Ana Souza"></div>
 <button class="btn" id="buy" type="button">Quero meu mapa completo</button>
 <div class="gar"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail, sem perguntas.</div>
@@ -253,7 +253,7 @@ $('buy').addEventListener('click',async()=>{
   if(casal&&($('pnome').value.trim().split(/\s+/).length<2||!$('pnasc').value)){nt.textContent='Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.';return;}
   bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
   try{
-    const r=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,casal,nuso:$('nuso').value.trim(),pnome:$('pnome').value.trim(),pnasc:$('pnasc').value})});
+    const r=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,casal,nuso:$('nuso').value.trim(),pnome:$('pnome').value.trim(),pnasc:$('pnasc').value,pnuso:$('pnuso').value.trim()})});
     const j=await r.json().catch(()=>({}));
     if(j.url){location.href=j.url;return;}
     nt.textContent=j.erro||'Não consegui abrir o pagamento. Tente de novo.';

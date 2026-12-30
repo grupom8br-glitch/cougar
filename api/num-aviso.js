@@ -22,11 +22,11 @@ module.exports = async (req, res) => {
       acao: 'venda', ref: p.external_reference, pagamento_id: id, valor: p.transaction_amount,
       modo: p.payment_type_id === 'bank_transfer' ? 'PIX' : 'Cartão ' + (p.installments || 1) + 'x', aprovado_em: p.date_approved,
       nome: md.nome || '', nasc: md.nasc || '', email: md.email || (p.payer && p.payer.email) || '', zap: md.zap || '',
-      casal: md.casal === 'sim', pnome: md.pnome || '', pnasc: md.pnasc || '', nuso: md.nuso || ''
+      casal: md.casal === 'sim', pnome: md.pnome || '', pnasc: md.pnasc || '', nuso: md.nuso || '', pnuso: md.pnuso || ''
     };
     const ja = await planilha({ acao: 'existe', ref: venda.ref });
     if (ja.existe) return res.status(200).json({ ok: true, ja: true });
-    const r = montarHTML({ nome: venda.nome, nasc: venda.nasc, casal: venda.casal, pnome: venda.pnome, pnasc: venda.pnasc, nuso: venda.nuso });
+    const r = montarHTML({ nome: venda.nome, nasc: venda.nasc, casal: venda.casal, pnome: venda.pnome, pnasc: venda.pnasc, nuso: venda.nuso, pnuso: venda.pnuso });
     venda.destino = r.calc.des.reduzido; venda.ano = r.calc.ap; venda.paginas = r.paginas;
     venda.pdf = (await gerarPDF(r.html)).toString('base64');
     venda.arquivo = 'Mapa M8 Numerologia Fortuna - ' + venda.nome.replace(/[^\wÀ-ÿ ]/g, '').trim() + '.pdf';

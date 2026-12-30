@@ -38,6 +38,6 @@ h1{font-size:30pt}h2{font-size:24pt;line-height:1.15;margin:3mm 0 6mm}h3{font-si
 .ap{width:100%;border-collapse:collapse;table-layout:fixed}.ap td,.ap th{border:1px solid var(--line);text-align:center;padding:1.3mm 0;font-size:12.2pt;line-height:1.2}.ap th{color:var(--gold);font-weight:700}.ap small{font-size:10pt}.ap .g{display:table-cell;font-size:18pt;padding:1.3mm 0}.ap .cr{background:var(--cream);font-weight:700;line-height:1.35}
 .qa{border-top:1px solid var(--line);padding:3.2mm 0;font-size:13.8pt}
 .ws{width:100%;border-collapse:collapse}.ws th{text-align:left;color:var(--gold);padding:2mm}.ws td{height:13mm;border:1px solid var(--line);background:#fff;padding:1mm 3mm;font-size:12.8pt;line-height:1.25}.ws td:first-child{background:var(--cream);width:38%}.ws td:last-child{width:26mm}
-.toc table{width:100%;border-collapse:collapse;align-self:start}.toc td{font-size:12.8pt;line-height:1.28;padding:1.75mm 0;border-bottom:1px solid var(--line)}.toc td+td{text-align:right;font-weight:700}.toc .s td{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-color:var(--ink);padding-top:4mm}
+.toc table{width:100%;border-collapse:collapse;align-self:start}.toc td{font-size:12.8pt;line-height:1.28;padding:1.6mm 0;border-bottom:1px solid var(--line)}.toc td+td{text-align:right;font-weight:700}.toc .s td{color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-color:var(--ink);padding-top:4mm}
 .acts p{font-size:13.8pt}
 `;

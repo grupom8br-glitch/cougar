@@ -17,7 +17,7 @@ module.exports = async (req, res) => {
     if (!/^\S+@\S+\.\S+$/.test(email)) throw erro('Digite um e-mail válido: é nele que o mapa chega.');
     const nuso = txt(b.nuso, 80);
     const casal = b.casal === true;
-    const pnome = casal ? txt(b.pnome, 100) : '', pnasc = casal ? data(b.pnasc) : '';
+    const pnome = casal ? txt(b.pnome, 100) : '', pnasc = casal ? data(b.pnasc) : '', pnuso = casal ? txt(b.pnuso, 80) : '';
     if (casal && (!nomeOk(pnome) || !pnasc)) throw erro('Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.');
     // só cobra se a entrega estiver funcionando: a planilha (que envia o PDF) precisa responder
     try { await planilha({ acao: 'existe', ref: 'teste-entrega' }); }
@@ -31,7 +31,7 @@ module.exports = async (req, res) => {
       payment_methods: { excluded_payment_types: [{ id: 'ticket' }, { id: 'atm' }], installments: 3 },
       back_urls: { success: PAGINA + '?pagamento=ok', pending: PAGINA + '?pagamento=pendente', failure: PAGINA + '?pagamento=falhou' },
       auto_return: 'approved',
-      metadata: { produto: 'numerologia', nome, nasc, email, zap, casal: casal ? 'sim' : 'nao', pnome, pnasc, nuso }
+      metadata: { produto: 'numerologia', nome, nasc, email, zap, casal: casal ? 'sim' : 'nao', pnome, pnasc, nuso, pnuso }
     };
     const r = await fetch('https://api.mercadopago.com/checkout/preferences', {
       method: 'POST', headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json', 'X-Idempotency-Key': ref }, body: JSON.stringify(pref)
