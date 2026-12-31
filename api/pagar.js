@@ -6,7 +6,7 @@ const path = require('path');
 const { cotar } = require('./_melhorenvio');
 
 const SITE = 'https://cougarparfum.grupom8br.com.br';
-const CARD = { designer: 118, nicho: 165 };
+const CARD = { designer: 118.7, nicho: 165.5 };
 const KITS = [{ n: 5, pix: 699, label: 'Kit 5 Nicho + 1 Designer' }, { n: 3, pix: 429, label: 'Kit 3 Nicho + 1 Designer' }];
 const MIX = { n: 5, mix: 1, label: 'Kit Misto: 5 perfumes + 1 Designer de brinde' };
 const FRETE = 20, FRETE_GRATIS_QTD = 3;
@@ -14,7 +14,7 @@ const AVISO_URL = 'https://cougar-five.vercel.app/api/aviso';
 
 const r2 = v => Math.round(v * 100) / 100;
 const pad = n => String(n).padStart(2, '0');
-const isPremium = p => p.price > 110;            // nicho ou Designer Premium (preço)
+const isPremium = p => p.price > 120;            // nicho ou Designer Premium (preço)
 const isNicho = p => isPremium(p) && !p.prem;    // só nicho conta nos kits Nicho
 const cardPrice = p => (isPremium(p) ? CARD.nicho : CARD.designer);
 
