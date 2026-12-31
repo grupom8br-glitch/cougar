@@ -99,6 +99,18 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 .bump input{width:22px;height:22px;flex:none;margin-top:3px}
 #par{text-align:left;margin-bottom:16px}
 .gar{margin-top:16px;font-size:15px;color:var(--soft)}
+
+.pricebox{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:6px}
+.pricebox .ancora{color:var(--soft)}.pricebox .ancora s{color:var(--soft)}
+.pricebox .lanc{color:var(--gold);font-weight:500;margin:2px 0 0}
+.selo{width:86px;height:86px;border-radius:50%;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;line-height:1.15;text-align:center;color:var(--ink);flex:none}
+.selo b{font-family:var(--serif);font-size:34px;line-height:1;color:var(--gold);font-weight:500}
+.garbox{border:1px solid var(--gold);padding:10px 12px;color:var(--ink)}
+.gap{max-width:640px;margin:30px auto 0;font-family:var(--serif);font-size:26px;line-height:1.3;text-align:center;font-style:italic}
+.ctarep{text-align:center;margin:26px 0 6px}.ctarep small{display:block;color:var(--soft);margin-top:8px;font-size:14px}
+.fim{padding:56px 0;text-align:center;background:var(--alt)}.fim h2{font-size:clamp(28px,5vw,40px)}
+.barra{display:none}
+@media(max-width:760px){.barra.on{display:block;position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 18px rgba(0,0,0,.12);z-index:50}.barra .btn{width:100%;margin:0}body.combarra{padding-bottom:84px}}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:12px;min-height:20px}
 </style>
 <section class="res" id="res" aria-live="polite"><div class="w">
@@ -107,6 +119,7 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <div class="big" id="vn"></div>
 <div class="block"><h3 id="vt"></h3><p id="vd"></p><p><b>Seu ponto forte:</b> <span id="vf"></span></p><p><b>Seu ponto de atenção:</b> <span id="va"></span></p><p><b>Você e o dinheiro:</b> <span id="vm"></span></p></div>
 <div class="block"><h3 id="yt"></h3><p id="yd"></p></div>
+<div class="gap">Mas o que pode estar travando o seu dinheiro aparece em outro número do seu nome, que só o mapa completo revela.</div>
 <div class="lock"><h3>Seu nome ainda esconde 4 números</h3><p style="margin:0 0 10px;color:var(--soft)">O seu Destino é só a primeira camada. O mapa completo revela o resto:</p><ul>
 <li><span>As suas datas para assinar, mudar e viajar</span><span class="blur">12 · 20 · 26</span></li>
 <li><span>Seus dias de poder para negociar e decidir</span><span class="blur">12 · 21 · 30</span></li>
@@ -116,17 +129,38 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <li><span>Seus números a favor e a evitar: casa, placa e telefone</span><span class="blur">2 · 6 · 8</span></li>
 <li><span>Três ações práticas para começar o ano</span><span class="blur">janeiro</span></li>
 </ul>
-<div class="cta"><small style="margin:0 0 4px">Preço de lançamento</small><div class="price">R$ 49,85</div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em até 24 horas</small>
+<div class="cta" id="oferta"><div class="pricebox"><div><small style="margin:0 0 2px" class="ancora">De <s>R$ 97,00</s> por</small><div class="price">R$ 49,85</div><small class="lanc">Preço de lançamento até 10/01/2027</small></div><div class="selo"><b>7</b>dias de<br>garantia</div></div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em poucos minutos após o pagamento</small>
 <label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
 <div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"><label for="pnuso">Nome que a outra pessoa usa hoje para assinar, se for diferente do registro (opcional)</label><input type="text" id="pnuso" placeholder="Ex.: Ana Souza"></div>
 <div style="text-align:left;margin-bottom:18px"><label for="nuso">Nome que você usa hoje, se for diferente do registro (opcional)</label><input type="text" id="nuso" placeholder="Ex.: Ana Souza"></div>
 <button class="btn" id="buy" type="button">Quero meu mapa completo</button>
 <div class="gar">Pagamento processado pelo Grupo M8, no Mercado Pago.</div>
-<div class="gar"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail, sem perguntas.</div>
+<div class="gar garbox"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail, sem perguntas. O risco é todo nosso.</div>
 <p class="note" id="note"></p></div></div>
 </div></section>
 
 
+<style>
+.dentro{padding:56px 0;border-top:1px solid var(--line)}.dentro h2{font-size:clamp(30px,5vw,42px);text-align:center}
+.dentro .sub{text-align:center;color:var(--soft);max-width:640px;margin:8px auto 24px}
+.pags{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px}
+.pags figure{flex:0 0 min(62%,240px);margin:0;scroll-snap-align:start}.pags img{width:100%;height:auto;display:block;box-shadow:0 6px 22px rgba(0,0,0,.14)}
+.pags figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.confia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;max-width:900px;margin:26px auto 0}
+.confia div{border:1px solid var(--line);padding:16px;background:#fff}.confia b{display:block;font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:4px}.confia p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="dentro"><div class="w">
+<h2>Veja o mapa por dentro</h2>
+<p class="sub">Páginas reais de um mapa de exemplo, feito para uma cliente fictícia. O seu vem com os seus números, calculados pelo seu nome e pela sua data. São cerca de 40 páginas em letra grande.</p>
+<div class="pags"><figure><img src="img/ex1.jpg" alt="Página de exemplo: A capa, com o seu nome" loading="lazy" width="579" height="819"><figcaption>A capa, com o seu nome</figcaption></figure><figure><img src="img/ex5.jpg" alt="Página de exemplo: Seus 5 números principais" loading="lazy" width="579" height="819"><figcaption>Seus 5 números principais</figcaption></figure><figure><img src="img/ex14.jpg" alt="Página de exemplo: Você e o dinheiro" loading="lazy" width="579" height="819"><figcaption>Você e o dinheiro</figcaption></figure><figure><img src="img/ex25.jpg" alt="Página de exemplo: Seus dias de poder em 2027" loading="lazy" width="579" height="819"><figcaption>Seus dias de poder em 2027</figcaption></figure><figure><img src="img/ex31.jpg" alt="Página de exemplo: Número da casa, com o ajuste por letra" loading="lazy" width="579" height="819"><figcaption>Número da casa, com o ajuste por letra</figcaption></figure><figure><img src="img/ex39.jpg" alt="Página de exemplo: Cartão-resumo para guardar no celular" loading="lazy" width="579" height="819"><figcaption>Cartão-resumo para guardar no celular</figcaption></figure></div>
+<p class="sub" style="margin:4px auto 0;font-size:14px">Arraste para o lado para ver mais páginas.</p>
+<div class="confia">
+<div><b>Conta à mostra</b><p>Cada número vem com a soma, letra por letra. Você confere tudo.</p></div>
+<div><b>Garantia de 7 dias</b><p>Não gostou? Pede o dinheiro de volta pelo e-mail, sem perguntas.</p></div>
+<div><b>Pagamento seguro</b><p>PIX ou cartão pelo Mercado Pago. Não vemos os dados do seu cartão.</p></div>
+<div><b>Entrega automática</b><p>O PDF chega no seu e-mail poucos minutos depois do pagamento.</p></div>
+</div>
+</div></section>
 <style>
 .story{padding:56px 0;border-top:1px solid var(--line)}
 .story .in{max-width:680px;margin:0 auto}
@@ -152,13 +186,14 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <p>Ninguém pode afirmar que foi a letra nova que trouxe o sucesso: talento e trabalho vêm antes. Mas o fato mostra uma coisa: gente que vive de imagem, contratos e exposição leva os próprios números em conta na hora de decidir.</p>
 <p>A M8 Numerologia Fortuna existe para você fazer o mesmo, sem complicação: um mapa com a conta à mostra, em linguagem simples, mostrando os seus números e onde usá-los no dia a dia. No nome que você assina, no número da casa, na placa do carro e no dia de fechar um contrato.</p>
 <p class="sig">Equipe M8 Numerologia Fortuna</p>
+<div class="ctarep"><button class="btn irmapa" type="button">Quero meu mapa completo · R$ 49,85</button><small>Garantia de 7 dias · entrega em poucos minutos</small></div>
 </div></div></section>
 <section class="how"><div class="w">
 <h2>Como funciona</h2>
 <div class="steps">
 <div><b>1</b><p>Você calcula o seu Número de Destino grátis, aqui na página.</p></div>
 <div><b>2</b><p>Se quiser ir fundo, pede o mapa completo por R$ 49,85, no PIX ou cartão.</p></div>
-<div><b>3</b><p>Em até 24 horas, o seu mapa com cerca de 40 páginas chega no seu e-mail, em letra grande e fácil de ler.</p></div>
+<div><b>3</b><p>Em poucos minutos após o pagamento, o seu mapa com cerca de 40 páginas chega no seu e-mail, em letra grande e fácil de ler.</p></div>
 </div></div></section>
 <style>
 .inc{padding:56px 0;border-top:1px solid var(--line)}
@@ -199,6 +234,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-si
 <h2>Perguntas frequentes</h2>
 <div id="faq"></div>
 </div></section>
+<section class="fim"><div class="w"><h2>Comece 2027 com o seu mapa na mão</h2><div class="ctarep"><button class="btn irmapa" type="button">Quero meu mapa completo · R$ 49,85</button><small>Garantia de 7 dias · entrega em poucos minutos</small></div></div></section>
 <footer><div class="w">M8 Numerologia Fortuna · Academia Grupo M8<br><a href="privacidade.html" style="color:inherit">Privacidade, termos e reembolso</a><br>Numerologia é uma ferramenta de autoconhecimento e não substitui orientação médica, psicológica ou financeira.</div></footer>
 
 <script>
@@ -250,10 +286,15 @@ $('f').addEventListener('submit',e=>{
   $('vn').textContent=vida;$('vt').textContent=v[0];$('vd').textContent=v[1];$('vf').textContent=v[2];$('va').textContent=v[3];$('vm').textContent=v[4];
   $('yt').textContent=y[0];$('yd').textContent=y[1];
   $('res').classList.add('on');$('res').scrollIntoView({behavior:'smooth'});
+  ev('Lead');$('barra').classList.add('on');document.body.classList.add('combarra');
   try{fetch(API+'num-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,origem:new URLSearchParams(location.search).get('utm_source')||''})}).catch(()=>{});}catch(_){}
 });
 $('bump').addEventListener('change',e=>{$('par').hidden=!e.target.checked;});
+
+function ev(n,d){try{if(window.fbq)fbq('track',n,d||{});(window.dataLayer=window.dataLayer||[]).push({event:n});}catch(_){}}
+document.querySelectorAll('.irmapa').forEach(b=>b.addEventListener('click',()=>{const r=$('res').classList.contains('on');(r?$('oferta'):$('calc')).scrollIntoView({behavior:'smooth',block:'center'});}));
 $('buy').addEventListener('click',async()=>{
+  ev('InitiateCheckout',{value:$('bump').checked?76.85:49.85,currency:'BRL'});
   const nt=$('note'),bt=$('buy');
   const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
   if(nome.split(/\s+/).length<2||!d||!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Preencha o formulário lá em cima (nome completo, data e e-mail) antes de finalizar.';$('f').scrollIntoView({behavior:'smooth'});return;}
@@ -269,8 +310,9 @@ $('buy').addEventListener('click',async()=>{
   bt.disabled=false;
 });
 const pg=new URLSearchParams(location.search).get('pagamento');
+if(pg==='ok')ev('Purchase',{currency:'BRL',value:49.85});
 if(pg){const b=document.createElement('div');b.className='aviso-pg';
-  b.textContent=pg==='ok'?'Pagamento confirmado! O seu mapa chega no seu e-mail em até 24 horas (normalmente em poucos minutos). Confira também a caixa de spam e a aba Promoções.':pg==='pendente'?'Pagamento em análise. Assim que for aprovado, o seu mapa é enviado para o seu e-mail.':'O pagamento não foi concluído. Você pode tentar de novo quando quiser.';
+  b.textContent=pg==='ok'?'Pagamento confirmado! O seu mapa chega no seu e-mail em poucos minutos. Confira também a caixa de spam e a aba Promoções.':pg==='pendente'?'Pagamento em análise. Assim que for aprovado, o seu mapa é enviado para o seu e-mail.':'O pagamento não foi concluído. Você pode tentar de novo quando quiser.';
   document.body.prepend(b);
   // reforço: além do aviso do Mercado Pago, a volta do cliente também dispara a entrega (o servidor confere o pagamento e não envia duas vezes)
   const pid=(new URLSearchParams(location.search).get('payment_id')||'').replace(/\D/g,'');
@@ -278,5 +320,6 @@ if(pg){const b=document.createElement('div');b.className='aviso-pg';
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<div class="barra" id="barra"><button class="btn irmapa" type="button">Quero meu mapa completo · R$ 49,85</button></div>
 </body>
 </html>
