@@ -8,5 +8,32 @@
       "memory": 1769,
       "includeFiles": "node_modules/@sparticuz/chromium/bin/**"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://cougarparfum.grupom8br.com.br/",
+      "permanent": false
+    },
+    {
+      "source": "/img/:path*",
+      "destination": "https://cougarparfum.grupom8br.com.br/img/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "https://cougarparfum.grupom8br.com.br/media/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/rastro/:path*",
+      "destination": "https://cougarparfum.grupom8br.com.br/rastro/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/catalogo-:nome.pdf",
+      "destination": "https://cougarparfum.grupom8br.com.br/catalogo-:nome.pdf",
+      "permanent": false
+    }
+  ]
 }
