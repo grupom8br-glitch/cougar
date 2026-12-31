@@ -57,23 +57,23 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 .card .btn{width:100%;margin-top:22px}
 .err{color:#b3261e;font-size:13px;min-height:18px;margin-top:10px;text-align:center}
 .priv{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
+.dt{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+.dt input{text-align:center}
+.cap{background:var(--alt);padding:24px 22px;border-top:0}
+.cap .ok{color:#2e7d32;text-align:center;margin-top:10px;min-height:18px}
 </style>
 <section class="calc" id="calc"><div class="w">
 <form class="card" id="f" novalidate>
 <h2>Seu mapa gratuito</h2>
-<p class="sub">Resultado na hora, nesta mesma tela.</p>
+<p class="sub">Só o seu nome e a data de nascimento. O resultado aparece na hora, nesta mesma tela.</p>
 <label for="nome">Nome completo, igual ao da certidão de nascimento</label>
 <input type="text" id="nome" autocomplete="name" required>
-<label for="nasc">Data de nascimento</label>
-<input type="date" id="nasc" required>
-<label for="email">E-mail</label>
-<input type="email" id="email" autocomplete="email" required>
-<label for="zap">WhatsApp</label>
-<input type="tel" id="zap" autocomplete="tel" placeholder="(48) 99999-9999" required>
-<div class="chk"><input type="checkbox" id="lgpd"><label for="lgpd" style="margin:0">Autorizo o uso dos meus dados para receber meu resultado e conteúdos da M8 Numerologia Fortuna, conforme a LGPD. Posso cancelar quando quiser.</label></div>
-<button class="btn" type="submit">Ver meu resultado</button>
+<label for="dia">Data de nascimento</label>
+<div class="dt"><input type="text" id="dia" inputmode="numeric" maxlength="2" placeholder="Dia" autocomplete="bday-day"><input type="text" id="mes" inputmode="numeric" maxlength="2" placeholder="Mês" autocomplete="bday-month"><input type="text" id="ano" inputmode="numeric" maxlength="4" placeholder="Ano" autocomplete="bday-year"></div>
+<input type="hidden" id="nasc">
+<button class="btn" type="submit">Ver meu número agora</button>
 <div class="err" id="err" role="alert"></div>
-<p class="priv">Seus dados não são vendidos nem compartilhados.</p>
+<p class="priv">Grátis. Sem cadastro. Seus dados não são vendidos nem compartilhados.</p>
 </form>
 </div></section>
 
@@ -119,6 +119,11 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <div class="big" id="vn"></div>
 <div class="block"><h3 id="vt"></h3><p id="vd"></p><p><b>Seu ponto forte:</b> <span id="vf"></span></p><p><b>Seu ponto de atenção:</b> <span id="va"></span></p><p><b>Você e o dinheiro:</b> <span id="vm"></span></p></div>
 <div class="block"><h3 id="yt"></h3><p id="yd"></p></div>
+<div class="block cap" id="cap"><h3>Quer acompanhar o seu número em 2027?</h3><p>Deixe seu WhatsApp e e-mail e receba da M8 as dicas do seu número e os avisos das datas fortes do ano.</p>
+<label for="zap">WhatsApp</label><input type="tel" id="zap" autocomplete="tel" placeholder="(48) 99999-9999">
+<label for="email">E-mail</label><input type="email" id="email" autocomplete="email">
+<div class="chk"><input type="checkbox" id="lgpd"><label for="lgpd" style="margin:0">Autorizo a M8 Numerologia Fortuna a usar meus dados para me enviar conteúdos, conforme a LGPD. Posso cancelar quando quiser.</label></div>
+<button class="btn" type="button" id="capbtn">Quero receber</button><div class="err" id="caperr"></div><div class="ok" id="capok"></div></div>
 <div class="gap">Mas o que pode estar travando o seu dinheiro aparece em outro número do seu nome, que só o mapa completo revela.</div>
 <div class="lock"><h3>Seu nome ainda esconde 4 números</h3><p style="margin:0 0 10px;color:var(--soft)">O seu Destino é só a primeira camada. O mapa completo revela o resto:</p><ul>
 <li><span>As suas datas para assinar, mudar e viajar</span><span class="blur">12 · 20 · 26</span></li>
@@ -269,15 +274,15 @@ $('inc').innerHTML=INC.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join(
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const red=(n,m)=>{while(n>9&&!(m&&(n===11||n===22)))n=String(n).split('').reduce((a,b)=>a+ +b,0);return n};
 const dig=s=>s.replace(/\D/g,'').split('').reduce((a,b)=>a+ +b,0);
+['dia','mes'].forEach((id,i)=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length===2)$(['mes','ano'][i]).focus();}));
+$('ano').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');});
+const dataISO=()=>{const dd=+$('dia').value,mm=+$('mes').value,aa=+$('ano').value;if(!dd||!mm||aa<1900||aa>2026||mm>12)return '';const t=new Date(aa,mm-1,dd);if(t.getMonth()!==mm-1||t.getDate()!==dd)return '';return aa+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');};
 $('f').addEventListener('submit',e=>{
   e.preventDefault();
-  const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
+  const nome=$('nome').value.trim(),d=dataISO();$('nasc').value=d;
   let msg='';
   if(nome.split(/\s+/).length<2)msg='Digite seu nome completo.';
-  else if(!/^\d{4}-\d{2}-\d{2}$/.test(d))msg='Digite sua data de nascimento.';
-  else if(!/^\S+@\S+\.\S+$/.test(em))msg='Digite um e-mail válido.';
-  else if(z.length<10)msg='Digite seu WhatsApp com DDD.';
-  else if(!$('lgpd').checked)msg='Marque a autorização para ver o resultado.';
+  else if(!d)msg='Confira a data: dia, mês e ano (ex.: 21 10 1987).';
   $('err').textContent=msg;if(msg)return;
   const [a,m,dd]=d.split('-');
   const vida=red(dig(d),true),ano=red(dig(dd+m+'2027'),false);
@@ -286,9 +291,15 @@ $('f').addEventListener('submit',e=>{
   $('vn').textContent=vida;$('vt').textContent=v[0];$('vd').textContent=v[1];$('vf').textContent=v[2];$('va').textContent=v[3];$('vm').textContent=v[4];
   $('yt').textContent=y[0];$('yd').textContent=y[1];
   $('res').classList.add('on');$('res').scrollIntoView({behavior:'smooth'});
-  ev('Lead');$('barra').classList.add('on');document.body.classList.add('combarra');
-  try{fetch(API+'num-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,origem:new URLSearchParams(location.search).get('utm_source')||''})}).catch(()=>{});}catch(_){}
+  ev('ViewContent');$('barra').classList.add('on');document.body.classList.add('combarra');
 });
+let capEnviado=false;
+const enviaLead=()=>{const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
+  if(capEnviado||!d||!/^\S+@\S+\.\S+$/.test(em))return;capEnviado=true;ev('Lead');
+  try{fetch(API+'num-lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,origem:new URLSearchParams(location.search).get('utm_source')||''})}).catch(()=>{});}catch(_){}};
+$('capbtn').addEventListener('click',()=>{const em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');let msg='';
+  if(z.length<10)msg='Digite seu WhatsApp com DDD.';else if(!/^\S+@\S+\.\S+$/.test(em))msg='Digite um e-mail válido.';else if(!$('lgpd').checked)msg='Marque a autorização para receber.';
+  $('caperr').textContent=msg;if(msg)return;enviaLead();$('capok').textContent='Pronto! Você vai receber as dicas do seu número.';$('capbtn').disabled=true;});
 $('bump').addEventListener('change',e=>{$('par').hidden=!e.target.checked;});
 
 function ev(n,d){try{if(window.fbq)fbq('track',n,d||{});(window.dataLayer=window.dataLayer||[]).push({event:n});}catch(_){}}
@@ -297,7 +308,9 @@ $('buy').addEventListener('click',async()=>{
   ev('InitiateCheckout',{value:$('bump').checked?76.85:49.85,currency:'BRL'});
   const nt=$('note'),bt=$('buy');
   const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
-  if(nome.split(/\s+/).length<2||!d||!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Preencha o formulário lá em cima (nome completo, data e e-mail) antes de finalizar.';$('f').scrollIntoView({behavior:'smooth'});return;}
+  if(nome.split(/\s+/).length<2||!d){nt.textContent='Calcule o seu número lá em cima (nome completo e data) antes de finalizar.';$('f').scrollIntoView({behavior:'smooth'});return;}
+  if(!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Digite o seu e-mail no campo acima: é nele que o mapa chega.';$('email').focus();return;}
+  enviaLead();
   const casal=$('bump').checked;
   if(casal&&($('pnome').value.trim().split(/\s+/).length<2||!$('pnasc').value)){nt.textContent='Para o Mapa do Casal, preencha o nome completo e a data de nascimento da outra pessoa.';return;}
   bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
