@@ -117,7 +117,7 @@ function montarHTML(dados) {
 <p>A numerologia não diz o que vai acontecer. Ela funciona como um espelho: mostra tendências, talentos e pontos de atenção, para que você decida com mais consciência. Use este mapa assim, como uma conversa franca sobre quem você é e sobre o ano que começa.</p>
 <p>Antes de chegar ao seu ${c.ano}, vale entender a base: o seu número de Destino ${c.des.reduzido}, que já apareceu no seu resultado gratuito, e os outros quatro números que completam o seu retrato.</p>
 <p>Leia com calma. Volte a ele no começo de cada mês.</p></div>
-<div class="sign">Marcelo F Barbosa<small>M8 Numerologia Fortuna · Academia Grupo M8</small></div>`);
+<div class="sign">Equipe M8 Numerologia Fortuna<small>M8 Numerologia Fortuna · Academia Grupo M8</small></div>`);
   page('%%SUMARIO%%', 'g');
   // método
   page(`<div class="eyebrow">Como este mapa foi feito</div><h2>Método, regras e transparência</h2>
@@ -250,7 +250,7 @@ ${temUso ? `<div class="cs-line"><span>Hoje: ${esc(nomeUso)}</span>${G.usoNums}<
 <div><span>2</span><p><b>Marque os seus dias de poder na agenda.</b> ${lista(dias.slice(0, 3).map(d => d.split(' ')[0]))} abrem o ano. Reserve essas datas para as decisões e conversas mais importantes do trimestre.</p></div>
 <div><span>3</span><p><b>Dê o primeiro passo da primeira oportunidade.</b> ${sub(AN.oportunidades[0])}</p></div></div>
 <div class="invite"><h3>Seu mês, todo mês</h3><p>Este mapa mostra o seu ano. Se quiser acompanhar mês a mês, com a energia do mês e os seus dias de poder calculados para você, responda o e-mail que trouxe este mapa e entre na lista do <b>Mês Pessoal</b>.</p></div>
-<div class="sign small2">Com carinho,<br>Marcelo F Barbosa</div>`, '', false, 'Três ações para janeiro');
+<div class="sign small2">Com carinho,<br>Equipe M8 Numerologia Fortuna</div>`, '', false, 'Três ações para janeiro');
   const linhas = sum.filter(x => x[0]).map(x => x[1] ? `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>` : `<tr class="s"><td colspan="2">${x[0]}</td></tr>`);
   const corte = linhas.findIndex(x => x.includes(`O seu ${c.ano}`));
   const sumario = `<div class="eyebrow">Sumário</div><h2>O que você vai encontrar</h2><div class="cols2 toc"><table>${linhas.slice(0, corte).join('')}</table><table>${linhas.slice(corte).join('')}</table></div>`;
