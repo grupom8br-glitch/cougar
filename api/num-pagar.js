@@ -1,7 +1,9 @@
 // M8 Numerologia Fortuna: cria o pagamento no Mercado Pago (Checkout Pro). Preço definido aqui, nunca no navegador.
 // Chave: NUM_MP_TOKEN (se existir) ou MP_ACCESS_TOKEN, nas variáveis da Vercel. Nunca neste arquivo.
 const { PAGINA, txt, erro, cors, corpo, data, nomeOk, planilha } = require('./_num/comum');
-const PRECO = 49.85, BUMP = 27;
+const BUMP = 27;
+// preço da virada até 04/01/2027 23h59 de Brasília; depois R$ 150 (a página mostra pela mesma regra)
+const precoAgora = () => Date.now() < Date.parse('2027-01-05T00:00:00-03:00') ? 49.85 : 150;
 const AVISO = 'https://cougar-five.vercel.app/api/num-aviso';
 module.exports = async (req, res) => {
   cors(req, res);
@@ -10,6 +12,7 @@ module.exports = async (req, res) => {
   const token = process.env.NUM_MP_TOKEN || process.env.MP_ACCESS_TOKEN;
   if (!token) return res.status(503).json({ erro: 'Pagamento indisponível agora. Tente de novo em alguns minutos.' });
   try {
+    const PRECO = precoAgora();
     const b = corpo(req);
     const nome = txt(b.nome, 100), nasc = data(b.nasc), email = txt(b.email, 120).toLowerCase(), zap = txt(b.zap, 20).replace(/\D/g, '');
     if (!nomeOk(nome)) throw erro('Digite seu nome completo de registro.');
