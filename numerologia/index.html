@@ -86,8 +86,9 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 </ul>
 <div class="jp"><span class="preco">R$ 49,85</span></div>
 <p class="promo jl"><b>Preço da virada do ano, só até 04/01.</b><br>Dia 05/01 sobe para R$ 150,00. Hoje você paga R$ 100,15 a menos.</p>
-<label for="jemail"><b>Para qual e-mail a gente manda o seu mapa?</b></label><input type="email" id="jemail" autocomplete="email" inputmode="email" placeholder="seu@email.com">
-<div class="err" id="jnote" role="alert"></div>
+<div class="ent" id="jent" hidden><label for="jemail"><b>Para qual e-mail a gente manda o seu mapa?</b></label><input type="email" id="jemail" autocomplete="email" inputmode="email" placeholder="seu@email.com">
+<label for="jzap">WhatsApp (opcional, para ajudar se o e-mail não chegar)</label><input type="tel" id="jzap" autocomplete="tel" placeholder="(48) 99999-9999">
+</div><div class="err" id="jnote" role="alert"></div>
 <button class="btn" id="jbuy" type="button">Quero meu mapa completo</button>
 <p class="priv">PIX ou cartão pelo Mercado Pago · cerca de 40 páginas no seu e-mail em poucos minutos · <b>7 dias de garantia</b></p>
 <p class="priv">Numerologia é autoconhecimento, não é garantia de ganho.</p>
@@ -160,18 +161,13 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
 <div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"><label for="pnuso">Nome que a outra pessoa usa hoje para assinar, se for diferente do registro (opcional)</label><input type="text" id="pnuso" placeholder="Ex.: Ana Souza"></div>
 <details class="opc"><summary>Assina com um nome diferente do registro? (opcional)</summary><label for="nuso">Nome que você usa hoje</label><input type="text" id="nuso" placeholder="Ex.: Ana Souza"></details>
-<div class="ent"><label for="email"><b>Para qual e-mail a gente manda o seu mapa?</b></label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="seu@email.com">
+<div class="ent" id="ent" hidden><label for="email"><b>Para qual e-mail a gente manda o seu mapa?</b></label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="seu@email.com">
 <label for="zap">WhatsApp (opcional, para ajudar se o e-mail não chegar)</label><input type="tel" id="zap" autocomplete="tel" placeholder="(48) 99999-9999">
-<div class="err" id="note" role="alert"></div></div>
+</div><div class="err" id="note" role="alert"></div>
 <button class="btn" id="buy" type="button">Quero meu mapa completo</button>
 <div class="gar">Pagamento processado pelo Grupo M8, no Mercado Pago.</div>
 <div class="gar garbox"><b>Garantia de 7 dias.</b> Se não gostar, você pede o dinheiro de volta pelo e-mail, sem perguntas. O risco é todo nosso.</div>
 <p class="gar">Numerologia é autoconhecimento: mostra padrões e datas. Não é garantia de ganho.</p></div></div>
-<div class="block cap" id="cap"><h3>Não quer o mapa agora?</h3><p>Deixe o seu contato e receba de graça as dicas do seu número e os avisos das datas fortes do ano.</p>
-<label for="capzap">WhatsApp</label><input type="tel" id="capzap" autocomplete="tel" placeholder="(48) 99999-9999">
-<label for="capemail">E-mail</label><input type="email" id="capemail" autocomplete="email">
-<div class="chk"><input type="checkbox" id="lgpd"><label for="lgpd" style="margin:0">Autorizo a M8 Numerologia Fortuna a usar meus dados para me enviar conteúdos, conforme a LGPD. Posso cancelar quando quiser.</label></div>
-<button class="btn" type="button" id="capbtn">Quero receber as dicas</button><div class="err" id="caperr"></div><div class="ok" id="capok"></div></div>
 </div></section>
 
 
@@ -344,24 +340,23 @@ $('f').addEventListener('submit',e=>{
 });
 const enviados={};
 const enviaLead=(em,z,tipo)=>{const nome=$('nome').value.trim(),d=$('nasc').value;
-  if(enviados[tipo+em]||!d||!/^\S+@\S+\.\S+$/.test(em))return;enviados[tipo+em]=true;if(tipo==='dicas')ev('Lead');
+  if(enviados[tipo+em]||!d||!/^\S+@\S+\.\S+$/.test(em))return;enviados[tipo+em]=true;
   const o=new URLSearchParams(location.search).get('utm_source')||'direto';
   try{fetch(API+'num-lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,nasc:d,email:em,zap:z,origem:tipo==='comprar'?o+' · tocou em comprar':o})}).catch(()=>{});}catch(_){}};
-$('capbtn').addEventListener('click',()=>{const em=$('capemail').value.trim(),z=$('capzap').value.replace(/\D/g,'');let msg='';
-  if(z.length<10)msg='Digite seu WhatsApp com DDD.';else if(!/^\S+@\S+\.\S+$/.test(em))msg='Digite um e-mail válido.';else if(!$('lgpd').checked)msg='Marque a autorização para receber.';
-  $('caperr').textContent=msg;if(msg)return;enviaLead(em,z,'dicas');$('capok').textContent='Pronto! Você vai receber as dicas do seu número.';$('capbtn').disabled=true;});
 if(window.IntersectionObserver)new IntersectionObserver(x=>{$('barra').style.visibility=x[0].isIntersecting?'hidden':'';}).observe($('oferta'));
 $('bump').addEventListener('change',e=>{$('par').hidden=!e.target.checked;});
 
 function ev(n,d){try{if(window.fbq)fbq('track',n,d||{});(window.dataLayer=window.dataLayer||[]).push({event:n});}catch(_){}}
+const abre=(caixa,campo,bt)=>{if(!$(caixa).hidden)return false;$(caixa).hidden=false;bt.textContent='Ir para o pagamento';$(campo).focus({preventScroll:true});$(caixa).scrollIntoView({behavior:'smooth',block:'center'});return true;};
 // compra direta, logo abaixo do cálculo: usa o nome e a data do formulário
 $('jbuy').addEventListener('click',async()=>{
-  const nt=$('jnote'),bt=$('jbuy'),em=$('jemail').value.trim();nt.textContent='';
+  const nt=$('jnote'),bt=$('jbuy'),em=$('jemail').value.trim(),jz=$('jzap').value.replace(/\D/g,'');nt.textContent='';
   if(!confere()){const semNome=$('nome').value.trim().split(/\s+/).length<2;$('err').textContent=semNome?'Falta o seu nome completo: é com ele que o mapa é feito.':'Falta a sua data de nascimento: dia, mês e ano.';$(semNome?'nome':'dia').focus({preventScroll:true});$('calc').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(abre('jent','jemail',bt))return;
   if(!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Digite um e-mail válido: é nele que o mapa chega.';$('jemail').focus();return;}
-  enviaLead(em,'','comprar');ev('InitiateCheckout',{value:PRECO,currency:'BRL'});
+  enviaLead(em,jz,'comprar');ev('InitiateCheckout',{value:PRECO,currency:'BRL'});
   bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
-  try{const q=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('nome').value.trim(),nasc:$('nasc').value,email:em,zap:'',casal:false})});
+  try{const q=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('nome').value.trim(),nasc:$('nasc').value,email:em,zap:jz,casal:false})});
     const j=await q.json().catch(()=>({}));if(j.url){location.href=j.url;return;}nt.textContent=j.erro||'Não consegui abrir o pagamento. Tente de novo.';
   }catch(_){nt.textContent='Sem conexão com o pagamento agora. Confira a internet e tente de novo.';}
   bt.disabled=false;});
@@ -371,6 +366,7 @@ $('buy').addEventListener('click',async()=>{
   const nt=$('note'),bt=$('buy');
   const nome=$('nome').value.trim(),d=$('nasc').value,em=$('email').value.trim(),z=$('zap').value.replace(/\D/g,'');
   if(nome.split(/\s+/).length<2||!d){nt.textContent='Calcule o seu número lá em cima (nome completo e data) antes de finalizar.';$('f').scrollIntoView({behavior:'smooth'});return;}
+  if(abre('ent','email',bt))return;
   if(!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Digite um e-mail válido: é nele que o mapa chega.';$('email').focus();return;}
   nt.textContent='';enviaLead(em,z,'comprar');
   const casal=$('bump').checked;
