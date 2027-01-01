@@ -56,6 +56,10 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 .priv{font-size:14px;color:var(--soft);text-align:center;margin-top:12px}
 .dt{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
 .dt input{text-align:center}
+.ja{margin-top:18px;border:2px solid var(--gold)}.ja h2{font-size:28px;line-height:1.12}
+.ja ul{padding:0;margin:18px 0 6px}.ja li{list-style:none;padding:11px 0;border-bottom:1px solid var(--line);font-size:17px;line-height:1.4}.ja b{font-weight:600}
+.jp{font-family:var(--serif);font-size:58px;line-height:1;text-align:center;margin-top:20px}.jl{text-align:center;color:var(--gold);margin:8px 0 18px;font-size:16px}
+.ja label b{color:var(--ink);font-size:17px}.ja .btn{margin-top:6px;font-size:17px;padding:18px 12px}
 .cap{background:var(--alt);padding:24px 22px;border-top:0}
 .cap .ok{color:#2e7d32;text-align:center;margin-top:10px;min-height:18px}
 </style>
@@ -72,6 +76,22 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <div class="err" id="err" role="alert"></div>
 <p class="priv">Grátis. Sem cadastro. Seus dados não são vendidos nem compartilhados.</p>
 </form>
+<div class="card ja" id="ja">
+<h2>O número grátis mostra o problema. O mapa completo mostra o que fazer.</h2>
+<ul>
+<li><b>Onde você ganha, onde você perde</b> e como mudar esse padrão</li>
+<li><b>Os dias certos de 2027</b> para negociar, cobrar e assinar</li>
+<li><b>Os números a evitar</b> na casa, na placa, no telefone e no preço</li>
+<li><b>Um conselho prático por mês</b>, o ano inteiro</li>
+</ul>
+<div class="jp"><span class="preco">R$ 49,85</span></div>
+<p class="promo jl"><b>Preço da virada do ano, só até 04/01.</b><br>Dia 05/01 sobe para R$ 150,00. Hoje você paga R$ 100,15 a menos.</p>
+<label for="jemail"><b>Para qual e-mail a gente manda o seu mapa?</b></label><input type="email" id="jemail" autocomplete="email" inputmode="email" placeholder="seu@email.com">
+<div class="err" id="jnote" role="alert"></div>
+<button class="btn" id="jbuy" type="button">Quero meu mapa completo</button>
+<p class="priv">PIX ou cartão pelo Mercado Pago · cerca de 40 páginas no seu e-mail em poucos minutos · <b>7 dias de garantia</b></p>
+<p class="priv">Numerologia é autoconhecimento, não é garantia de ganho.</p>
+</div>
 </div></section>
 
 <style>
@@ -135,8 +155,8 @@ input[type=text],input[type=email],input[type=tel],input[type=date]{width:100%;f
 <li><span><b>Os números a evitar</b> na casa, na placa, no telefone e no preço</span></li>
 <li><span><b>2027 mês a mês</b>, com um conselho prático em cada um</span></li>
 </ul>
-<div class="cta" id="oferta"><div class="pricebox"><div><div class="price"><span class="preco">R$ 49,85</span></div><small class="lanc" id="lanc">Preço da virada do ano, só até 04/01.<br>Dia 05/01 sobe para R$ 150,00.</small></div><div class="selo"><b>7</b>dias de<br>garantia</div></div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em poucos minutos após o pagamento</small>
-<p class="lanche">Você gasta isso num lanche sem pensar duas vezes. O lanche acaba em 15 minutos. O mapa fica com você o ano inteiro. <b>Por que só na hora de investir em você a mão trava?</b></p>
+<div class="cta" id="oferta"><div class="pricebox"><div><div class="price"><span class="preco">R$ 49,85</span></div><small class="lanc promo" id="lanc">Preço da virada do ano, só até 04/01.<br>Dia 05/01 sobe para R$ 150,00.</small></div><div class="selo"><b>7</b>dias de<br>garantia</div></div><small>no PIX ou cartão · PDF com cerca de 40 páginas · no seu e-mail em poucos minutos após o pagamento</small>
+<p class="lanche promo">Você gasta isso num lanche sem pensar duas vezes. O lanche acaba em 15 minutos. O mapa fica com você o ano inteiro. <b>Por que só na hora de investir em você a mão trava?</b></p>
 <label class="bump"><input type="checkbox" id="bump"><span><b>Sim, quero também o Mapa do Casal por + R$ 27.</b> Veja como os seus números e os da pessoa que você ama se combinam, onde vocês se completam e onde costumam travar.</span></label>
 <div id="par" hidden><label for="pnome">Nome completo da outra pessoa</label><input type="text" id="pnome"><label for="pnasc">Data de nascimento da outra pessoa</label><input type="date" id="pnasc"><label for="pnuso">Nome que a outra pessoa usa hoje para assinar, se for diferente do registro (opcional)</label><input type="text" id="pnuso" placeholder="Ex.: Ana Souza"></div>
 <details class="opc"><summary>Assina com um nome diferente do registro? (opcional)</summary><label for="nuso">Nome que você usa hoje</label><input type="text" id="nuso" placeholder="Ex.: Ana Souza"></details>
@@ -295,7 +315,7 @@ const API='https://cougar-five.vercel.app/api/';
 const $=i=>document.getElementById(i);
 // preço da virada até 04/01/2027 23h59 de Brasília; depois R$ 150 (a cobrança segue a mesma regra em api/num-pagar.js)
 const VIRADA=Date.now()<Date.parse('2027-01-05T00:00:00-03:00'),PRECO=VIRADA?49.85:150;
-const pintaPreco=()=>{if(!VIRADA){document.querySelectorAll('.preco').forEach(e=>e.textContent='R$ 150,00');$('lanc').hidden=true;document.querySelector('.lanche').hidden=true;}};
+const pintaPreco=()=>{if(!VIRADA){document.querySelectorAll('.preco').forEach(e=>e.textContent='R$ 150,00');document.querySelectorAll('.promo').forEach(e=>e.hidden=true);}};
 pintaPreco();addEventListener('DOMContentLoaded',pintaPreco);
 $('inc').innerHTML=INC.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
@@ -304,13 +324,15 @@ const dig=s=>s.replace(/\D/g,'').split('').reduce((a,b)=>a+ +b,0);
 ['dia','mes'].forEach((id,i)=>$(id).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');if(e.target.value.length===2)$(['mes','ano'][i]).focus();}));
 $('ano').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');});
 const dataISO=()=>{const dd=+$('dia').value,mm=+$('mes').value,aa=+$('ano').value;if(!dd||!mm||aa<1900||aa>2026||mm>12)return '';const t=new Date(aa,mm-1,dd);if(t.getMonth()!==mm-1||t.getDate()!==dd)return '';return aa+'-'+String(mm).padStart(2,'0')+'-'+String(dd).padStart(2,'0');};
-$('f').addEventListener('submit',e=>{
-  e.preventDefault();
-  const nome=$('nome').value.trim(),d=dataISO();$('nasc').value=d;
+const confere=()=>{const nome=$('nome').value.trim(),d=dataISO();$('nasc').value=d;
   let msg='';
   if(nome.split(/\s+/).length<2)msg='Digite seu nome completo.';
   else if(!d)msg='Confira a data: dia, mês e ano (ex.: 21 10 1987).';
-  $('err').textContent=msg;if(msg)return;
+  $('err').textContent=msg;return !msg;};
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!confere())return;
+  const nome=$('nome').value.trim(),d=$('nasc').value;
   const [a,m,dd]=d.split('-');
   const vida=red(dig(d),true),ano=red(dig(dd+m+'2027'),false);
   const v=V[vida],y=Y[ano],pn=nome.split(/\s+/)[0];
@@ -332,6 +354,18 @@ if(window.IntersectionObserver)new IntersectionObserver(x=>{$('barra').style.vis
 $('bump').addEventListener('change',e=>{$('par').hidden=!e.target.checked;});
 
 function ev(n,d){try{if(window.fbq)fbq('track',n,d||{});(window.dataLayer=window.dataLayer||[]).push({event:n});}catch(_){}}
+// compra direta, logo abaixo do cálculo: usa o nome e a data do formulário
+$('jbuy').addEventListener('click',async()=>{
+  const nt=$('jnote'),bt=$('jbuy'),em=$('jemail').value.trim();nt.textContent='';
+  if(!confere()){const semNome=$('nome').value.trim().split(/\s+/).length<2;$('err').textContent=semNome?'Falta o seu nome completo: é com ele que o mapa é feito.':'Falta a sua data de nascimento: dia, mês e ano.';$(semNome?'nome':'dia').focus({preventScroll:true});$('calc').scrollIntoView({behavior:'smooth',block:'start'});return;}
+  if(!/^\S+@\S+\.\S+$/.test(em)){nt.textContent='Digite um e-mail válido: é nele que o mapa chega.';$('jemail').focus();return;}
+  enviaLead(em,'','comprar');ev('InitiateCheckout',{value:PRECO,currency:'BRL'});
+  bt.disabled=true;nt.textContent='Abrindo o pagamento seguro do Mercado Pago…';
+  try{const q=await fetch(API+'num-pagar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:$('nome').value.trim(),nasc:$('nasc').value,email:em,zap:'',casal:false})});
+    const j=await q.json().catch(()=>({}));if(j.url){location.href=j.url;return;}nt.textContent=j.erro||'Não consegui abrir o pagamento. Tente de novo.';
+  }catch(_){nt.textContent='Sem conexão com o pagamento agora. Confira a internet e tente de novo.';}
+  bt.disabled=false;});
+$('jemail').addEventListener('change',()=>{if(!$('email').value)$('email').value=$('jemail').value;});
 document.addEventListener('click',e=>{if(!e.target.closest('.irmapa'))return;const r=$('res').classList.contains('on');(r?$('oferta'):$('calc')).scrollIntoView({behavior:'smooth',block:'start'});});
 $('buy').addEventListener('click',async()=>{
   const nt=$('note'),bt=$('buy');
